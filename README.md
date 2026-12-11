@@ -1,0 +1,8 @@
+# Celebes E-Menu V.1.54 — prototipe online
+Paket staging, bukan pengganti lengkap HTML lama. Jangan gunakan untuk transaksi nyata sebelum UAT dan hardening.
+1. Neon: buat project/database baru khusus E-Menu. Jalankan 01-schema.sql lalu 02-catalog.sql di SQL Editor. Ambil pooled connection string.
+2. GitHub: buat repository PRIVATE, ekstrak ZIP GitHub dan unggah seluruh isi (termasuk api dan file tersembunyi). Jangan unggah rahasia.
+3. Vercel: New Project, import repository GitHub, Framework Other, root repository, install npm install, tanpa build command. ZIP Vercel adalah salinan source alternatif untuk CLI `npx vercel` dari folder hasil ekstrak; bukan ZIP yang diunggah langsung ke dashboard.
+4. Environment Variables: DATABASE_URL (Neon), SESSION_SECRET (acak minimal 32 karakter, misalnya openssl rand -hex 32), ADMIN_PHONE (081212127688), ADMIN_PASSWORD (baru, minimal 12 karakter). Deploy/redeploy. Login pertama membuat akun Jimmie bila belum ada. Mengubah env password tidak mereset akun yang sudah ada.
+5. Uji dua perangkat: buat pesanan tamu, login kasir (dibuat Admin Plus), konfirmasi, masukkan nota POS, cek stok dan laporan pada perangkat lain dengan Segarkan. Isi stok fisik Minuman/Drugstore dahulu. POS eksternal tetap manual.
+Data awal 90 item dari katalog HTML terakhir, tanpa foto. Akun lama, pesanan, stok lokal, pengumuman, diskon, poin, bahasa tamu EN/CN, editor katalog, catatan per item, pickup laundry, backup/restore, monitoring expiry, laporan lengkap dan UI asli belum dimigrasikan. Jangan hapus HTML/data lama. Belum ada rate limiting login/order, verifikasi tamu, pemulihan password, atau uji database/deploy. Batasi akses staging; jangan publikasikan untuk tamu sebelum pengamanan dan uji selesai. Database baru tidak menyentuh HCH.
