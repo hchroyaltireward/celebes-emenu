@@ -6,397 +6,607 @@
   <title>Celebes E-Menu V.1.54 · Online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #220509;
-      --bg-wine: #3b0911;
-      --bg-crimson: #590f1b;
-      --card-bg: rgba(34, 6, 10, 0.72);
-      --card-bg-soft: rgba(59, 10, 18, 0.55);
-      --card-border: rgba(246, 233, 212, 0.16);
-      --card-border-strong: rgba(246, 233, 212, 0.34);
-      --cream: #f6e9d4;
-      --cream-muted: #cbb397;
-      --gold-soft: #e2c799;
-      --accent: #a82032;
-      --danger: #ff7b89;
-      --ok: #8ce0b3;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --bg-cream: #FAF4EB;
+      --bg-soft: #FFF9F2;
+      --surface: #FFFFFF;
+      --surface-peach: #FFE7D6;
+      --surface-blush: #FFE0EB;
+      --surface-amber: #FFF0D4;
+      --coral: #FF5D3A;
+      --coral-hover: #E84B2A;
+      --pink: #FF7DA8;
+      --ink: #2B211E;
+      --ink-muted: #78625B;
+      --border: #EFE1D3;
+      --border-strong: #E4CEBA;
+      --shadow-sm: 0 6px 20px rgba(72, 42, 30, 0.05);
+      --shadow-md: 0 14px 36px rgba(72, 42, 30, 0.08);
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-script: 'Caveat', cursive;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--cream);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: 15px;
       line-height: 1.5;
       background:
-        radial-gradient(circle at 15% 10%, rgba(145, 22, 39, 0.42) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(120, 17, 31, 0.35) 0%, transparent 48%),
-        radial-gradient(circle at 50% 90%, rgba(92, 12, 23, 0.45) 0%, transparent 55%),
-        linear-gradient(160deg, #2b060c 0%, #190306 55%, #28060b 100%);
+        radial-gradient(circle at 8% 6%, rgba(255, 190, 148, 0.32) 0%, transparent 36%),
+        radial-gradient(circle at 92% 14%, rgba(255, 138, 178, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(255, 205, 145, 0.28) 0%, transparent 40%),
+        var(--bg-cream);
       background-attachment: fixed;
     }
 
-    .shell {
-      max-width: 1120px;
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 244, 235, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-
-    /* Editorial Hero Header */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      padding: 28px 28px 24px;
-      margin-bottom: 22px;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(168, 32, 50, 0.45), transparent 55%),
-        linear-gradient(135deg, rgba(66, 10, 19, 0.94), rgba(32, 5, 9, 0.96));
-      border: 1px solid var(--card-border-strong);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: -40% -10% auto auto;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(246, 233, 212, 0.08), transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-top {
+      padding: 12px 18px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      position: relative;
-      z-index: 1;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .brand-eyebrow {
-      display: inline-flex;
+    .brand {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      margin-bottom: 6px;
+      gap: 10px;
+      cursor: pointer;
     }
 
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cream);
-      box-shadow: 0 0 10px rgba(246, 233, 212, 0.8);
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--coral), var(--pink));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(255, 93, 58, 0.25);
     }
 
-    .hero-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      font-weight: 600;
-      line-height: 0.96;
+    .brand-name {
+      font-weight: 800;
+      font-size: 15px;
       letter-spacing: -0.02em;
-      color: var(--cream);
+      line-height: 1.1;
+      color: var(--ink);
     }
 
-    .hero-sub {
-      margin: 10px 0 0;
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cream-muted);
-    }
-
-    .hero-actions {
-      display: flex;
+      gap: 6px;
       flex-wrap: wrap;
-      gap: 10px;
     }
 
-    /* Buttons & Pills */
-    button, .btn {
+    .nav-pill {
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 10px 18px;
+      padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid var(--card-border-strong);
-      background: rgba(246, 233, 212, 0.08);
-      color: var(--cream);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    button:hover, .btn:hover {
-      background: rgba(246, 233, 212, 0.18);
-      border-color: var(--cream);
+    .nav-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-pill.active {
+      background: var(--surface);
+      color: var(--coral);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
       transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
     }
 
     button.primary {
-      background: var(--cream);
-      color: #2b060c;
-      border-color: var(--cream);
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+      box-shadow: 0 8px 20px rgba(255, 93, 58, 0.24);
     }
 
     button.primary:hover {
-      background: #fff6e8;
-      box-shadow: 0 8px 24px rgba(246, 233, 212, 0.25);
+      background: var(--coral-hover);
+      border-color: var(--coral-hover);
+    }
+
+    button.soft-pink {
+      background: var(--surface-blush);
+      color: #9e2752;
+      border-color: #f7c3d5;
     }
 
     button.danger {
-      border-color: rgba(255, 123, 137, 0.45);
-      color: #ffd3d8;
-      background: rgba(168, 32, 50, 0.28);
+      background: #fff0f1;
+      color: #c72c41;
+      border-color: #f6c4cb;
     }
 
-    /* Navigation Tabs */
-    .bento-nav {
-      display: flex;
-      flex-wrap: wrap;
+    /* Main Shell */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 18px 96px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FFEFE3 62%, #FFE3EC 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin: 0 0 20px;
-      padding: 10px;
-      border-radius: 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      background: rgba(255, 93, 58, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .bento-nav button.active {
-      background: var(--cream);
-      color: #2b060c;
-      border-color: var(--cream);
-    }
-
-    /* Section Headings */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 18px 0 14px;
-    }
-
-    .section-title {
+    .hero-title {
       margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      font-weight: 600;
-      color: var(--cream);
-      letter-spacing: -0.01em;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
 
-    .section-tag {
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--coral);
+      display: inline-block;
+      margin-left: 4px;
+    }
+
+    .hero-desc {
+      margin: 10px 0 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-box.peach { background: var(--surface-peach); }
+    .stat-box.blush { background: var(--surface-blush); }
+    .stat-box.amber { background: var(--surface-amber); }
+    .stat-box.white { background: var(--surface); }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-top: 3px;
     }
 
-    /* Bento Grids */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .bento-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+    /* Filter & Search Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
-    .bento-card {
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
       position: relative;
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--coral);
+      background: #fff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+    }
+
+    /* Two-Column Guest Workspace on PC */
+    .guest-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 18px;
-      border-radius: 18px;
-      background: linear-gradient(155deg, rgba(64, 11, 20, 0.72), rgba(26, 4, 8, 0.86));
-      border: 1px solid var(--card-border);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .bento-card:hover {
-      border-color: var(--card-border-strong);
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
-    .bento-card.selected {
-      border-color: var(--cream);
-      box-shadow: 0 0 0 1px rgba(246, 233, 212, 0.4), 0 16px 34px rgba(0, 0, 0, 0.45);
+    .menu-card.selected {
+      border-color: var(--coral);
+      background: #FFF9F5;
+      box-shadow: 0 0 0 2px rgba(255, 93, 58, 0.16), var(--shadow-sm);
     }
 
-    .pill-num {
-      display: inline-flex;
+    .card-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--cream);
-      color: #2b060c;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      gap: 8px;
     }
 
-    .cat-label {
+    .badge-cat {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cream-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-peach);
+      color: #8f3b21;
     }
 
-    .item-title {
-      margin: 4px 0 0;
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--cream);
+    .badge-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
     }
 
-    .price-row {
+    .item-name {
+      margin: 8px 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .item-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid rgba(246, 233, 212, 0.1);
+      border-top: 1px dashed var(--border);
     }
 
-    .price-tag {
+    .price {
       font-size: 15px;
       font-weight: 800;
-      color: var(--gold-soft);
+      color: var(--coral);
+    }
+
+    /* Touch-Friendly Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .stepper button {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .stepper button.plus {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .stepper span {
+      min-width: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .sold-out {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--danger);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 123, 137, 0.35);
+      background: #fff0f1;
+      color: #c72c41;
     }
 
-    /* Forms & Inputs */
-    .panel {
-      margin-top: 22px;
-      padding: 22px;
-      border-radius: 20px;
-      background: linear-gradient(155deg, rgba(52, 8, 16, 0.85), rgba(24, 4, 8, 0.92));
-      border: 1px solid var(--card-border-strong);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    /* Sticky Order Panel */
+    .checkout-panel {
+      position: sticky;
+      top: 80px;
+      padding: 20px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+    .panel-banner {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--coral), #FF7F5C);
+      color: #fff;
+      margin-bottom: 16px;
     }
 
-    label.field {
+    .panel-banner h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .panel-banner small {
+      opacity: 0.92;
+      font-size: 12px;
+    }
+
+    .cart-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 4px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 11px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cream-muted);
+      color: var(--ink-muted);
     }
 
-    input, select, textarea {
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
       font-family: var(--font-sans);
       font-size: 14px;
-      color: var(--cream);
-      background: rgba(18, 3, 6, 0.72);
-      border: 1px solid var(--card-border-strong);
-      border-radius: 12px;
-      padding: 11px 13px;
+      color: var(--ink);
       outline: none;
-      width: 100%;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--cream);
-      box-shadow: 0 0 0 2px rgba(246, 233, 212, 0.18);
-    }
-
-    input[type="number"] {
-      width: 78px;
-      text-align: center;
-      padding: 7px 8px;
-      font-weight: 700;
+    .field input:focus, .field select:focus {
+      border-color: var(--coral);
+      background: #fff;
     }
 
     .agree-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      margin: 14px 0 18px;
-      font-size: 13px;
-      color: var(--cream-muted);
+      gap: 9px;
+      margin: 12px 0 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
       cursor: pointer;
     }
 
     .agree-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       margin-top: 2px;
       flex-shrink: 0;
-      accent-color: var(--cream);
+      accent-color: var(--coral);
     }
 
+    /* Notice / Success Card */
     .notice-card {
       margin-bottom: 18px;
-      padding: 18px 20px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(72, 18, 28, 0.9), rgba(34, 6, 11, 0.95));
-      border: 1px solid var(--cream);
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #FFF5EC, #FFE4EE);
+      border: 1px solid #f7c7b7;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
     .notice-card a {
-      color: #2b060c;
-      background: var(--cream);
+      background: var(--coral);
+      color: #fff;
       padding: 9px 16px;
       border-radius: 999px;
       text-decoration: none;
@@ -404,102 +614,141 @@
       font-size: 13px;
     }
 
-    .kpi-value {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--cream);
-      line-height: 1.1;
+    /* Mobile Sticky Bottom Cart Bar */
+    .mobile-cart-bar {
+      display: none;
     }
 
-    .order-items {
-      font-size: 13px;
-      color: var(--cream-muted);
-      border-top: 1px solid rgba(246, 233, 212, 0.1);
-      border-bottom: 1px solid rgba(246, 233, 212, 0.1);
-      padding: 8px 0;
+    /* Staff Portal Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .staff-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 4px;
-    }
-
-    .order-item-row {
-      display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .status-badge {
+    .status-pill {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(246, 233, 212, 0.1);
-      border: 1px solid var(--card-border-strong);
-      color: var(--cream);
+      background: var(--surface-peach);
+      color: #8f3b21;
     }
 
     pre {
       margin: 6px 0 0;
       padding: 10px;
-      border-radius: 10px;
-      background: rgba(12, 2, 4, 0.75);
-      border: 1px solid var(--card-border);
-      color: var(--cream-muted);
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
       font-size: 12px;
+      color: var(--ink-muted);
       overflow-x: auto;
     }
 
-    .row-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
+    .dummy-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-amber);
+      color: #8c5300;
     }
 
-    @media (max-width: 600px) {
-      .hero { padding: 20px 18px; border-radius: 18px; }
-      .panel { padding: 16px; }
-      .bento-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .guest-layout { grid-template-columns: 1fr; }
+      .checkout-panel { position: static; }
+      .mobile-cart-bar {
+        display: flex;
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 50;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 14px 34px rgba(43, 33, 30, 0.35);
+      }
+      .mobile-cart-bar a {
+        background: var(--coral);
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 14px; }
+      .shell { padding: 14px 12px 96px; }
+      .menu-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="hero">
-      <div class="hero-top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="guest()">
+        <div class="brand-mark">CE</div>
         <div>
-          <div class="brand-eyebrow"><span class="brand-dot"></span> CELEBES HOTEL · IN-ROOM HOSPITALITY</div>
-          <h1 class="hero-title">Celebes E-Menu</h1>
-          <div class="hero-sub">
-            <span>V.1.54 ONLINE</span>
-            <span>·</span>
-            <span>ROOM SERVICE</span>
-            <span>·</span>
-            <span>DRUGSTORE</span>
-            <span>·</span>
-            <span>LAUNDRY</span>
-          </div>
-        </div>
-        <div class="hero-actions">
-          <button class="primary" onclick="guest()">Mode Tamu</button>
-          <button onclick="login()">Akses Staf</button>
+          <div class="brand-name">Celebes E-Menu</div>
+          <div class="brand-sub">Hotel Hospitality · V.1.54</div>
         </div>
       </div>
-    </header>
 
-    <main id="app"></main>
-  </div>
+      <nav class="nav-links" id="top-service-nav">
+        <button class="nav-pill active" data-svc="room" onclick="switchService('room')">Room Service</button>
+        <button class="nav-pill" data-svc="drugstore" onclick="switchService('drugstore')">Drugstore</button>
+        <button class="nav-pill" data-svc="laundry" onclick="switchService('laundry')">Laundry</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="soft-pink" onclick="guest()">Mode Tamu</button>
+        <button class="primary" onclick="login()">Akses Staf</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="app"></main>
 
   <script>
     const app = document.getElementById('app');
     const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const rp = x => 'Rp' + Number(x).toLocaleString('id-ID');
     const names = { room: 'Room Service', drugstore: 'Drugstore', laundry: 'Laundry' };
-    let catalog = [], service = 'room', cart = {}, data, page = 'Dashboard';
+
+    let catalog = [], service = 'room', activeCat = 'Semua', searchQuery = '', cart = {}, data, page = 'Dashboard', isDummyMode = false;
 
     async function api(action, b) {
       const r = await fetch('/api/index?action=' + action, b === undefined ? {} : {
@@ -516,91 +765,209 @@
       try { await f(); } catch (e) { alert(e.message); }
     }
 
-    async function guest() {
-      await run(async () => {
-        catalog = await api('catalog');
-        drawGuest();
+    function syncTopNav(mode) {
+      const nav = document.getElementById('top-service-nav');
+      if (!nav) return;
+      nav.style.display = mode === 'guest' ? 'flex' : 'none';
+      nav.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.svc === service);
       });
     }
 
+    function switchService(svc) {
+      service = svc;
+      activeCat = 'Semua';
+      searchQuery = '';
+      cart = {};
+      if (!catalog.length) return guest();
+      drawGuest();
+    }
+
+    function setQty(id, delta) {
+      const next = Math.max(0, Math.min(99, (cart[id] || 0) + delta));
+      if (next === 0) delete cart[id];
+      else cart[id] = next;
+      drawGuest();
+    }
+
+    async function guest() {
+      syncTopNav('guest');
+      try {
+        catalog = await api('catalog');
+        isDummyMode = false;
+      } catch {
+        const res = await fetch('./dummies-menu.json');
+        catalog = await res.json();
+        isDummyMode = true;
+      }
+      drawGuest();
+    }
+
     function drawGuest() {
-      const items = catalog.filter(m => m.service === service);
-      const selectedCount = Object.values(cart).filter(q => q > 0).length;
-      const estTotal = items.reduce((sum, m) => sum + ((cart[m.id] || 0) * m.price), 0);
+      syncTopNav('guest');
+      const serviceItems = catalog.filter(m => m.service === service);
+      const categories = ['Semua', ...new Set(serviceItems.map(m => m.category))];
+      const filtered = serviceItems.filter(m => {
+        const matchCat = activeCat === 'Semua' || m.category === activeCat;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const cartEntries = Object.entries(cart)
+        .filter(([, q]) => q > 0)
+        .map(([id, qty]) => {
+          const item = serviceItems.find(x => x.id === id);
+          return item ? { ...item, qty } : null;
+        })
+        .filter(Boolean);
+
+      const totalQty = cartEntries.reduce((s, x) => s + x.qty, 0);
+      const totalPrice = cartEntries.reduce((s, x) => s + (x.price * x.qty), 0);
 
       app.innerHTML = `
-        <div class="section-head">
+        <section class="hero">
           <div>
-            <div class="section-tag">01 · PILIH LAYANAN</div>
-            <h2 class="section-title">${names[service]}</h2>
+            <div class="hero-eyebrow">
+              <span>CELEBES HOTEL · ${names[service].toUpperCase()}</span>
+              ${isDummyMode ? '<span class="dummy-banner">Mode Preview (Data Dummy)</span>' : ''}
+            </div>
+            <h1 class="hero-title">
+              Pesan Layanan Kamar <span class="hero-script">Lebih Praktis!</span>
+            </h1>
+            <p class="hero-desc">
+              Pilih makanan, kebutuhan drugstore, atau layanan laundry langsung dari kamar Anda. Tagihan otomatis masuk ke bill kamar saat check-out.
+            </p>
           </div>
-          <div class="section-tag">${items.length} MENU TERSEDIA</div>
-        </div>
 
-        <nav class="bento-nav">
-          ${Object.entries(names).map(([k, v]) =>
-            `<button class="${service === k ? 'active' : ''}" onclick="service='${k}';cart={};drawGuest()">${v}</button>`
-          ).join('')}
-        </nav>
-
-        <section class="bento-grid">
-          ${items.map((m, idx) => {
-            const qty = cart[m.id] || 0;
-            return `
-              <article class="bento-card ${qty > 0 ? 'selected' : ''}">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                    <span class="cat-label">${esc(m.category)}</span>
-                    <span class="pill-num">${String(idx + 1).padStart(2, '0')}</span>
-                  </div>
-                  <h3 class="item-title">${esc(m.name)}</h3>
-                </div>
-                <div class="price-row">
-                  <span class="price-tag">${rp(m.price)}</span>
-                  ${m.active
-                    ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cream-muted);">Qty
-                        <input type="number" min="0" max="99" value="${qty}" onchange="cart['${m.id}']=Number(this.value);drawGuest()">
-                      </label>`
-                    : `<span class="sold-out">Habis</span>`}
-                </div>
-              </article>
-            `;
-          }).join('')}
+          <div class="hero-stats">
+            <div class="stat-box peach">
+              <div class="stat-num">${catalog.length}+</div>
+              <div class="stat-lbl">Total Menu</div>
+            </div>
+            <div class="stat-box blush">
+              <div class="stat-num">${serviceItems.length}</div>
+              <div class="stat-lbl">Item ${names[service]}</div>
+            </div>
+            <div class="stat-box amber">
+              <div class="stat-num">3</div>
+              <div class="stat-lbl">Layanan Utama</div>
+            </div>
+            <div class="stat-box white">
+              <div class="stat-num">${totalQty}</div>
+              <div class="stat-lbl">Di Keranjang</div>
+            </div>
+          </div>
         </section>
 
-        <form class="panel" onsubmit="event.preventDefault();send(this)">
-          <div class="section-head" style="margin-top:0;">
-            <div>
-              <div class="section-tag">02 · KONFIRMASI PESANAN</div>
-              <h2 class="section-title" style="font-size:1.7rem;">Data Tamu &amp; Pengantaran</h2>
+        <section class="toolbar">
+          <div class="toolbar-top">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${Object.entries(names).map(([k, v]) => `
+                <button class="${service === k ? 'primary' : ''}" onclick="switchService('${k}')">${v}</button>
+              `).join('')}
             </div>
-            <div class="status-badge">${selectedCount} Item · ${rp(estTotal)}</div>
+
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="search" value="${esc(searchQuery)}" placeholder="Cari menu atau kategori..." oninput="searchQuery=this.value;drawGuest()">
+            </div>
           </div>
 
-          <div class="form-grid">
-            <label class="field">Nomor kamar
-              <input name="room" placeholder="Contoh: 201" required>
-            </label>
-            <label class="field">Nama tamu
-              <input name="guest" placeholder="Nama lengkap" required>
-            </label>
-            <label class="field">WhatsApp
-              <input name="wa" placeholder="08xxxxxxxxxx" required>
-            </label>
+          <div class="cat-scroll">
+            ${categories.map(c => `
+              <button class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="activeCat='${esc(c)}';drawGuest()">${esc(c)}</button>
+            `).join('')}
           </div>
+        </section>
 
-          <label class="agree-row">
-            <input type="checkbox" name="agreed" required>
-            <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran. Pesanan tidak dapat dibatalkan sendiri.</span>
-          </label>
+        <div class="guest-layout">
+          <section class="menu-grid">
+            ${filtered.length === 0 ? `
+              <div class="staff-card" style="grid-column:1/-1;text-align:center;padding:32px;">
+                <strong>Menu tidak ditemukan</strong>
+                <span style="color:var(--ink-muted);font-size:13px;">Coba kata kunci lain atau pilih kategori "Semua".</span>
+              </div>
+            ` : filtered.map((m, idx) => {
+              const qty = cart[m.id] || 0;
+              return `
+                <article class="menu-card ${qty > 0 ? 'selected' : ''}">
+                  <div>
+                    <div class="card-top">
+                      <span class="badge-cat">${esc(m.category)}</span>
+                      <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+                    <h3 class="item-name">${esc(m.name)}</h3>
+                    <p class="item-desc">${esc(m.desc || ('Layanan ' + names[m.service]))}</p>
+                  </div>
 
-          <button class="primary" type="submit">Kirim Pesanan Sekarang</button>
-        </form>
+                  <div class="card-foot">
+                    <span class="price">${rp(m.price)}</span>
+                    ${m.active ? `
+                      <div class="stepper">
+                        <button type="button" onclick="setQty('${m.id}',-1)">−</button>
+                        <span>${qty}</span>
+                        <button type="button" class="plus" onclick="setQty('${m.id}',1)">+</button>
+                      </div>
+                    ` : `<span class="sold-out">Habis</span>`}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </section>
+
+          <aside class="checkout-panel" id="checkout-section">
+            <div class="panel-banner">
+              <h3>Ringkasan Pesanan</h3>
+              <small>${totalQty} item dipilih · Total ${rp(totalPrice)}</small>
+            </div>
+
+            ${cartEntries.length ? `
+              <div class="cart-list">
+                ${cartEntries.map(x => `
+                  <div class="cart-row">
+                    <span><strong>${x.qty}×</strong> ${esc(x.name)}</span>
+                    <strong>${rp(x.price * x.qty)}</strong>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px;">Belum ada item dipilih. Tekan tombol <strong>+</strong> pada menu di samping.</p>`}
+
+            <form onsubmit="event.preventDefault();send(this)">
+              <label class="field">Nomor Kamar
+                <input name="room" placeholder="Contoh: 201" required>
+              </label>
+              <label class="field">Nama Tamu
+                <input name="guest" placeholder="Nama lengkap tamu" required>
+              </label>
+              <label class="field">WhatsApp
+                <input name="wa" placeholder="08xxxxxxxxxx" required>
+              </label>
+
+              <label class="agree-row">
+                <input type="checkbox" name="agreed" required>
+                <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran. Pesanan tidak dapat dibatalkan sendiri.</span>
+              </label>
+
+              <button class="primary" type="submit" style="width:100%;">Kirim Pesanan (${rp(totalPrice)})</button>
+            </form>
+          </aside>
+        </div>
+
+        ${totalQty > 0 ? `
+          <div class="mobile-cart-bar">
+            <div>
+              <strong style="font-size:14px;">${totalQty} Item · ${rp(totalPrice)}</strong>
+            </div>
+            <a href="#checkout-section">Lanjut Pesan →</a>
+          </div>
+        ` : ''}
       `;
     }
 
     async function send(f) {
       await run(async () => {
+        if (isDummyMode) throw Error('Mode Preview (Data Dummy): hubungkan ke server/API untuk mengirim pesanan nyata.');
         const b = Object.fromEntries(new FormData(f));
         b.agreed = f.agreed.checked;
         b.service = service;
@@ -611,34 +978,37 @@
         app.insertAdjacentHTML('afterbegin', `
           <div class="notice-card">
             <div>
-              <div class="section-tag">PESANAN TERSIMPAN</div>
-              <strong style="font-size:16px;">ID ${esc(r.id)} · ${rp(r.total)}</strong>
+              <div style="font-size:11px;font-weight:800;color:var(--coral);letter-spacing:0.1em;">PESANAN BERHASIL DISIMPAN</div>
+              <strong>ID ${esc(r.id)} · ${rp(r.total)}</strong>
             </div>
             <a target="_blank" rel="noopener" href="https://wa.me/6282189001285?text=${encodeURIComponent('Pesanan E-Menu ' + r.id + ' kamar ' + b.room)}">Hubungi Hotel via WhatsApp</a>
           </div>
         `);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
 
     function login() {
+      syncTopNav('staff');
       app.innerHTML = `
-        <form class="panel" style="max-width:460px;margin:24px auto;" onsubmit="event.preventDefault();run(async()=>{await api('login',Object.fromEntries(new FormData(this)));page='Dashboard';await staff()})">
-          <div class="section-tag">PORTAL INTERNAL</div>
-          <h2 class="section-title" style="margin:6px 0 18px;">Akses Staf</h2>
-          <div class="form-grid" style="grid-template-columns:1fr;">
-            <label class="field">Nomor HP
-              <input name="phone" placeholder="081212127688" required>
-            </label>
-            <label class="field">Password
-              <input name="password" type="password" placeholder="Minimal 12 karakter" required>
-            </label>
+        <form class="checkout-panel" style="max-width:440px;margin:24px auto;" onsubmit="event.preventDefault();run(async()=>{await api('login',Object.fromEntries(new FormData(this)));page='Dashboard';await staff()})">
+          <div class="panel-banner">
+            <h3>Akses Staf Celebes</h3>
+            <small>Masuk untuk mengelola pesanan, stok, &amp; POS</small>
           </div>
-          <button class="primary" type="submit" style="width:100%;">Masuk ke Dashboard</button>
+          <label class="field">Nomor HP
+            <input name="phone" placeholder="081212127688" required>
+          </label>
+          <label class="field">Password
+            <input name="password" type="password" placeholder="Minimal 12 karakter" required>
+          </label>
+          <button class="primary" type="submit" style="width:100%;margin-top:6px;">Masuk ke Dashboard</button>
         </form>
       `;
     }
 
     async function staff() {
+      syncTopNav('staff');
       data = await api('staff');
       drawStaff();
     }
@@ -649,6 +1019,7 @@
     }
 
     function drawStaff() {
+      syncTopNav('staff');
       const role = data.user.role;
       const all = data.orders;
       const valid = all.filter(o => o.status !== 'cancelled');
@@ -668,72 +1039,58 @@
 
       if (page === 'Dashboard') {
         body = `
-          <section class="bento-kpi-grid">
-            <article class="bento-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="cat-label">Total Nilai Pesanan</span>
-                <span class="pill-num">01</span>
-              </div>
-              <div class="kpi-value">${rp(sum(valid))}</div>
+          <section class="kpi-grid">
+            <article class="stat-box peach">
+              <div class="stat-lbl">01 · Total Nilai Pesanan</div>
+              <div class="stat-num" style="margin-top:6px;">${rp(sum(valid))}</div>
             </article>
-            <article class="bento-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="cat-label">Sudah Input POS</span>
-                <span class="pill-num">02</span>
-              </div>
-              <div class="kpi-value">${rp(sum(valid.filter(o => o.bill)))}</div>
+            <article class="stat-box blush">
+              <div class="stat-lbl">02 · Sudah Input POS</div>
+              <div class="stat-num" style="margin-top:6px;">${rp(sum(valid.filter(o => o.bill)))}</div>
             </article>
-            <article class="bento-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="cat-label">Belum Input POS</span>
-                <span class="pill-num">03</span>
-              </div>
-              <div class="kpi-value">${rp(sum(valid.filter(o => !o.bill)))}</div>
+            <article class="stat-box amber">
+              <div class="stat-lbl">03 · Belum Input POS</div>
+              <div class="stat-num" style="margin-top:6px;">${rp(sum(valid.filter(o => !o.bill)))}</div>
             </article>
-            <article class="bento-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="cat-label">Dibatalkan</span>
-                <span class="pill-num">04</span>
-              </div>
-              <div class="kpi-value">${all.length - valid.length}</div>
+            <article class="stat-box white">
+              <div class="stat-lbl">04 · Dibatalkan</div>
+              <div class="stat-num" style="margin-top:6px;">${all.length - valid.length}</div>
             </article>
           </section>
         `;
       } else if (page === 'Kelola Pengguna') {
         body = `
-          <form class="panel" onsubmit="event.preventDefault();run(async()=>{await api('user',Object.fromEntries(new FormData(this)));alert('Akun dibuat');this.reset()})">
-            <div class="form-grid">
-              <label class="field">Nama<input name="name" placeholder="Nama" required></label>
-              <label class="field">Nomor HP<input name="phone" placeholder="08xxxxxxxxxx" required></label>
-              <label class="field">Password<input name="password" type="password" minlength="12" placeholder="Min. 12 karakter" required></label>
-              <label class="field">Role
-                <select name="role">
-                  <option value="plus">Admin Plus</option>
-                  <option value="inventory">Admin Inventory</option>
-                  <option value="cashier">Kasir</option>
-                </select>
-              </label>
-            </div>
+          <form class="checkout-panel" style="max-width:540px;" onsubmit="event.preventDefault();run(async()=>{await api('user',Object.fromEntries(new FormData(this)));alert('Akun dibuat');this.reset()})">
+            <label class="field">Nama<input name="name" placeholder="Nama" required></label>
+            <label class="field">Nomor HP<input name="phone" placeholder="08xxxxxxxxxx" required></label>
+            <label class="field">Password<input name="password" type="password" minlength="12" placeholder="Min. 12 karakter" required></label>
+            <label class="field">Role
+              <select name="role">
+                <option value="plus">Admin Plus</option>
+                <option value="inventory">Admin Inventory</option>
+                <option value="cashier">Kasir</option>
+              </select>
+            </label>
             <button class="primary" type="submit">Buat Akun</button>
           </form>
         `;
       } else if (page === 'Riwayat Aktivitas Staf') {
-        body = `<section class="bento-grid">${data.audit.map(a => `
-          <article class="bento-card">
-            <div class="cat-label">${esc(a.created)} · ${esc(a.actor)}</div>
-            <strong style="color:var(--gold-soft);">${esc(a.action)}</strong>
+        body = `<section class="staff-grid">${data.audit.map(a => `
+          <article class="staff-card">
+            <div style="font-size:12px;color:var(--ink-muted);">${esc(a.created)} · ${esc(a.actor)}</div>
+            <strong style="color:var(--coral);">${esc(a.action)}</strong>
             <pre>${esc(JSON.stringify(a.detail))}</pre>
           </article>
         `).join('')}</section>`;
       } else if (page === 'Laporan Persediaan') {
-        body = `<section class="bento-grid">${data.items.filter(m => ['Minuman', 'Drugstore'].includes(m.category)).map(m => `
-          <article class="bento-card">
+        body = `<section class="staff-grid">${data.items.filter(m => ['Minuman', 'Drugstore'].includes(m.category)).map(m => `
+          <article class="staff-card">
             <div>
-              <span class="cat-label">${esc(m.category)}</span>
-              <h3 class="item-title">${esc(m.name)}</h3>
+              <span class="badge-cat">${esc(m.category)}</span>
+              <h3 class="item-name">${esc(m.name)}</h3>
             </div>
-            <div class="price-row">
-              <span class="price-tag">${m.stock ?? 'Belum diatur'} pcs</span>
+            <div class="card-foot">
+              <span class="price">${m.stock ?? 'Belum diatur'} pcs</span>
               ${role !== 'cashier' ? `<button onclick="stock('${m.id}')">Koreksi Stok</button>` : ''}
             </div>
           </article>
@@ -746,25 +1103,25 @@
           page === 'Data Sudah Input POS' ? !!o.bill :
           page === 'Dibatalkan oleh Tamu' ? o.status === 'cancelled' : true
         );
-        body = `<section class="bento-grid">${rows.map(o => `
-          <article class="bento-card">
+        body = `<section class="staff-grid">${rows.map(o => `
+          <article class="staff-card">
             <div>
-              <div class="cat-label">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</div>
-              <h3 class="item-title">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
+              <div style="font-size:12px;color:var(--ink-muted);">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</div>
+              <h3 class="item-name">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
             </div>
-            <div class="order-items">
-              ${o.items.map(i => `<div class="order-item-row"><span>${esc(i.name)} × ${i.qty}</span><span>${rp(i.price * i.qty)}</span></div>`).join('')}
+            <div style="font-size:13px;color:var(--ink-muted);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:8px 0;">
+              ${o.items.map(i => `<div style="display:flex;justify-content:space-between;"><span>${esc(i.name)} × ${i.qty}</span><span>${rp(i.price * i.qty)}</span></div>`).join('')}
             </div>
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="price-tag">${rp(o.total)}</span>
-                <span class="status-badge">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan oleh Tamu' })[o.status])}</span>
+                <span class="price">${rp(o.total)}</span>
+                <span class="status-pill">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan oleh Tamu' })[o.status])}</span>
               </div>
-              <div class="cat-label" style="margin-top:8px;">
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:6px;">
                 ${o.bill ? 'Sudah input POS' : o.status === 'cancelled' ? 'Tidak perlu input' : 'Belum input POS'}
                 ${o.bill || o.reason ? ' · ' + esc(o.bill || o.reason) : ''}
               </div>
-              <div class="row-actions">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
                 ${role === 'cashier' && o.status === 'pending'
                   ? `<button class="primary" onclick="act('${o.id}','confirm')">Konfirmasi</button><button class="danger" onclick="act('${o.id}','cancel')">Dibatalkan oleh Tamu</button>`
                   : role === 'cashier' && o.status === 'confirmed' && !o.bill
@@ -777,20 +1134,22 @@
       }
 
       app.innerHTML = `
-        <div class="section-head">
-          <div>
-            <div class="section-tag">STAF AKTIF · ${esc(role)}</div>
-            <h2 class="section-title">${esc(data.user.name)} — ${page}</h2>
+        <section class="toolbar">
+          <div class="toolbar-top">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--coral);letter-spacing:0.12em;">STAF AKTIF · ${esc(role.toUpperCase())}</div>
+              <h2 style="margin:2px 0 0;font-size:1.5rem;">${esc(data.user.name)} — ${page}</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button onclick="run(staff)">Segarkan</button>
+              <button class="danger" onclick="run(async()=>{await api('logout',{});guest()})">Keluar</button>
+            </div>
           </div>
-          <div class="hero-actions">
-            <button onclick="run(staff)">Segarkan</button>
-            <button class="danger" onclick="run(async()=>{await api('logout',{});guest()})">Keluar</button>
-          </div>
-        </div>
 
-        <nav class="bento-nav">
-          ${pages.map(p => `<button class="${page === p ? 'active' : ''}" onclick="nav('${p}')">${p}</button>`).join('')}
-        </nav>
+          <div class="cat-scroll">
+            ${pages.map(p => `<button class="cat-chip ${page === p ? 'active' : ''}" onclick="nav('${p}')">${p}</button>`).join('')}
+          </div>
+        </section>
 
         ${body}
       `;
