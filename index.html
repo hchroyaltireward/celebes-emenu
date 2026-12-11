@@ -46,13 +46,13 @@
       background-attachment: fixed;
     }
 
-    /* Top Navigation Bar */
+    /* Top Navigation Bar (Single Source of Service Navigation) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(250, 244, 235, 0.88);
+      background: rgba(250, 244, 235, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
@@ -106,13 +106,17 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     .nav-pill {
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 15px;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
@@ -123,14 +127,12 @@
 
     .nav-pill:hover {
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.7);
     }
 
     .nav-pill.active {
-      background: var(--surface);
-      color: var(--coral);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 93, 58, 0.22);
     }
 
     .top-actions {
@@ -153,9 +155,14 @@
       transition: all 0.2s ease;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     button.primary {
@@ -165,7 +172,7 @@
       box-shadow: 0 8px 20px rgba(255, 93, 58, 0.24);
     }
 
-    button.primary:hover {
+    button.primary:hover:not(:disabled) {
       background: var(--coral-hover);
       border-color: var(--coral-hover);
     }
@@ -199,7 +206,7 @@
       background: linear-gradient(135deg, #FFFDF9 0%, #FFEFE3 62%, #FFE3EC 100%);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       align-items: center;
     }
 
@@ -207,6 +214,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -220,9 +228,9 @@
 
     .hero-title {
       margin: 0;
-      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
       font-weight: 800;
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
@@ -262,7 +270,7 @@
     .stat-box.white { background: var(--surface); }
 
     .stat-num {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.1;
@@ -277,13 +285,13 @@
       margin-top: 3px;
     }
 
-    /* Filter & Search Toolbar */
+    /* Toolbar (Sub-category + Search ONLY, no duplicate service buttons) */
     .toolbar {
       display: flex;
       flex-direction: column;
       gap: 12px;
       margin-bottom: 18px;
-      padding: 16px;
+      padding: 14px 16px;
       border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -300,8 +308,8 @@
 
     .search-wrap {
       position: relative;
-      flex: 1 1 240px;
-      max-width: 360px;
+      flex: 1 1 260px;
+      max-width: 380px;
     }
 
     .search-wrap input {
@@ -326,7 +334,8 @@
       left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 13px;
+      width: 15px;
+      height: 15px;
       color: var(--ink-muted);
       pointer-events: none;
     }
@@ -360,7 +369,7 @@
     /* Two-Column Guest Workspace on PC */
     .guest-layout {
       display: grid;
-      grid-template-columns: 1fr 370px;
+      grid-template-columns: 1fr 380px;
       gap: 20px;
       align-items: start;
     }
@@ -527,10 +536,17 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 190px;
+      max-height: 220px;
       overflow-y: auto;
       margin-bottom: 14px;
       padding-right: 4px;
+    }
+
+    .cart-item {
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
     }
 
     .cart-row {
@@ -539,9 +555,18 @@
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: var(--bg-soft);
+    }
+
+    .cart-note {
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink);
     }
 
     .field {
@@ -566,7 +591,7 @@
       outline: none;
     }
 
-    .field input:focus, .field select:focus {
+    .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--coral);
       background: #fff;
     }
@@ -629,7 +654,7 @@
 
     .staff-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
     }
 
@@ -655,17 +680,6 @@
       color: #8f3b21;
     }
 
-    pre {
-      margin: 6px 0 0;
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--ink-muted);
-      overflow-x: auto;
-    }
-
     .dummy-banner {
       display: inline-flex;
       align-items: center;
@@ -676,6 +690,63 @@
       border-radius: 999px;
       background: var(--surface-amber);
       color: #8c5300;
+    }
+
+    /* Custom Toast & Modal (Anti Browser alert/prompt) */
+    .toast-box {
+      position: fixed;
+      top: 76px;
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(43, 33, 30, 0.25);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast.err {
+      background: #c72c41;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(43, 33, 30, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(43, 33, 30, 0.25);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 960px) {
@@ -713,6 +784,7 @@
       .topbar-inner { padding: 10px 14px; }
       .shell { padding: 14px 12px 96px; }
       .menu-grid { grid-template-columns: 1fr; }
+      .nav-links { width: 100%; justify-content: center; order: 3; }
     }
   </style>
 </head>
@@ -741,14 +813,68 @@
   </header>
 
   <main class="shell" id="app"></main>
+  <div class="toast-box" id="toast-box"></div>
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
 
   <script>
     const app = document.getElementById('app');
     const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const rp = x => 'Rp' + Number(x).toLocaleString('id-ID');
     const names = { room: 'Room Service', drugstore: 'Drugstore', laundry: 'Laundry' };
+    const VALID_ROOMS = [
+      '101','102','103','104','105',
+      '201','202','203','204','205','206','207','208','209','210','211',
+      '301','302','303','304','305','306','307','308','309','310','311'
+    ];
 
-    let catalog = [], service = 'room', activeCat = 'Semua', searchQuery = '', cart = {}, data, page = 'Dashboard', isDummyMode = false;
+    let catalog = [], service = 'room', activeCat = 'Semua', searchQuery = '', cart = {}, notes = {}, data, page = 'Dashboard', isDummyMode = false;
+
+    function toast(msg, isErr = false) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'toast' + (isErr ? ' err' : '');
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function openModal(title, fields, onSubmit) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const card = document.getElementById('modal-card');
+      card.innerHTML =
+        '<h3 style="margin:0 0 14px;font-size:18px;">' + esc(title) + '</h3>' +
+        '<form id="modal-form">' +
+        fields.map(f =>
+          '<label class="field">' + esc(f.label) +
+          '<input name="' + esc(f.name) + '" type="' + esc(f.type || 'text') + '" placeholder="' + esc(f.placeholder || '') + '" ' + (f.required ? 'required' : '') + ' value="' + esc(f.value ?? '') + '">' +
+          '</label>'
+        ).join('') +
+        '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">' +
+        '<button type="button" onclick="closeModal()">Batal</button>' +
+        '<button class="primary" type="submit">Simpan</button>' +
+        '</div></form>';
+      backdrop.classList.add('open');
+      document.getElementById('modal-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type=submit]');
+        btn.disabled = true;
+        try {
+          const vals = Object.fromEntries(new FormData(e.target));
+          await onSubmit(vals);
+          closeModal();
+        } catch (err) {
+          toast(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
 
     async function api(action, b) {
       const r = await fetch('/api/index?action=' + action, b === undefined ? {} : {
@@ -762,7 +888,7 @@
     }
 
     async function run(f) {
-      try { await f(); } catch (e) { alert(e.message); }
+      try { await f(); } catch (e) { toast(e.message, true); }
     }
 
     function syncTopNav(mode) {
@@ -779,14 +905,19 @@
       activeCat = 'Semua';
       searchQuery = '';
       cart = {};
+      notes = {};
       if (!catalog.length) return guest();
       drawGuest();
     }
 
     function setQty(id, delta) {
       const next = Math.max(0, Math.min(99, (cart[id] || 0) + delta));
-      if (next === 0) delete cart[id];
-      else cart[id] = next;
+      if (next === 0) {
+        delete cart[id];
+        delete notes[id];
+      } else {
+        cart[id] = next;
+      }
       drawGuest();
     }
 
@@ -818,7 +949,7 @@
         .filter(([, q]) => q > 0)
         .map(([id, qty]) => {
           const item = serviceItems.find(x => x.id === id);
-          return item ? { ...item, qty } : null;
+          return item ? { ...item, qty, note: notes[id] || '' } : null;
         })
         .filter(Boolean);
 
@@ -862,22 +993,19 @@
 
         <section class="toolbar">
           <div class="toolbar-top">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${Object.entries(names).map(([k, v]) => `
-                <button class="${service === k ? 'primary' : ''}" onclick="switchService('${k}')">${v}</button>
-              `).join('')}
+            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">
+              Kategori <strong style="color:var(--ink);">${names[service]}</strong> (${filtered.length} menu)
             </div>
-
             <div class="search-wrap">
-              <span class="search-icon">🔍</span>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input type="search" value="${esc(searchQuery)}" placeholder="Cari menu atau kategori..." oninput="searchQuery=this.value;drawGuest()">
             </div>
           </div>
 
           <div class="cat-scroll">
-            ${categories.map(c => `
-              <button class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="activeCat='${esc(c)}';drawGuest()">${esc(c)}</button>
-            `).join('')}
+            ${categories.map(c =>
+              '<button class="cat-chip ' + (activeCat === c ? 'active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'
+            ).join('')}
           </div>
         </section>
 
@@ -905,9 +1033,9 @@
                     <span class="price">${rp(m.price)}</span>
                     ${m.active ? `
                       <div class="stepper">
-                        <button type="button" onclick="setQty('${m.id}',-1)">−</button>
+                        <button type="button" onclick="setQty('${esc(m.id)}',-1)">−</button>
                         <span>${qty}</span>
-                        <button type="button" class="plus" onclick="setQty('${m.id}',1)">+</button>
+                        <button type="button" class="plus" onclick="setQty('${esc(m.id)}',1)">+</button>
                       </div>
                     ` : `<span class="sold-out">Habis</span>`}
                   </div>
@@ -925,9 +1053,12 @@
             ${cartEntries.length ? `
               <div class="cart-list">
                 ${cartEntries.map(x => `
-                  <div class="cart-row">
-                    <span><strong>${x.qty}×</strong> ${esc(x.name)}</span>
-                    <strong>${rp(x.price * x.qty)}</strong>
+                  <div class="cart-item">
+                    <div class="cart-row">
+                      <span><strong>${x.qty}×</strong> ${esc(x.name)}</span>
+                      <strong>${rp(x.price * x.qty)}</strong>
+                    </div>
+                    <input class="cart-note" placeholder="Catatan opsional (cth: tidak pedas)..." maxlength="300" value="${esc(x.note)}" oninput="notes['${esc(x.id)}']=this.value">
                   </div>
                 `).join('')}
               </div>
@@ -935,13 +1066,16 @@
 
             <form onsubmit="event.preventDefault();send(this)">
               <label class="field">Nomor Kamar
-                <input name="room" placeholder="Contoh: 201" required>
+                <select name="room" required>
+                  <option value="">-- Pilih Nomor Kamar --</option>
+                  ${VALID_ROOMS.map(rm => '<option value="' + rm + '">Kamar ' + rm + '</option>').join('')}
+                </select>
               </label>
               <label class="field">Nama Tamu
                 <input name="guest" placeholder="Nama lengkap tamu" required>
               </label>
-              <label class="field">WhatsApp
-                <input name="wa" placeholder="08xxxxxxxxxx" required>
+              <label class="field">Nomor WhatsApp (8–16 digit angka)
+                <input name="wa" placeholder="Contoh: 081234567890" pattern="\\+?\\d{8,16}" title="Masukkan 8–16 digit angka tanpa spasi atau tanda hubung" required>
               </label>
 
               <label class="agree-row">
@@ -949,32 +1083,38 @@
                 <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran. Pesanan tidak dapat dibatalkan sendiri.</span>
               </label>
 
-              <button class="primary" type="submit" style="width:100%;">Kirim Pesanan (${rp(totalPrice)})</button>
+              <button class="primary" type="submit" style="width:100%;" ${cartEntries.length === 0 ? 'disabled' : ''}>Kirim Pesanan (${rp(totalPrice)})</button>
             </form>
           </aside>
         </div>
 
         ${totalQty > 0 ? `
           <div class="mobile-cart-bar">
-            <div>
-              <strong style="font-size:14px;">${totalQty} Item · ${rp(totalPrice)}</strong>
-            </div>
+            <div><strong style="font-size:14px;">${totalQty} Item · ${rp(totalPrice)}</strong></div>
             <a href="#checkout-section">Lanjut Pesan →</a>
           </div>
         ` : ''}
       `;
+
+      app.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.onclick = () => { activeCat = btn.dataset.cat; drawGuest(); };
+      });
     }
 
     async function send(f) {
-      await run(async () => {
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
         if (isDummyMode) throw Error('Mode Preview (Data Dummy): hubungkan ke server/API untuk mengirim pesanan nyata.');
         const b = Object.fromEntries(new FormData(f));
         b.agreed = f.agreed.checked;
         b.service = service;
-        b.items = Object.entries(cart).filter(x => x[1] > 0).map(([id, qty]) => ({ id, qty }));
+        b.items = Object.entries(cart).filter(x => x[1] > 0).map(([id, qty]) => ({ id, qty, note: notes[id] || '' }));
         const r = await api('order', b);
         cart = {};
+        notes = {};
         drawGuest();
+        toast('Pesanan berhasil disimpan!');
         app.insertAdjacentHTML('afterbegin', `
           <div class="notice-card">
             <div>
@@ -985,13 +1125,17 @@
           </div>
         `);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function login() {
       syncTopNav('staff');
       app.innerHTML = `
-        <form class="checkout-panel" style="max-width:440px;margin:24px auto;" onsubmit="event.preventDefault();run(async()=>{await api('login',Object.fromEntries(new FormData(this)));page='Dashboard';await staff()})">
+        <form class="checkout-panel" style="max-width:440px;margin:24px auto;" onsubmit="event.preventDefault();submitLogin(this)">
           <div class="panel-banner">
             <h3>Akses Staf Celebes</h3>
             <small>Masuk untuk mengelola pesanan, stok, &amp; POS</small>
@@ -1007,6 +1151,21 @@
       `;
     }
 
+    async function submitLogin(f) {
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        await api('login', Object.fromEntries(new FormData(f)));
+        page = 'Dashboard';
+        await staff();
+        toast('Login berhasil');
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     async function staff() {
       syncTopNav('staff');
       data = await api('staff');
@@ -1018,11 +1177,22 @@
       drawStaff();
     }
 
+    function formatAuditDetail(a) {
+      const d = a.detail || {};
+      if (a.action === 'confirm') return 'Mengonfirmasi pesanan ID ' + esc(d.id || '');
+      if (a.action === 'cancel') return 'Membatalkan pesanan ID ' + esc(d.id || '') + ' — Alasan: ' + esc(d.reason || '-');
+      if (a.action === 'pos') return 'Input Nota POS #' + esc(d.bill || '-') + ' untuk pesanan ' + esc(d.id || '');
+      if (a.action === 'stock') return 'Koreksi stok item #' + esc(d.id || '') + ': ' + esc(d.before ?? 'Belum diatur') + ' → ' + esc(d.stock) + ' pcs (' + esc(d.reason || '-') + ')';
+      if (a.action === 'user') return 'Membuat akun baru ' + esc(d.phone || '') + ' sebagai ' + esc(d.role || '');
+      return esc(JSON.stringify(d));
+    }
+
     function drawStaff() {
       syncTopNav('staff');
       const role = data.user.role;
       const all = data.orders;
       const valid = all.filter(o => o.status !== 'cancelled');
+      const pendingCount = all.filter(o => o.status === 'pending').length;
       const sum = a => a.reduce((n, o) => n + o.total, 0);
       const pages = [
         'Dashboard',
@@ -1053,33 +1223,59 @@
               <div class="stat-num" style="margin-top:6px;">${rp(sum(valid.filter(o => !o.bill)))}</div>
             </article>
             <article class="stat-box white">
-              <div class="stat-lbl">04 · Dibatalkan</div>
-              <div class="stat-num" style="margin-top:6px;">${all.length - valid.length}</div>
+              <div class="stat-lbl">04 · Menunggu Konfirmasi / Batal</div>
+              <div class="stat-num" style="margin-top:6px;">${pendingCount} / ${all.length - valid.length}</div>
             </article>
           </section>
         `;
       } else if (page === 'Kelola Pengguna') {
+        const users = data.users || [];
+        const cnt = r => users.filter(u => u.role === r).length;
         body = `
-          <form class="checkout-panel" style="max-width:540px;" onsubmit="event.preventDefault();run(async()=>{await api('user',Object.fromEntries(new FormData(this)));alert('Akun dibuat');this.reset()})">
-            <label class="field">Nama<input name="name" placeholder="Nama" required></label>
-            <label class="field">Nomor HP<input name="phone" placeholder="08xxxxxxxxxx" required></label>
-            <label class="field">Password<input name="password" type="password" minlength="12" placeholder="Min. 12 karakter" required></label>
-            <label class="field">Role
-              <select name="role">
-                <option value="plus">Admin Plus</option>
-                <option value="inventory">Admin Inventory</option>
-                <option value="cashier">Kasir</option>
-              </select>
-            </label>
-            <button class="primary" type="submit">Buat Akun</button>
-          </form>
+          <div class="guest-layout">
+            <section class="staff-grid">
+              ${users.map(u => `
+                <article class="staff-card">
+                  <div>
+                    <span class="badge-cat">${esc(u.role.toUpperCase())}</span>
+                    <h3 class="item-name">${esc(u.name)}</h3>
+                    <p class="item-desc">HP: ${esc(u.phone)}</p>
+                  </div>
+                  <div class="card-foot">
+                    <span class="status-pill">${u.active ? 'Aktif' : 'Nonaktif'}</span>
+                  </div>
+                </article>
+              `).join('')}
+            </section>
+
+            <form class="checkout-panel" onsubmit="event.preventDefault();createUser(this)">
+              <div class="panel-banner">
+                <h3>Tambah Staf Baru</h3>
+                <small>Kuota: Plus ${cnt('plus')}/2 · Inventory ${cnt('inventory')}/3 · Kasir ${cnt('cashier')}/1</small>
+              </div>
+              <label class="field">Nama<input name="name" placeholder="Nama lengkap" required></label>
+              <label class="field">Nomor HP (08...)<input name="phone" placeholder="08xxxxxxxxxx" required></label>
+              <label class="field">Password<input name="password" type="password" minlength="12" placeholder="Min. 12 karakter" required></label>
+              <label class="field">Role
+                <select name="role">
+                  <option value="plus">Admin Plus</option>
+                  <option value="inventory">Admin Inventory</option>
+                  <option value="cashier">Kasir</option>
+                </select>
+              </label>
+              <button class="primary" type="submit" style="width:100%;">Buat Akun</button>
+            </form>
+          </div>
         `;
       } else if (page === 'Riwayat Aktivitas Staf') {
         body = `<section class="staff-grid">${data.audit.map(a => `
           <article class="staff-card">
-            <div style="font-size:12px;color:var(--ink-muted);">${esc(a.created)} · ${esc(a.actor)}</div>
-            <strong style="color:var(--coral);">${esc(a.action)}</strong>
-            <pre>${esc(JSON.stringify(a.detail))}</pre>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="badge-cat">${esc(a.action.toUpperCase())}</span>
+              <span style="font-size:11px;color:var(--ink-muted);">${esc(new Date(a.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA</span>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink);">${formatAuditDetail(a)}</div>
+            <div style="font-size:12px;color:var(--ink-muted);">Oleh: ${esc(a.actor)}</div>
           </article>
         `).join('')}</section>`;
       } else if (page === 'Laporan Persediaan') {
@@ -1091,7 +1287,7 @@
             </div>
             <div class="card-foot">
               <span class="price">${m.stock ?? 'Belum diatur'} pcs</span>
-              ${role !== 'cashier' ? `<button onclick="stock('${m.id}')">Koreksi Stok</button>` : ''}
+              ${role !== 'cashier' ? `<button onclick="stock('${esc(m.id)}','${esc(m.name)}')">Koreksi Stok</button>` : ''}
             </div>
           </article>
         `).join('')}</section>`;
@@ -1103,34 +1299,39 @@
           page === 'Data Sudah Input POS' ? !!o.bill :
           page === 'Dibatalkan oleh Tamu' ? o.status === 'cancelled' : true
         );
-        body = `<section class="staff-grid">${rows.map(o => `
-          <article class="staff-card">
-            <div>
-              <div style="font-size:12px;color:var(--ink-muted);">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</div>
-              <h3 class="item-name">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
-            </div>
-            <div style="font-size:13px;color:var(--ink-muted);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:8px 0;">
-              ${o.items.map(i => `<div style="display:flex;justify-content:space-between;"><span>${esc(i.name)} × ${i.qty}</span><span>${rp(i.price * i.qty)}</span></div>`).join('')}
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="price">${rp(o.total)}</span>
-                <span class="status-pill">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan oleh Tamu' })[o.status])}</span>
+        body = rows.length === 0
+          ? `<div class="staff-card" style="text-align:center;padding:32px;"><strong>Belum ada data di menu "${esc(page)}"</strong></div>`
+          : `<section class="staff-grid">${rows.map(o => `
+            <article class="staff-card">
+              <div>
+                <div style="font-size:12px;color:var(--ink-muted);">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</div>
+                <h3 class="item-name">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
+                <div style="font-size:12px;color:var(--ink-muted);">WA: ${esc(o.wa)}</div>
               </div>
-              <div style="font-size:12px;color:var(--ink-muted);margin-top:6px;">
-                ${o.bill ? 'Sudah input POS' : o.status === 'cancelled' ? 'Tidak perlu input' : 'Belum input POS'}
-                ${o.bill || o.reason ? ' · ' + esc(o.bill || o.reason) : ''}
+              <div style="font-size:13px;color:var(--ink-muted);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:8px 0;">
+                ${o.items.map(i =>
+                  '<div style="display:flex;justify-content:space-between;gap:8px;"><span>' + esc(i.name) + ' × ' + i.qty + (i.note ? ' <em style="color:var(--coral);">(' + esc(i.note) + ')</em>' : '') + '</span><span>' + rp(i.price * i.qty) + '</span></div>'
+                ).join('')}
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                ${role === 'cashier' && o.status === 'pending'
-                  ? `<button class="primary" onclick="act('${o.id}','confirm')">Konfirmasi</button><button class="danger" onclick="act('${o.id}','cancel')">Dibatalkan oleh Tamu</button>`
-                  : role === 'cashier' && o.status === 'confirmed' && !o.bill
-                    ? `<button class="primary" onclick="act('${o.id}','pos')">Input POS</button>`
-                    : ''}
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="price">${rp(o.total)}</span>
+                  <span class="status-pill">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan oleh Tamu' })[o.status])}</span>
+                </div>
+                <div style="font-size:12px;color:var(--ink-muted);margin-top:6px;">
+                  ${o.bill ? 'Sudah input POS' : o.status === 'cancelled' ? 'Tidak perlu input' : 'Belum input POS'}
+                  ${o.bill || o.reason ? ' · ' + esc(o.bill || o.reason) : ''}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                  ${role === 'cashier' && o.status === 'pending'
+                    ? `<button class="primary" onclick="act('${esc(o.id)}','confirm')">Konfirmasi</button><button class="danger" onclick="act('${esc(o.id)}','cancel')">Batalkan</button>`
+                    : role === 'cashier' && o.status === 'confirmed' && !o.bill
+                      ? `<button class="primary" onclick="act('${esc(o.id)}','pos')">Input Nota POS</button>`
+                      : ''}
+                </div>
               </div>
-            </div>
-          </article>
-        `).join('')}</section>`;
+            </article>
+          `).join('')}</section>`;
       }
 
       app.innerHTML = `
@@ -1142,42 +1343,75 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button onclick="run(staff)">Segarkan</button>
-              <button class="danger" onclick="run(async()=>{await api('logout',{});guest()})">Keluar</button>
+              <button class="danger" onclick="run(async()=>{await api('logout',{});toast('Berhasil keluar');guest()})">Keluar</button>
             </div>
           </div>
 
           <div class="cat-scroll">
-            ${pages.map(p => `<button class="cat-chip ${page === p ? 'active' : ''}" onclick="nav('${p}')">${p}</button>`).join('')}
+            ${pages.map(p => `<button class="cat-chip ${page === p ? 'active' : ''}" data-page="${esc(p)}">${esc(p)}${p === 'Pesanan Masuk' && pendingCount ? ' (' + pendingCount + ')' : ''}</button>`).join('')}
           </div>
         </section>
 
         ${body}
       `;
-    }
 
-    async function act(id, kind) {
-      let b = { id, kind };
-      if (kind === 'cancel') {
-        b.reason = prompt('Alasan pembatalan');
-        if (!b.reason) return;
-      }
-      if (kind === 'pos') {
-        b.bill = prompt('Nomor nota POS');
-        if (!b.bill) return;
-      }
-      await run(async () => {
-        await api('action', b);
-        await staff();
+      app.querySelectorAll('.cat-chip[data-page]').forEach(btn => {
+        btn.onclick = () => nav(btn.dataset.page);
       });
     }
 
-    async function stock(id) {
-      const v = prompt('Jumlah stok fisik');
-      if (v === null || !v.trim()) return;
-      const reason = prompt('Alasan koreksi');
-      if (!reason) return;
-      await run(async () => {
-        await api('stock', { id, stock: Number(v), reason });
+    async function createUser(f) {
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        await api('user', Object.fromEntries(new FormData(f)));
+        toast('Akun staf berhasil dibuat');
+        f.reset();
+        await staff();
+      } catch (e) {
+        toast(e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function act(id, kind) {
+      if (kind === 'confirm') {
+        await run(async () => {
+          await api('action', { id, kind });
+          toast('Pesanan dikonfirmasi');
+          await staff();
+        });
+        return;
+      }
+      if (kind === 'cancel') {
+        openModal('Batalkan Pesanan', [
+          { name: 'reason', label: 'Alasan Pembatalan', placeholder: 'Contoh: Tamu batal via telepon kamar', required: true }
+        ], async (vals) => {
+          await api('action', { id, kind, reason: vals.reason });
+          toast('Pesanan dibatalkan');
+          await staff();
+        });
+        return;
+      }
+      if (kind === 'pos') {
+        openModal('Input Nomor Nota POS', [
+          { name: 'bill', label: 'Nomor Nota POS', placeholder: 'Contoh: POS-202612-003', required: true }
+        ], async (vals) => {
+          await api('action', { id, kind, bill: vals.bill });
+          toast('Nota POS tersimpan & stok diperbarui');
+          await staff();
+        });
+      }
+    }
+
+    function stock(id, name) {
+      openModal('Koreksi Stok: ' + name, [
+        { name: 'stock', label: 'Jumlah Stok Fisik (pcs)', type: 'number', placeholder: 'Contoh: 20', required: true },
+        { name: 'reason', label: 'Alasan Koreksi', placeholder: 'Contoh: Stok opname harian', required: true }
+      ], async (vals) => {
+        await api('stock', { id, stock: Number(vals.stock), reason: vals.reason });
+        toast('Stok berhasil diperbarui');
         await staff();
       });
     }
