@@ -1,2 +1,829 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Celebes E-Menu V.1.54 Online</title><style>body{margin:0;background:#faf6ee;color:#541b32;font:16px system-ui}header{background:#421326;color:#e8d2a4;padding:24px}main{max-width:1050px;margin:auto;padding:20px}button,input,select,textarea{font:inherit;padding:10px;margin:5px;border:1px solid #c5a981;border-radius:7px}button{background:#541b32;color:white;cursor:pointer}article{background:white;border:1px solid #dfcbb2;padding:15px;margin:10px 0;border-radius:10px}label{display:block}nav{display:flex;flex-wrap:wrap}small{color:#866c57}input[type=number]{width:80px}</style><header><h1>CELEBES HOTEL</h1>E-MENU V.1.54 · Online <button onclick="guest()">Tamu</button><button onclick="login()">Akses Staf</button></header><main id="app"></main><script>
-const app=document.getElementById('app'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),rp=x=>'Rp'+Number(x).toLocaleString('id-ID'),names={room:'Room Service',drugstore:'Drugstore',laundry:'Laundry'};let catalog=[],service='room',cart={},data,page='Dashboard';async function api(action,b){const r=await fetch('/api/index?action='+action,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error||'Server gagal');return d}async function run(f){try{await f()}catch(e){alert(e.message)}}async function guest(){await run(async()=>{catalog=await api('catalog');drawGuest()})}function drawGuest(){app.innerHTML='<h2>Selamat datang</h2><nav>'+Object.entries(names).map(([k,v])=>`<button onclick="service='${k}';cart={};drawGuest()">${v}</button>`).join('')+'</nav><h2>'+names[service]+'</h2>'+catalog.filter(m=>m.service===service).map(m=>`<article><small>${esc(m.category)}</small><h3>${esc(m.name)}</h3>${rp(m.price)} ${m.active?`<label>Jumlah <input type="number" min="0" max="99" value="${cart[m.id]||0}" onchange="cart['${m.id}']=Number(this.value)"></label>`:' · Habis'}</article>`).join('')+`<form onsubmit="event.preventDefault();send(this)"><label>Nomor kamar <input name="room" required></label><label>Nama tamu <input name="guest" required></label><label>WhatsApp <input name="wa" required></label><label><input type="checkbox" name="agreed" required> Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran. Pesanan tidak dapat dibatalkan sendiri.</label><button>Kirim pesanan</button></form>`}async function send(f){await run(async()=>{const b=Object.fromEntries(new FormData(f));b.agreed=f.agreed.checked;b.service=service;b.items=Object.entries(cart).filter(x=>x[1]>0).map(([id,qty])=>({id,qty}));const r=await api('order',b);cart={};drawGuest();app.insertAdjacentHTML('afterbegin',`<article>Pesanan tersimpan: ${esc(r.id)} · ${rp(r.total)} <a href="https://wa.me/6282189001285?text=${encodeURIComponent('Pesanan E-Menu '+r.id+' kamar '+b.room)}">Hubungi hotel via WhatsApp</a></article>`)})}function login(){app.innerHTML='<h2>Akses Staf</h2><form onsubmit="event.preventDefault();run(async()=>{await api(\'login\',Object.fromEntries(new FormData(this)));page=\'Dashboard\';await staff()})"><label>Nomor HP <input name="phone" required></label><label>Password <input type="password" name="password" required></label><button>Masuk</button></form>'}async function staff(){data=await api('staff');drawStaff()}function nav(p){page=p;drawStaff()}function drawStaff(){const role=data.user.role,all=data.orders,valid=all.filter(o=>o.status!=='cancelled'),sum=a=>a.reduce((n,o)=>n+o.total,0);let pages=['Dashboard',...(role==='cashier'?['Pesanan Masuk','Pesanan Terkonfirmasi']:[]),'Data Belum Input POS','Data Sudah Input POS','Dibatalkan oleh Tamu','Laporan Transaksi Tamu','Laporan Persediaan',...(role==='plus'?['Kelola Pengguna','Riwayat Aktivitas Staf']:[])];app.innerHTML=`<h2>${esc(data.user.name)} · ${esc(role)}</h2><nav>${pages.map(p=>`<button onclick="nav('${p}')">${p}</button>`).join('')}<button onclick="run(staff)">Segarkan</button><button onclick="run(async()=>{await api('logout',{});guest()})">Keluar</button></nav><h2>${page}</h2>`;if(page==='Dashboard'){app.innerHTML+=`<article>Total nilai pesanan ${rp(sum(valid))}</article><article>Sudah input POS ${rp(sum(valid.filter(o=>o.bill)))}</article><article>Belum input POS ${rp(sum(valid.filter(o=>!o.bill)))}</article><article>Dibatalkan ${all.length-valid.length}</article>`;return}if(page==='Kelola Pengguna'){app.innerHTML+=`<form onsubmit="event.preventDefault();run(async()=>{await api('user',Object.fromEntries(new FormData(this)));alert('Akun dibuat');this.reset()})"><input name="name" placeholder="Nama" required><input name="phone" placeholder="Nomor HP" required><input name="password" type="password" minlength="12" required><select name="role"><option value="plus">Admin Plus</option><option value="inventory">Admin Inventory</option><option value="cashier">Kasir</option></select><button>Buat akun</button></form>`;return}if(page==='Riwayat Aktivitas Staf'){app.innerHTML+=data.audit.map(a=>`<article>${esc(a.created)} · ${esc(a.actor)} · ${esc(a.action)}<pre>${esc(JSON.stringify(a.detail))}</pre></article>`).join('');return}if(page==='Laporan Persediaan'){app.innerHTML+=data.items.filter(m=>['Minuman','Drugstore'].includes(m.category)).map(m=>`<article>${esc(m.name)} · ${m.stock??'Belum diatur'} pcs ${role!=='cashier'?`<button onclick="stock('${m.id}')">Koreksi stok</button>`:''}</article>`).join('');return}const rows=all.filter(o=>page==='Pesanan Masuk'?o.status==='pending':page==='Pesanan Terkonfirmasi'?o.status==='confirmed':page==='Data Belum Input POS'?o.status!=='cancelled'&&!o.bill:page==='Data Sudah Input POS'?!!o.bill:page==='Dibatalkan oleh Tamu'?o.status==='cancelled':true);app.innerHTML+=rows.map(o=>`<article><small>${esc(new Date(o.created).toLocaleString('id-ID',{timeZone:'Asia/Makassar'}))} WITA · ${names[o.service]}</small><h3>Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>${o.items.map(i=>`<div>${esc(i.name)} × ${i.qty} · ${rp(i.price*i.qty)}</div>`).join('')}<p>${rp(o.total)} · ${esc(({pending:'Menunggu Konfirmasi',confirmed:'Terkonfirmasi',cancelled:'Dibatalkan oleh Tamu'})[o.status])} · ${o.bill?'Sudah input POS':o.status==='cancelled'?'Tidak perlu input':'Belum input POS'}</p>${esc(o.bill||o.reason||'')}${role==='cashier'&&o.status==='pending'?`<button onclick="act('${o.id}','confirm')">Konfirmasi</button><button onclick="act('${o.id}','cancel')">Dibatalkan oleh Tamu</button>`:role==='cashier'&&o.status==='confirmed'&&!o.bill?`<button onclick="act('${o.id}','pos')">Input POS</button>`:''}</article>`).join('')}async function act(id,kind){let b={id,kind};if(kind==='cancel'){b.reason=prompt('Alasan pembatalan');if(!b.reason)return}if(kind==='pos'){b.bill=prompt('Nomor nota POS');if(!b.bill)return}await run(async()=>{await api('action',b);await staff()})}async function stock(id){const v=prompt('Jumlah stok fisik');if(v===null||!v.trim())return;const reason=prompt('Alasan koreksi');if(!reason)return;await run(async()=>{await api('stock',{id,stock:Number(v),reason});await staff()})}guest();</script></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Celebes E-Menu V.1.54 · Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #220509;
+      --bg-wine: #3b0911;
+      --bg-crimson: #590f1b;
+      --card-bg: rgba(34, 6, 10, 0.72);
+      --card-bg-soft: rgba(59, 10, 18, 0.55);
+      --card-border: rgba(246, 233, 212, 0.16);
+      --card-border-strong: rgba(246, 233, 212, 0.34);
+      --cream: #f6e9d4;
+      --cream-muted: #cbb397;
+      --gold-soft: #e2c799;
+      --accent: #a82032;
+      --danger: #ff7b89;
+      --ok: #8ce0b3;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(145, 22, 39, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(120, 17, 31, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(92, 12, 23, 0.45) 0%, transparent 55%),
+        linear-gradient(160deg, #2b060c 0%, #190306 55%, #28060b 100%);
+      background-attachment: fixed;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Editorial Hero Header */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 28px 28px 24px;
+      margin-bottom: 22px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(168, 32, 50, 0.45), transparent 55%),
+        linear-gradient(135deg, rgba(66, 10, 19, 0.94), rgba(32, 5, 9, 0.96));
+      border: 1px solid var(--card-border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -40% -10% auto auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 233, 212, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cream);
+      box-shadow: 0 0 10px rgba(246, 233, 212, 0.8);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+
+    .hero-sub {
+      margin: 10px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Buttons & Pills */
+    button, .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border-strong);
+      background: rgba(246, 233, 212, 0.08);
+      color: var(--cream);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover, .btn:hover {
+      background: rgba(246, 233, 212, 0.18);
+      border-color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: var(--cream);
+      color: #2b060c;
+      border-color: var(--cream);
+    }
+
+    button.primary:hover {
+      background: #fff6e8;
+      box-shadow: 0 8px 24px rgba(246, 233, 212, 0.25);
+    }
+
+    button.danger {
+      border-color: rgba(255, 123, 137, 0.45);
+      color: #ffd3d8;
+      background: rgba(168, 32, 50, 0.28);
+    }
+
+    /* Navigation Tabs */
+    .bento-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .bento-nav button.active {
+      background: var(--cream);
+      color: #2b060c;
+      border-color: var(--cream);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    /* Bento Grids */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .bento-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(64, 11, 20, 0.72), rgba(26, 4, 8, 0.86));
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--card-border-strong);
+    }
+
+    .bento-card.selected {
+      border-color: var(--cream);
+      box-shadow: 0 0 0 1px rgba(246, 233, 212, 0.4), 0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: #2b060c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    .item-title {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--cream);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(246, 233, 212, 0.1);
+    }
+
+    .price-tag {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .sold-out {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--danger);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 123, 137, 0.35);
+    }
+
+    /* Forms & Inputs */
+    .panel {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(52, 8, 16, 0.85), rgba(24, 4, 8, 0.92));
+      border: 1px solid var(--card-border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    input, select, textarea {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--cream);
+      background: rgba(18, 3, 6, 0.72);
+      border: 1px solid var(--card-border-strong);
+      border-radius: 12px;
+      padding: 11px 13px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cream);
+      box-shadow: 0 0 0 2px rgba(246, 233, 212, 0.18);
+    }
+
+    input[type="number"] {
+      width: 78px;
+      text-align: center;
+      padding: 7px 8px;
+      font-weight: 700;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 18px;
+      font-size: 13px;
+      color: var(--cream-muted);
+      cursor: pointer;
+    }
+
+    .agree-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--cream);
+    }
+
+    .notice-card {
+      margin-bottom: 18px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(72, 18, 28, 0.9), rgba(34, 6, 11, 0.95));
+      border: 1px solid var(--cream);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notice-card a {
+      color: #2b060c;
+      background: var(--cream);
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .order-items {
+      font-size: 13px;
+      color: var(--cream-muted);
+      border-top: 1px solid rgba(246, 233, 212, 0.1);
+      border-bottom: 1px solid rgba(246, 233, 212, 0.1);
+      padding: 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .order-item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(246, 233, 212, 0.1);
+      border: 1px solid var(--card-border-strong);
+      color: var(--cream);
+    }
+
+    pre {
+      margin: 6px 0 0;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(12, 2, 4, 0.75);
+      border: 1px solid var(--card-border);
+      color: var(--cream-muted);
+      font-size: 12px;
+      overflow-x: auto;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 20px 18px; border-radius: 18px; }
+      .panel { padding: 16px; }
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="brand-eyebrow"><span class="brand-dot"></span> CELEBES HOTEL · IN-ROOM HOSPITALITY</div>
+          <h1 class="hero-title">Celebes E-Menu</h1>
+          <div class="hero-sub">
+            <span>V.1.54 ONLINE</span>
+            <span>·</span>
+            <span>ROOM SERVICE</span>
+            <span>·</span>
+            <span>DRUGSTORE</span>
+            <span>·</span>
+            <span>LAUNDRY</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" onclick="guest()">Mode Tamu</button>
+          <button onclick="login()">Akses Staf</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <script>
+    const app = document.getElementById('app');
+    const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const rp = x => 'Rp' + Number(x).toLocaleString('id-ID');
+    const names = { room: 'Room Service', drugstore: 'Drugstore', laundry: 'Laundry' };
+    let catalog = [], service = 'room', cart = {}, data, page = 'Dashboard';
+
+    async function api(action, b) {
+      const r = await fetch('/api/index?action=' + action, b === undefined ? {} : {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(b)
+      });
+      const d = await r.json();
+      if (!r.ok) throw Error(d.error || 'Server gagal');
+      return d;
+    }
+
+    async function run(f) {
+      try { await f(); } catch (e) { alert(e.message); }
+    }
+
+    async function guest() {
+      await run(async () => {
+        catalog = await api('catalog');
+        drawGuest();
+      });
+    }
+
+    function drawGuest() {
+      const items = catalog.filter(m => m.service === service);
+      const selectedCount = Object.values(cart).filter(q => q > 0).length;
+      const estTotal = items.reduce((sum, m) => sum + ((cart[m.id] || 0) * m.price), 0);
+
+      app.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-tag">01 · PILIH LAYANAN</div>
+            <h2 class="section-title">${names[service]}</h2>
+          </div>
+          <div class="section-tag">${items.length} MENU TERSEDIA</div>
+        </div>
+
+        <nav class="bento-nav">
+          ${Object.entries(names).map(([k, v]) =>
+            `<button class="${service === k ? 'active' : ''}" onclick="service='${k}';cart={};drawGuest()">${v}</button>`
+          ).join('')}
+        </nav>
+
+        <section class="bento-grid">
+          ${items.map((m, idx) => {
+            const qty = cart[m.id] || 0;
+            return `
+              <article class="bento-card ${qty > 0 ? 'selected' : ''}">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <span class="cat-label">${esc(m.category)}</span>
+                    <span class="pill-num">${String(idx + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h3 class="item-title">${esc(m.name)}</h3>
+                </div>
+                <div class="price-row">
+                  <span class="price-tag">${rp(m.price)}</span>
+                  ${m.active
+                    ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cream-muted);">Qty
+                        <input type="number" min="0" max="99" value="${qty}" onchange="cart['${m.id}']=Number(this.value);drawGuest()">
+                      </label>`
+                    : `<span class="sold-out">Habis</span>`}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </section>
+
+        <form class="panel" onsubmit="event.preventDefault();send(this)">
+          <div class="section-head" style="margin-top:0;">
+            <div>
+              <div class="section-tag">02 · KONFIRMASI PESANAN</div>
+              <h2 class="section-title" style="font-size:1.7rem;">Data Tamu &amp; Pengantaran</h2>
+            </div>
+            <div class="status-badge">${selectedCount} Item · ${rp(estTotal)}</div>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">Nomor kamar
+              <input name="room" placeholder="Contoh: 201" required>
+            </label>
+            <label class="field">Nama tamu
+              <input name="guest" placeholder="Nama lengkap" required>
+            </label>
+            <label class="field">WhatsApp
+              <input name="wa" placeholder="08xxxxxxxxxx" required>
+            </label>
+          </div>
+
+          <label class="agree-row">
+            <input type="checkbox" name="agreed" required>
+            <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran. Pesanan tidak dapat dibatalkan sendiri.</span>
+          </label>
+
+          <button class="primary" type="submit">Kirim Pesanan Sekarang</button>
+        </form>
+      `;
+    }
+
+    async function send(f) {
+      await run(async () => {
+        const b = Object.fromEntries(new FormData(f));
+        b.agreed = f.agreed.checked;
+        b.service = service;
+        b.items = Object.entries(cart).filter(x => x[1] > 0).map(([id, qty]) => ({ id, qty }));
+        const r = await api('order', b);
+        cart = {};
+        drawGuest();
+        app.insertAdjacentHTML('afterbegin', `
+          <div class="notice-card">
+            <div>
+              <div class="section-tag">PESANAN TERSIMPAN</div>
+              <strong style="font-size:16px;">ID ${esc(r.id)} · ${rp(r.total)}</strong>
+            </div>
+            <a target="_blank" rel="noopener" href="https://wa.me/6282189001285?text=${encodeURIComponent('Pesanan E-Menu ' + r.id + ' kamar ' + b.room)}">Hubungi Hotel via WhatsApp</a>
+          </div>
+        `);
+      });
+    }
+
+    function login() {
+      app.innerHTML = `
+        <form class="panel" style="max-width:460px;margin:24px auto;" onsubmit="event.preventDefault();run(async()=>{await api('login',Object.fromEntries(new FormData(this)));page='Dashboard';await staff()})">
+          <div class="section-tag">PORTAL INTERNAL</div>
+          <h2 class="section-title" style="margin:6px 0 18px;">Akses Staf</h2>
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <label class="field">Nomor HP
+              <input name="phone" placeholder="081212127688" required>
+            </label>
+            <label class="field">Password
+              <input name="password" type="password" placeholder="Minimal 12 karakter" required>
+            </label>
+          </div>
+          <button class="primary" type="submit" style="width:100%;">Masuk ke Dashboard</button>
+        </form>
+      `;
+    }
+
+    async function staff() {
+      data = await api('staff');
+      drawStaff();
+    }
+
+    function nav(p) {
+      page = p;
+      drawStaff();
+    }
+
+    function drawStaff() {
+      const role = data.user.role;
+      const all = data.orders;
+      const valid = all.filter(o => o.status !== 'cancelled');
+      const sum = a => a.reduce((n, o) => n + o.total, 0);
+      const pages = [
+        'Dashboard',
+        ...(role === 'cashier' ? ['Pesanan Masuk', 'Pesanan Terkonfirmasi'] : []),
+        'Data Belum Input POS',
+        'Data Sudah Input POS',
+        'Dibatalkan oleh Tamu',
+        'Laporan Transaksi Tamu',
+        'Laporan Persediaan',
+        ...(role === 'plus' ? ['Kelola Pengguna', 'Riwayat Aktivitas Staf'] : [])
+      ];
+
+      let body = '';
+
+      if (page === 'Dashboard') {
+        body = `
+          <section class="bento-kpi-grid">
+            <article class="bento-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="cat-label">Total Nilai Pesanan</span>
+                <span class="pill-num">01</span>
+              </div>
+              <div class="kpi-value">${rp(sum(valid))}</div>
+            </article>
+            <article class="bento-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="cat-label">Sudah Input POS</span>
+                <span class="pill-num">02</span>
+              </div>
+              <div class="kpi-value">${rp(sum(valid.filter(o => o.bill)))}</div>
+            </article>
+            <article class="bento-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="cat-label">Belum Input POS</span>
+                <span class="pill-num">03</span>
+              </div>
+              <div class="kpi-value">${rp(sum(valid.filter(o => !o.bill)))}</div>
+            </article>
+            <article class="bento-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="cat-label">Dibatalkan</span>
+                <span class="pill-num">04</span>
+              </div>
+              <div class="kpi-value">${all.length - valid.length}</div>
+            </article>
+          </section>
+        `;
+      } else if (page === 'Kelola Pengguna') {
+        body = `
+          <form class="panel" onsubmit="event.preventDefault();run(async()=>{await api('user',Object.fromEntries(new FormData(this)));alert('Akun dibuat');this.reset()})">
+            <div class="form-grid">
+              <label class="field">Nama<input name="name" placeholder="Nama" required></label>
+              <label class="field">Nomor HP<input name="phone" placeholder="08xxxxxxxxxx" required></label>
+              <label class="field">Password<input name="password" type="password" minlength="12" placeholder="Min. 12 karakter" required></label>
+              <label class="field">Role
+                <select name="role">
+                  <option value="plus">Admin Plus</option>
+                  <option value="inventory">Admin Inventory</option>
+                  <option value="cashier">Kasir</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary" type="submit">Buat Akun</button>
+          </form>
+        `;
+      } else if (page === 'Riwayat Aktivitas Staf') {
+        body = `<section class="bento-grid">${data.audit.map(a => `
+          <article class="bento-card">
+            <div class="cat-label">${esc(a.created)} · ${esc(a.actor)}</div>
+            <strong style="color:var(--gold-soft);">${esc(a.action)}</strong>
+            <pre>${esc(JSON.stringify(a.detail))}</pre>
+          </article>
+        `).join('')}</section>`;
+      } else if (page === 'Laporan Persediaan') {
+        body = `<section class="bento-grid">${data.items.filter(m => ['Minuman', 'Drugstore'].includes(m.category)).map(m => `
+          <article class="bento-card">
+            <div>
+              <span class="cat-label">${esc(m.category)}</span>
+              <h3 class="item-title">${esc(m.name)}</h3>
+            </div>
+            <div class="price-row">
+              <span class="price-tag">${m.stock ?? 'Belum diatur'} pcs</span>
+              ${role !== 'cashier' ? `<button onclick="stock('${m.id}')">Koreksi Stok</button>` : ''}
+            </div>
+          </article>
+        `).join('')}</section>`;
+      } else {
+        const rows = all.filter(o =>
+          page === 'Pesanan Masuk' ? o.status === 'pending' :
+          page === 'Pesanan Terkonfirmasi' ? o.status === 'confirmed' :
+          page === 'Data Belum Input POS' ? o.status !== 'cancelled' && !o.bill :
+          page === 'Data Sudah Input POS' ? !!o.bill :
+          page === 'Dibatalkan oleh Tamu' ? o.status === 'cancelled' : true
+        );
+        body = `<section class="bento-grid">${rows.map(o => `
+          <article class="bento-card">
+            <div>
+              <div class="cat-label">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</div>
+              <h3 class="item-title">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
+            </div>
+            <div class="order-items">
+              ${o.items.map(i => `<div class="order-item-row"><span>${esc(i.name)} × ${i.qty}</span><span>${rp(i.price * i.qty)}</span></div>`).join('')}
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="price-tag">${rp(o.total)}</span>
+                <span class="status-badge">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan oleh Tamu' })[o.status])}</span>
+              </div>
+              <div class="cat-label" style="margin-top:8px;">
+                ${o.bill ? 'Sudah input POS' : o.status === 'cancelled' ? 'Tidak perlu input' : 'Belum input POS'}
+                ${o.bill || o.reason ? ' · ' + esc(o.bill || o.reason) : ''}
+              </div>
+              <div class="row-actions">
+                ${role === 'cashier' && o.status === 'pending'
+                  ? `<button class="primary" onclick="act('${o.id}','confirm')">Konfirmasi</button><button class="danger" onclick="act('${o.id}','cancel')">Dibatalkan oleh Tamu</button>`
+                  : role === 'cashier' && o.status === 'confirmed' && !o.bill
+                    ? `<button class="primary" onclick="act('${o.id}','pos')">Input POS</button>`
+                    : ''}
+              </div>
+            </div>
+          </article>
+        `).join('')}</section>`;
+      }
+
+      app.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-tag">STAF AKTIF · ${esc(role)}</div>
+            <h2 class="section-title">${esc(data.user.name)} — ${page}</h2>
+          </div>
+          <div class="hero-actions">
+            <button onclick="run(staff)">Segarkan</button>
+            <button class="danger" onclick="run(async()=>{await api('logout',{});guest()})">Keluar</button>
+          </div>
+        </div>
+
+        <nav class="bento-nav">
+          ${pages.map(p => `<button class="${page === p ? 'active' : ''}" onclick="nav('${p}')">${p}</button>`).join('')}
+        </nav>
+
+        ${body}
+      `;
+    }
+
+    async function act(id, kind) {
+      let b = { id, kind };
+      if (kind === 'cancel') {
+        b.reason = prompt('Alasan pembatalan');
+        if (!b.reason) return;
+      }
+      if (kind === 'pos') {
+        b.bill = prompt('Nomor nota POS');
+        if (!b.bill) return;
+      }
+      await run(async () => {
+        await api('action', b);
+        await staff();
+      });
+    }
+
+    async function stock(id) {
+      const v = prompt('Jumlah stok fisik');
+      if (v === null || !v.trim()) return;
+      const reason = prompt('Alasan koreksi');
+      if (!reason) return;
+      await run(async () => {
+        await api('stock', { id, stock: Number(v), reason });
+        await staff();
+      });
+    }
+
+    guest();
+  </script>
+</body>
+</html>
