@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Celebes E-Menu V.1.54 · Online</title>
+  <title>Celebes Hotel · E-Menu V.1.54</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #FAF4EB;
-      --bg-soft: #FFF9F2;
+      --bg: #F8FBFA;
       --surface: #FFFFFF;
-      --surface-peach: #FFE7D6;
-      --surface-blush: #FFE0EB;
-      --surface-amber: #FFF0D4;
-      --coral: #FF5D3A;
-      --coral-hover: #E84B2A;
-      --pink: #FF7DA8;
-      --ink: #2B211E;
-      --ink-muted: #78625B;
-      --border: #EFE1D3;
-      --border-strong: #E4CEBA;
-      --shadow-sm: 0 6px 20px rgba(72, 42, 30, 0.05);
-      --shadow-md: 0 14px 36px rgba(72, 42, 30, 0.08);
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-script: 'Caveat', cursive;
+      --mint: #EAF5F0;
+      --mint-strong: #D5ECE2;
+      --emerald: #0F5E44;
+      --emerald-hover: #0B4935;
+      --ink: #172420;
+      --muted: #5F6F69;
+      --border: #E2ECE7;
+      --border-strong: #C9DDD4;
+      --danger: #C83745;
+      --danger-bg: #FFF1F2;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --shadow-sm: 0 4px 16px rgba(15, 94, 68, 0.05);
+      --shadow-md: 0 14px 36px rgba(15, 94, 68, 0.09);
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -35,35 +35,30 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      font-family: var(--font-sans);
+      font-family: var(--font);
       font-size: 15px;
       line-height: 1.5;
-      background:
-        radial-gradient(circle at 8% 6%, rgba(255, 190, 148, 0.32) 0%, transparent 36%),
-        radial-gradient(circle at 92% 14%, rgba(255, 138, 178, 0.24) 0%, transparent 38%),
-        radial-gradient(circle at 80% 88%, rgba(255, 205, 145, 0.28) 0%, transparent 40%),
-        var(--bg-cream);
-      background-attachment: fixed;
+      background: var(--bg);
     }
 
-    /* Top Navigation Bar (Single Source of Service Navigation) */
+    /* Topbar (MRstudio Clean Style) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(250, 244, 235, 0.9);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -74,68 +69,57 @@
       cursor: pointer;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--coral), var(--pink));
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald);
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(255, 93, 58, 0.25);
     }
 
     .brand-name {
       font-weight: 800;
-      font-size: 15px;
+      font-size: 16px;
       letter-spacing: -0.02em;
-      line-height: 1.1;
       color: var(--ink);
     }
 
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .nav-links {
+    .nav-center {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      background: var(--bg-soft);
-      padding: 4px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
     }
 
-    .nav-pill {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 15px;
+    .nav-link {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--muted);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .nav-pill:hover {
-      color: var(--ink);
+    .nav-link:hover {
+      color: var(--emerald);
+      background: var(--mint);
     }
 
-    .nav-pill.active {
-      background: var(--coral);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(255, 93, 58, 0.22);
+    .nav-link.active {
+      color: var(--emerald);
+      background: var(--mint);
+      font-weight: 700;
     }
 
-    .top-actions {
+    .top-right {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -143,16 +127,20 @@
 
     /* Buttons */
     button, .btn {
-      font-family: var(--font-sans);
+      font-family: var(--font);
       font-size: 13px;
       font-weight: 700;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       cursor: pointer;
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     button:hover:not(:disabled) {
@@ -161,236 +149,228 @@
     }
 
     button:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     button.primary {
-      background: var(--coral);
+      background: var(--emerald);
       color: #fff;
-      border-color: var(--coral);
-      box-shadow: 0 8px 20px rgba(255, 93, 58, 0.24);
+      border-color: var(--emerald);
     }
 
     button.primary:hover:not(:disabled) {
-      background: var(--coral-hover);
-      border-color: var(--coral-hover);
+      background: var(--emerald-hover);
+      border-color: var(--emerald-hover);
     }
 
-    button.soft-pink {
-      background: var(--surface-blush);
-      color: #9e2752;
-      border-color: #f7c3d5;
+    button.soft {
+      background: var(--mint);
+      color: var(--emerald);
+      border-color: transparent;
     }
 
     button.danger {
-      background: #fff0f1;
-      color: #c72c41;
-      border-color: #f6c4cb;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #FECDD3;
     }
 
-    /* Main Shell */
+    button.sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* Shell */
     .shell {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 18px 96px;
+      padding: 22px 20px 96px;
     }
 
-    /* Hero Banner */
+    /* Hero + Floating Quick Bar */
+    .hero-wrap {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
     .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 18px;
-      padding: 26px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #FFFDF9 0%, #FFEFE3 62%, #FFE3EC 100%);
+      border-radius: 26px;
+      padding: 40px 36px 58px;
+      background: linear-gradient(125deg, #E5F4ED 0%, #F4FAF7 52%, #FFFFFF 100%);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
       align-items: center;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--coral);
-      background: rgba(255, 93, 58, 0.1);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.12;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
 
-    .hero-script {
-      font-family: var(--font-script);
-      font-size: 1.25em;
-      font-weight: 700;
-      color: var(--coral);
-      display: inline-block;
-      margin-left: 4px;
+    .hero-title span {
+      color: var(--emerald);
     }
 
-    .hero-desc {
-      margin: 10px 0 0;
-      color: var(--ink-muted);
-      font-size: 14px;
+    .hero-sub {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: var(--muted);
       max-width: 520px;
     }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      padding: 14px 16px;
+    .hero-visual {
+      background: linear-gradient(135deg, #0F5E44, #1D8260);
+      color: #fff;
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stat-box.peach { background: var(--surface-peach); }
-    .stat-box.blush { background: var(--surface-blush); }
-    .stat-box.amber { background: var(--surface-amber); }
-    .stat-box.white { background: var(--surface); }
-
-    .stat-num {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.1;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    /* Toolbar (Sub-category + Search ONLY, no duplicate service buttons) */
-    .toolbar {
+      padding: 22px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding: 14px 16px;
-      border-radius: 22px;
+      gap: 10px;
+    }
+
+    .hero-visual-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Floating Bar (like MRstudio Amenities + Search bar) */
+    .floating-bar {
+      margin: -34px auto 0;
+      max-width: 960px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .toolbar-top {
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 5;
     }
 
-    .search-wrap {
+    .search-box {
       position: relative;
       flex: 1 1 260px;
-      max-width: 380px;
     }
 
-    .search-wrap input {
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
       width: 100%;
-      padding: 10px 14px 10px 36px;
+      padding: 10px 14px 10px 40px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      font-family: var(--font-sans);
-      font-size: 13px;
+      background: var(--bg);
+      font-family: var(--font);
+      font-size: 14px;
       color: var(--ink);
       outline: none;
     }
 
-    .search-wrap input:focus {
-      border-color: var(--coral);
+    .search-box input:focus {
+      border-color: var(--emerald);
       background: #fff;
     }
 
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-
+    /* Category Filter Bar */
     .cat-scroll {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding: 4px 0 8px;
+      margin-bottom: 18px;
       scrollbar-width: thin;
     }
 
     .cat-chip {
       flex: 0 0 auto;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--ink-muted);
+      background: var(--surface);
+      color: var(--muted);
       cursor: pointer;
     }
 
     .cat-chip.active {
-      background: var(--coral);
+      background: var(--emerald);
       color: #fff;
-      border-color: var(--coral);
+      border-color: var(--emerald);
     }
 
-    /* Two-Column Guest Workspace on PC */
+    /* Guest Layout */
     .guest-layout {
       display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 20px;
+      grid-template-columns: 1fr 365px;
+      gap: 22px;
       align-items: start;
+    }
+
+    .cat-group-title {
+      margin: 22px 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-group-title:first-child { margin-top: 0; }
+
+    .cat-group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
     }
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 14px;
     }
 
+    /* Menu Card with Photo + Clean Fallback */
     .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      padding: 16px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .menu-card:hover {
@@ -399,45 +379,62 @@
     }
 
     .menu-card.selected {
-      border-color: var(--coral);
-      background: #FFF9F5;
-      box-shadow: 0 0 0 2px rgba(255, 93, 58, 0.16), var(--shadow-sm);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(15, 94, 68, 0.16), var(--shadow-sm);
     }
 
-    .card-top {
+    .card-media {
+      position: relative;
+      height: 128px;
+      background: linear-gradient(135deg, #E5F3EC 0%, #F3FAF6 100%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media-placeholder {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      color: var(--emerald);
+      opacity: 0.78;
     }
 
-    .badge-cat {
+    .card-media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface-peach);
-      color: #8f3b21;
+      background: rgba(15, 94, 68, 0.9);
+      color: #fff;
     }
 
-    .badge-num {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-muted);
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
     }
 
     .item-name {
-      margin: 8px 0 4px;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--ink);
-    }
-
-    .item-desc {
       margin: 0;
-      font-size: 12px;
-      color: var(--ink-muted);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
     }
 
     .card-foot {
@@ -445,49 +442,45 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
 
     .price {
       font-size: 15px;
       font-weight: 800;
-      color: var(--coral);
+      color: var(--emerald);
     }
 
-    /* Touch-Friendly Stepper */
     .stepper {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-soft);
+      background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 3px;
+      padding: 2px;
     }
 
     .stepper button {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       padding: 0;
       border-radius: 50%;
       border: none;
       background: var(--surface);
       color: var(--ink);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
 
     .stepper button.plus {
-      background: var(--coral);
+      background: var(--emerald);
       color: #fff;
     }
 
     .stepper span {
-      min-width: 20px;
+      min-width: 18px;
       text-align: center;
       font-size: 13px;
       font-weight: 800;
@@ -496,56 +489,48 @@
     .sold-out {
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: #fff0f1;
-      color: #c72c41;
+      background: var(--danger-bg);
+      color: var(--danger);
     }
 
-    /* Sticky Order Panel */
-    .checkout-panel {
+    /* Checkout Panel */
+    .panel {
       position: sticky;
-      top: 80px;
-      padding: 20px;
-      border-radius: 24px;
+      top: 78px;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
       box-shadow: var(--shadow-md);
     }
 
-    .panel-banner {
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--coral), #FF7F5C);
-      color: #fff;
-      margin-bottom: 16px;
+    .panel-head {
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .panel-banner h3 {
+    .panel-head h3 {
       margin: 0;
       font-size: 17px;
       font-weight: 800;
-    }
-
-    .panel-banner small {
-      opacity: 0.92;
-      font-size: 12px;
     }
 
     .cart-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 220px;
+      max-height: 210px;
       overflow-y: auto;
       margin-bottom: 14px;
-      padding-right: 4px;
     }
 
     .cart-item {
-      padding: 10px;
-      border-radius: 14px;
-      background: var(--bg-soft);
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg);
       border: 1px solid var(--border);
     }
 
@@ -560,39 +545,38 @@
     .cart-note {
       width: 100%;
       margin-top: 6px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: #fff;
-      font-family: var(--font-sans);
+      font-family: var(--font);
       font-size: 12px;
-      color: var(--ink);
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink-muted);
+      color: var(--muted);
     }
 
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
-      font-family: var(--font-sans);
+      background: var(--bg);
+      font-family: var(--font);
       font-size: 14px;
       color: var(--ink);
       outline: none;
     }
 
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--coral);
+      border-color: var(--emerald);
       background: #fff;
     }
 
@@ -600,69 +584,132 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      margin: 12px 0 16px;
+      margin: 10px 0 16px;
       font-size: 12px;
-      color: var(--ink-muted);
+      color: var(--muted);
       cursor: pointer;
     }
 
     .agree-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--coral);
+      accent-color: var(--emerald);
     }
 
-    /* Notice / Success Card */
-    .notice-card {
-      margin-bottom: 18px;
-      padding: 16px 20px;
+    /* Trust Strip (MRstudio "Trusted by Travelers" style) */
+    .trust-strip {
+      margin-top: 34px;
+      padding: 20px 24px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #FFF5EC, #FFE4EE);
-      border: 1px solid #f7c7b7;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--mint);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .trust-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .trust-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--emerald);
+      color: #fff;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .site-footer small {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Staff Portal */
+    .staff-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
     }
 
-    .notice-card a {
-      background: var(--coral);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
+    .staff-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    /* Mobile Sticky Bottom Cart Bar */
-    .mobile-cart-bar {
-      display: none;
-    }
-
-    /* Staff Portal Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
     }
 
     .staff-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 14px;
     }
 
     .staff-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -676,23 +723,58 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface-peach);
-      color: #8f3b21;
+      background: var(--mint);
+      color: var(--emerald);
     }
 
-    .dummy-banner {
-      display: inline-flex;
+    .status-pill.pending { background: var(--amber-bg); color: var(--amber); }
+    .status-pill.cancelled { background: var(--danger-bg); color: var(--danger); }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .perm-check {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-amber);
-      color: #8c5300;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
     }
 
-    /* Custom Toast & Modal (Anti Browser alert/prompt) */
+    .notice-card {
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: var(--mint);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notice-card a {
+      background: var(--emerald);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Toast & Modal */
     .toast-box {
       position: fixed;
       top: 76px;
@@ -706,53 +788,46 @@
 
     .toast {
       padding: 12px 16px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: var(--ink);
       color: #fff;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(43, 33, 30, 0.25);
-      animation: fadeIn 0.2s ease;
+      box-shadow: var(--shadow-md);
     }
 
-    .toast.err {
-      background: #c72c41;
-    }
+    .toast.err { background: var(--danger); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(43, 33, 30, 0.45);
+      background: rgba(23, 36, 32, 0.45);
       backdrop-filter: blur(4px);
       display: none;
       place-items: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
+    .modal-backdrop.open { display: grid; }
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 24px 60px rgba(43, 33, 30, 0.25);
+      box-shadow: var(--shadow-md);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .mobile-cart-bar { display: none; }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 26px 22px 48px; }
       .guest-layout { grid-template-columns: 1fr; }
-      .checkout-panel { position: static; }
+      .panel { position: static; }
       .mobile-cart-bar {
         display: flex;
         position: fixed;
@@ -762,52 +837,50 @@
         z-index: 50;
         padding: 12px 16px;
         border-radius: 999px;
-        background: var(--ink);
+        background: var(--emerald);
         color: #fff;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        box-shadow: 0 14px 34px rgba(43, 33, 30, 0.35);
+        box-shadow: var(--shadow-md);
       }
       .mobile-cart-bar a {
-        background: var(--coral);
-        color: #fff;
+        background: #fff;
+        color: var(--emerald);
         text-decoration: none;
-        padding: 8px 16px;
+        padding: 7px 14px;
         border-radius: 999px;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 800;
       }
     }
 
     @media (max-width: 560px) {
       .topbar-inner { padding: 10px 14px; }
       .shell { padding: 14px 12px 96px; }
+      .nav-center { width: 100%; justify-content: center; order: 3; }
       .menu-grid { grid-template-columns: 1fr; }
-      .nav-links { width: 100%; justify-content: center; order: 3; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" onclick="guest()">
-        <div class="brand-mark">CE</div>
+      <div class="brand" onclick="goGuest()">
+        <div class="brand-logo" id="brand-logo">CH</div>
         <div>
-          <div class="brand-name">Celebes E-Menu</div>
-          <div class="brand-sub">Hotel Hospitality · V.1.54</div>
+          <div class="brand-name" id="brand-name">Celebes Hotel</div>
         </div>
       </div>
 
-      <nav class="nav-links" id="top-service-nav">
-        <button class="nav-pill active" data-svc="room" onclick="switchService('room')">Room Service</button>
-        <button class="nav-pill" data-svc="drugstore" onclick="switchService('drugstore')">Drugstore</button>
-        <button class="nav-pill" data-svc="laundry" onclick="switchService('laundry')">Laundry</button>
+      <nav class="nav-center" id="top-service-nav">
+        <button class="nav-link active" data-svc="room" onclick="switchService('room')">Room Service</button>
+        <button class="nav-link" data-svc="drugstore" onclick="switchService('drugstore')">Drugstore</button>
+        <button class="nav-link" data-svc="laundry" onclick="switchService('laundry')">Laundry</button>
       </nav>
 
-      <div class="top-actions">
-        <button class="soft-pink" onclick="guest()">Mode Tamu</button>
-        <button class="primary" onclick="login()">Akses Staf</button>
+      <div class="top-right" id="top-right-actions">
+        <button class="primary" onclick="goLogin()">Login Staf</button>
       </div>
     </div>
   </header>
@@ -823,13 +896,28 @@
     const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const rp = x => 'Rp' + Number(x).toLocaleString('id-ID');
     const names = { room: 'Room Service', drugstore: 'Drugstore', laundry: 'Laundry' };
-    const VALID_ROOMS = [
-      '101','102','103','104','105',
-      '201','202','203','204','205','206','207','208','209','210','211',
-      '301','302','303','304','305','306','307','308','309','310','311'
+
+    const ALL_PERMS = [
+      { key: 'orders_process', label: 'Konfirmasi & Batal Pesanan' },
+      { key: 'orders_pos', label: 'Input Nota POS' },
+      { key: 'orders_report', label: 'Lihat Laporan Transaksi' },
+      { key: 'menu_crud', label: 'Kelola Menu (CRUD)' },
+      { key: 'category_crud', label: 'Kelola Kategori Custom' },
+      { key: 'stock_crud', label: 'Kelola Stok Barang (CRUD)' },
+      { key: 'store_settings', label: 'Ubah Data Toko/Hotel' },
+      { key: 'users_manage', label: 'Kelola Akun & Hak Akses' },
+      { key: 'audit_view', label: 'Lihat Riwayat Aktivitas' }
     ];
 
-    let catalog = [], service = 'room', activeCat = 'Semua', searchQuery = '', cart = {}, notes = {}, data, page = 'Dashboard', isDummyMode = false;
+    let catalog = [], categoriesList = [], settings = {
+      hotel_name: 'Celebes Hotel',
+      hotel_tagline: 'Nikmati layanan kamar, drugstore, dan laundry langsung dari kenyamanan kamar Anda.',
+      hotel_wa: '6282189001285',
+      hotel_address: 'Jl. Celebes No. 1, Makassar',
+      hotel_email: 'concierge@celebeshotel.id'
+    };
+    let service = 'room', activeCat = 'Semua', searchQuery = '', cart = {}, notes = {};
+    let currentUser = null, data = null, page = sessionStorage.getItem('em_page') || 'Dashboard', isDummyMode = false;
 
     function toast(msg, isErr = false) {
       const box = document.getElementById('toast-box');
@@ -840,17 +928,16 @@
       setTimeout(() => el.remove(), 3800);
     }
 
-    function openModal(title, fields, onSubmit) {
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function openCustomModal(title, htmlBody, onSubmit) {
       const backdrop = document.getElementById('modal-backdrop');
       const card = document.getElementById('modal-card');
       card.innerHTML =
         '<h3 style="margin:0 0 14px;font-size:18px;">' + esc(title) + '</h3>' +
-        '<form id="modal-form">' +
-        fields.map(f =>
-          '<label class="field">' + esc(f.label) +
-          '<input name="' + esc(f.name) + '" type="' + esc(f.type || 'text') + '" placeholder="' + esc(f.placeholder || '') + '" ' + (f.required ? 'required' : '') + ' value="' + esc(f.value ?? '') + '">' +
-          '</label>'
-        ).join('') +
+        '<form id="modal-form">' + htmlBody +
         '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">' +
         '<button type="button" onclick="closeModal()">Batal</button>' +
         '<button class="primary" type="submit">Simpan</button>' +
@@ -861,8 +948,7 @@
         const btn = e.target.querySelector('button[type=submit]');
         btn.disabled = true;
         try {
-          const vals = Object.fromEntries(new FormData(e.target));
-          await onSubmit(vals);
+          await onSubmit(e.target);
           closeModal();
         } catch (err) {
           toast(err.message, true);
@@ -870,10 +956,6 @@
           btn.disabled = false;
         }
       };
-    }
-
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.remove('open');
     }
 
     async function api(action, b) {
@@ -891,13 +973,38 @@
       try { await f(); } catch (e) { toast(e.message, true); }
     }
 
-    function syncTopNav(mode) {
+    function hasPerm(perm) {
+      const u = data?.user || currentUser;
+      if (!u) return false;
+      if (u.role === 'plus') return true;
+      return Array.isArray(u.permissions) && u.permissions.includes(perm);
+    }
+
+    function updateBrandUI() {
+      const name = settings.hotel_name || 'Celebes Hotel';
+      document.getElementById('brand-name').textContent = name;
+      document.getElementById('brand-logo').textContent = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'CH';
+      document.title = name + ' · E-Menu V.1.54';
+    }
+
+    function syncTopbar(mode) {
       const nav = document.getElementById('top-service-nav');
-      if (!nav) return;
+      const right = document.getElementById('top-right-actions');
       nav.style.display = mode === 'guest' ? 'flex' : 'none';
-      nav.querySelectorAll('.nav-pill').forEach(btn => {
+      nav.querySelectorAll('.nav-link').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.svc === service);
       });
+      if (currentUser) {
+        right.innerHTML =
+          (mode === 'guest'
+            ? '<button class="primary" onclick="goStaff()">Dashboard Staf</button>'
+            : '<button class="soft" onclick="goGuest()">Lihat Menu Tamu</button>') +
+          '<button class="danger" onclick="doLogout()">Keluar</button>';
+      } else {
+        right.innerHTML = mode === 'guest'
+          ? '<button class="primary" onclick="goLogin()">Login Staf</button>'
+          : '<button class="soft" onclick="goGuest()">Kembali ke Menu</button>';
+      }
     }
 
     function switchService(svc) {
@@ -906,45 +1013,198 @@
       searchQuery = '';
       cart = {};
       notes = {};
-      if (!catalog.length) return guest();
+      sessionStorage.setItem('em_view', 'guest');
       drawGuest();
     }
 
     function setQty(id, delta) {
       const next = Math.max(0, Math.min(99, (cart[id] || 0) + delta));
-      if (next === 0) {
-        delete cart[id];
-        delete notes[id];
-      } else {
-        cart[id] = next;
-      }
-      drawGuest();
+      if (next === 0) { delete cart[id]; delete notes[id]; }
+      else cart[id] = next;
+      renderMenuGrid();
+      renderCheckoutPanel();
     }
 
-    async function guest() {
-      syncTopNav('guest');
+    function getCategoryIconSVG(cat) {
+      return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
+    }
+
+    async function loadCatalog() {
       try {
-        catalog = await api('catalog');
+        const res = await api('catalog');
+        if (Array.isArray(res)) {
+          catalog = res;
+        } else {
+          catalog = res.items || [];
+          categoriesList = res.categories || [];
+          if (res.settings) settings = { ...settings, ...res.settings };
+        }
         isDummyMode = false;
       } catch {
         const res = await fetch('./dummies-menu.json');
         catalog = await res.json();
         isDummyMode = true;
       }
+      updateBrandUI();
+    }
+
+    async function goGuest() {
+      sessionStorage.setItem('em_view', 'guest');
+      await loadCatalog();
       drawGuest();
     }
 
     function drawGuest() {
-      syncTopNav('guest');
+      syncTopbar('guest');
       const serviceItems = catalog.filter(m => m.service === service);
-      const categories = ['Semua', ...new Set(serviceItems.map(m => m.category))];
+      const customCats = categoriesList.filter(c => c.service === service).map(c => c.name);
+      const cats = ['Semua', ...new Set([...customCats, ...serviceItems.map(m => m.category)])];
+
+      app.innerHTML = `
+        <div class="hero-wrap">
+          <section class="hero">
+            <div>
+              <h1 class="hero-title">
+                Selamat Datang di <span>${esc(settings.hotel_name)}</span>
+              </h1>
+              <p class="hero-sub">${esc(settings.hotel_tagline)}</p>
+            </div>
+            <div class="hero-visual">
+              <span class="hero-visual-badge">${names[service]}</span>
+              <strong style="font-size:18px;line-height:1.25;">Pesan langsung dari kamar, tagihan otomatis saat check-out.</strong>
+              <small style="opacity:0.88;">${isDummyMode ? 'Mode Preview (Data Dummy)' : 'Terhubung ke sistem dapur & kasir hotel'}</small>
+            </div>
+          </section>
+
+          <div class="floating-bar">
+            <div style="font-weight:700;font-size:14px;color:var(--ink);">
+              ${names[service]}
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="guest-search" type="search" value="${esc(searchQuery)}" placeholder="Cari makanan, minuman, atau layanan...">
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-scroll" id="cat-scroll">
+          ${cats.map(c => '<button class="cat-chip ' + (activeCat === c ? 'active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('')}
+        </div>
+
+        <div class="guest-layout">
+          <div id="menu-grid-wrap"></div>
+          <aside class="panel" id="checkout-section"></aside>
+        </div>
+
+        <section class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div><div class="trust-val">${catalog.length}+</div><div class="trust-lbl">Pilihan Menu</div></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <div><div class="trust-val">3 Layanan</div><div class="trust-lbl">Room, Drugstore &amp; Laundry</div></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="trust-val">24/7</div><div class="trust-lbl">Antar ke Kamar</div></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div><div class="trust-val">Check-Out</div><div class="trust-lbl">Masuk Tagihan Kamar</div></div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div>
+            <strong style="font-size:17px;">${esc(settings.hotel_name)}</strong><br>
+            <small>${esc(settings.hotel_address)} · ${esc(settings.hotel_email)}</small>
+          </div>
+          <small>Layanan Tamu · WhatsApp: +${esc(settings.hotel_wa)}</small>
+        </footer>
+
+        <div id="mobile-cart-wrap"></div>
+      `;
+
+      // Bind search WITHOUT re-rendering the input itself (fixes 1-letter focus loss bug!)
+      document.getElementById('guest-search').oninput = (e) => {
+        searchQuery = e.target.value;
+        renderMenuGrid();
+      };
+
+      document.querySelectorAll('#cat-scroll .cat-chip').forEach(btn => {
+        btn.onclick = () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('#cat-scroll .cat-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === activeCat));
+          renderMenuGrid();
+        };
+      });
+
+      renderMenuGrid();
+      renderCheckoutPanel();
+    }
+
+    function renderMenuGrid() {
+      const wrap = document.getElementById('menu-grid-wrap');
+      if (!wrap) return;
+      const serviceItems = catalog.filter(m => m.service === service);
+      const q = searchQuery.trim().toLowerCase();
       const filtered = serviceItems.filter(m => {
         const matchCat = activeCat === 'Semua' || m.category === activeCat;
-        const q = searchQuery.trim().toLowerCase();
         const matchSearch = !q || m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
 
+      if (!filtered.length) {
+        wrap.innerHTML = '<div class="staff-card" style="text-align:center;padding:34px;"><strong>Menu tidak ditemukan</strong><span style="color:var(--muted);font-size:13px;">Coba kata kunci lain atau pilih kategori Semua.</span></div>';
+        return;
+      }
+
+      // Group cleanly by category so every category section has a crisp title
+      const grouped = {};
+      for (const item of filtered) {
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
+      }
+
+      wrap.innerHTML = Object.entries(grouped).map(([catName, items]) => `
+        <h2 class="cat-group-title"><span class="cat-group-dot"></span>${esc(catName)}</h2>
+        <div class="menu-grid">
+          ${items.map(m => {
+            const qty = cart[m.id] || 0;
+            return `
+              <article class="menu-card ${qty > 0 ? 'selected' : ''}">
+                <div class="card-media">
+                  ${m.photo
+                    ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">'
+                    : '<div class="card-media-placeholder">' + getCategoryIconSVG(m.category) + '<span style="font-size:11px;font-weight:700;">' + esc(m.category) + '</span></div>'}
+                  <span class="card-media-badge">${esc(m.category)}</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="item-name">${esc(m.name)}</h3>
+                  <div class="card-foot">
+                    <span class="price">${rp(m.price)}</span>
+                    ${m.active ? `
+                      <div class="stepper">
+                        <button type="button" onclick="setQty('${esc(m.id)}',-1)">−</button>
+                        <span>${qty}</span>
+                        <button type="button" class="plus" onclick="setQty('${esc(m.id)}',1)">+</button>
+                      </div>
+                    ` : '<span class="sold-out">Habis</span>'}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderCheckoutPanel() {
+      const panel = document.getElementById('checkout-section');
+      const mobileWrap = document.getElementById('mobile-cart-wrap');
+      if (!panel) return;
+      const serviceItems = catalog.filter(m => m.service === service);
       const cartEntries = Object.entries(cart)
         .filter(([, q]) => q > 0)
         .map(([id, qty]) => {
@@ -956,156 +1216,61 @@
       const totalQty = cartEntries.reduce((s, x) => s + x.qty, 0);
       const totalPrice = cartEntries.reduce((s, x) => s + (x.price * x.qty), 0);
 
-      app.innerHTML = `
-        <section class="hero">
-          <div>
-            <div class="hero-eyebrow">
-              <span>CELEBES HOTEL · ${names[service].toUpperCase()}</span>
-              ${isDummyMode ? '<span class="dummy-banner">Mode Preview (Data Dummy)</span>' : ''}
-            </div>
-            <h1 class="hero-title">
-              Pesan Layanan Kamar <span class="hero-script">Lebih Praktis!</span>
-            </h1>
-            <p class="hero-desc">
-              Pilih makanan, kebutuhan drugstore, atau layanan laundry langsung dari kamar Anda. Tagihan otomatis masuk ke bill kamar saat check-out.
-            </p>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat-box peach">
-              <div class="stat-num">${catalog.length}+</div>
-              <div class="stat-lbl">Total Menu</div>
-            </div>
-            <div class="stat-box blush">
-              <div class="stat-num">${serviceItems.length}</div>
-              <div class="stat-lbl">Item ${names[service]}</div>
-            </div>
-            <div class="stat-box amber">
-              <div class="stat-num">3</div>
-              <div class="stat-lbl">Layanan Utama</div>
-            </div>
-            <div class="stat-box white">
-              <div class="stat-num">${totalQty}</div>
-              <div class="stat-lbl">Di Keranjang</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="toolbar">
-          <div class="toolbar-top">
-            <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">
-              Kategori <strong style="color:var(--ink);">${names[service]}</strong> (${filtered.length} menu)
-            </div>
-            <div class="search-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" value="${esc(searchQuery)}" placeholder="Cari menu atau kategori..." oninput="searchQuery=this.value;drawGuest()">
-            </div>
-          </div>
-
-          <div class="cat-scroll">
-            ${categories.map(c =>
-              '<button class="cat-chip ' + (activeCat === c ? 'active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'
-            ).join('')}
-          </div>
-        </section>
-
-        <div class="guest-layout">
-          <section class="menu-grid">
-            ${filtered.length === 0 ? `
-              <div class="staff-card" style="grid-column:1/-1;text-align:center;padding:32px;">
-                <strong>Menu tidak ditemukan</strong>
-                <span style="color:var(--ink-muted);font-size:13px;">Coba kata kunci lain atau pilih kategori "Semua".</span>
-              </div>
-            ` : filtered.map((m, idx) => {
-              const qty = cart[m.id] || 0;
-              return `
-                <article class="menu-card ${qty > 0 ? 'selected' : ''}">
-                  <div>
-                    <div class="card-top">
-                      <span class="badge-cat">${esc(m.category)}</span>
-                      <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
-                    </div>
-                    <h3 class="item-name">${esc(m.name)}</h3>
-                    <p class="item-desc">${esc(m.desc || ('Layanan ' + names[m.service]))}</p>
-                  </div>
-
-                  <div class="card-foot">
-                    <span class="price">${rp(m.price)}</span>
-                    ${m.active ? `
-                      <div class="stepper">
-                        <button type="button" onclick="setQty('${esc(m.id)}',-1)">−</button>
-                        <span>${qty}</span>
-                        <button type="button" class="plus" onclick="setQty('${esc(m.id)}',1)">+</button>
-                      </div>
-                    ` : `<span class="sold-out">Habis</span>`}
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </section>
-
-          <aside class="checkout-panel" id="checkout-section">
-            <div class="panel-banner">
-              <h3>Ringkasan Pesanan</h3>
-              <small>${totalQty} item dipilih · Total ${rp(totalPrice)}</small>
-            </div>
-
-            ${cartEntries.length ? `
-              <div class="cart-list">
-                ${cartEntries.map(x => `
-                  <div class="cart-item">
-                    <div class="cart-row">
-                      <span><strong>${x.qty}×</strong> ${esc(x.name)}</span>
-                      <strong>${rp(x.price * x.qty)}</strong>
-                    </div>
-                    <input class="cart-note" placeholder="Catatan opsional (cth: tidak pedas)..." maxlength="300" value="${esc(x.note)}" oninput="notes['${esc(x.id)}']=this.value">
-                  </div>
-                `).join('')}
-              </div>
-            ` : `<p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px;">Belum ada item dipilih. Tekan tombol <strong>+</strong> pada menu di samping.</p>`}
-
-            <form onsubmit="event.preventDefault();send(this)">
-              <label class="field">Nomor Kamar
-                <select name="room" required>
-                  <option value="">-- Pilih Nomor Kamar --</option>
-                  ${VALID_ROOMS.map(rm => '<option value="' + rm + '">Kamar ' + rm + '</option>').join('')}
-                </select>
-              </label>
-              <label class="field">Nama Tamu
-                <input name="guest" placeholder="Nama lengkap tamu" required>
-              </label>
-              <label class="field">Nomor WhatsApp (8–16 digit angka)
-                <input name="wa" placeholder="Contoh: 081234567890" pattern="\\+?\\d{8,16}" title="Masukkan 8–16 digit angka tanpa spasi atau tanda hubung" required>
-              </label>
-
-              <label class="agree-row">
-                <input type="checkbox" name="agreed" required>
-                <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran. Pesanan tidak dapat dibatalkan sendiri.</span>
-              </label>
-
-              <button class="primary" type="submit" style="width:100%;" ${cartEntries.length === 0 ? 'disabled' : ''}>Kirim Pesanan (${rp(totalPrice)})</button>
-            </form>
-          </aside>
+      panel.innerHTML = `
+        <div class="panel-head">
+          <h3>Ringkasan Pesanan</h3>
+          <small style="color:var(--muted);">${totalQty} item dipilih · Total <strong style="color:var(--emerald);">${rp(totalPrice)}</strong></small>
         </div>
 
-        ${totalQty > 0 ? `
-          <div class="mobile-cart-bar">
-            <div><strong style="font-size:14px;">${totalQty} Item · ${rp(totalPrice)}</strong></div>
-            <a href="#checkout-section">Lanjut Pesan →</a>
+        ${cartEntries.length ? `
+          <div class="cart-list">
+            ${cartEntries.map(x => `
+              <div class="cart-item">
+                <div class="cart-row">
+                  <span><strong>${x.qty}×</strong> ${esc(x.name)}</span>
+                  <strong>${rp(x.price * x.qty)}</strong>
+                </div>
+                <input class="cart-note" placeholder="Catatan (cth: tidak pedas)..." maxlength="300" value="${esc(x.note)}" oninput="notes['${esc(x.id)}']=this.value">
+              </div>
+            `).join('')}
           </div>
-        ` : ''}
+        ` : '<p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Pilih menu dengan tombol <strong>+</strong> di samping.</p>'}
+
+        <form id="guest-order-form">
+          <label class="field">Nomor Kamar (Input Manual: 101–105, 201–211, 301–311)
+            <input name="room" type="text" inputmode="numeric" placeholder="Contoh: 201" required>
+          </label>
+          <label class="field">Nama Tamu
+            <input name="guest" placeholder="Nama lengkap tamu" required>
+          </label>
+          <label class="field">Nomor WhatsApp
+            <input name="wa" placeholder="Contoh: 081234567890" pattern="\\+?\\d{8,16}" title="8–16 digit angka" required>
+          </label>
+          <label class="agree-row">
+            <input type="checkbox" name="agreed" required>
+            <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran.</span>
+          </label>
+          <button class="primary" type="submit" style="width:100%;" ${cartEntries.length === 0 ? 'disabled' : ''}>Kirim Pesanan (${rp(totalPrice)})</button>
+        </form>
       `;
 
-      app.querySelectorAll('.cat-chip').forEach(btn => {
-        btn.onclick = () => { activeCat = btn.dataset.cat; drawGuest(); };
-      });
+      document.getElementById('guest-order-form').onsubmit = (e) => {
+        e.preventDefault();
+        sendOrder(e.target);
+      };
+
+      if (mobileWrap) {
+        mobileWrap.innerHTML = totalQty > 0
+          ? '<div class="mobile-cart-bar"><strong>' + totalQty + ' Item · ' + rp(totalPrice) + '</strong><a href="#checkout-section">Lanjut Pesan →</a></div>'
+          : '';
+      }
     }
 
-    async function send(f) {
+    async function sendOrder(f) {
       const btn = f.querySelector('button[type=submit]');
       btn.disabled = true;
       try {
-        if (isDummyMode) throw Error('Mode Preview (Data Dummy): hubungkan ke server/API untuk mengirim pesanan nyata.');
+        if (isDummyMode) throw Error('Mode Preview (Data Dummy): hubungkan ke server untuk mengirim pesanan.');
         const b = Object.fromEntries(new FormData(f));
         b.agreed = f.agreed.checked;
         b.service = service;
@@ -1113,15 +1278,16 @@
         const r = await api('order', b);
         cart = {};
         notes = {};
-        drawGuest();
+        renderMenuGrid();
+        renderCheckoutPanel();
         toast('Pesanan berhasil disimpan!');
         app.insertAdjacentHTML('afterbegin', `
           <div class="notice-card">
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--coral);letter-spacing:0.1em;">PESANAN BERHASIL DISIMPAN</div>
+              <div style="font-size:11px;font-weight:800;color:var(--emerald);letter-spacing:0.08em;">PESANAN TERSIMPAN</div>
               <strong>ID ${esc(r.id)} · ${rp(r.total)}</strong>
             </div>
-            <a target="_blank" rel="noopener" href="https://wa.me/6282189001285?text=${encodeURIComponent('Pesanan E-Menu ' + r.id + ' kamar ' + b.room)}">Hubungi Hotel via WhatsApp</a>
+            <a target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(settings.hotel_wa || '6282189001285')}?text=${encodeURIComponent('Pesanan E-Menu ' + r.id + ' kamar ' + b.room)}">Konfirmasi via WhatsApp</a>
           </div>
         `);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1132,13 +1298,15 @@
       }
     }
 
-    function login() {
-      syncTopNav('staff');
+    function goLogin() {
+      if (currentUser) return goStaff();
+      sessionStorage.setItem('em_view', 'login');
+      syncTopbar('staff');
       app.innerHTML = `
-        <form class="checkout-panel" style="max-width:440px;margin:24px auto;" onsubmit="event.preventDefault();submitLogin(this)">
-          <div class="panel-banner">
-            <h3>Akses Staf Celebes</h3>
-            <small>Masuk untuk mengelola pesanan, stok, &amp; POS</small>
+        <form class="panel" style="max-width:420px;margin:32px auto;" onsubmit="event.preventDefault();submitLogin(this)">
+          <div class="panel-head">
+            <h3>Login Portal Staf</h3>
+            <small style="color:var(--muted);">Kelola pesanan, menu, stok &amp; pengaturan hotel</small>
           </div>
           <label class="field">Nomor HP
             <input name="phone" placeholder="081212127688" required>
@@ -1146,7 +1314,7 @@
           <label class="field">Password
             <input name="password" type="password" placeholder="Minimal 12 karakter" required>
           </label>
-          <button class="primary" type="submit" style="width:100%;margin-top:6px;">Masuk ke Dashboard</button>
+          <button class="primary" type="submit" style="width:100%;">Masuk ke Dashboard</button>
         </form>
       `;
     }
@@ -1157,7 +1325,8 @@
       try {
         await api('login', Object.fromEntries(new FormData(f)));
         page = 'Dashboard';
-        await staff();
+        sessionStorage.setItem('em_page', page);
+        await goStaff();
         toast('Login berhasil');
       } catch (e) {
         toast(e.message, true);
@@ -1166,257 +1335,472 @@
       }
     }
 
-    async function staff() {
-      syncTopNav('staff');
+    async function doLogout() {
+      await run(async () => {
+        await api('logout', {});
+        currentUser = null;
+        data = null;
+        sessionStorage.setItem('em_view', 'guest');
+        toast('Anda telah keluar');
+        await goGuest();
+      });
+    }
+
+    async function goStaff() {
+      sessionStorage.setItem('em_view', 'staff');
       data = await api('staff');
+      currentUser = data.user;
+      if (data.settings) settings = { ...settings, ...data.settings };
+      updateBrandUI();
+      syncTopbar('staff');
       drawStaff();
     }
 
-    function nav(p) {
+    function navStaff(p) {
       page = p;
+      sessionStorage.setItem('em_page', p);
       drawStaff();
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 480;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = () => reject(new Error('File gambar tidak valid'));
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function formatAuditDetail(a) {
       const d = a.detail || {};
-      if (a.action === 'confirm') return 'Mengonfirmasi pesanan ID ' + esc(d.id || '');
-      if (a.action === 'cancel') return 'Membatalkan pesanan ID ' + esc(d.id || '') + ' — Alasan: ' + esc(d.reason || '-');
-      if (a.action === 'pos') return 'Input Nota POS #' + esc(d.bill || '-') + ' untuk pesanan ' + esc(d.id || '');
-      if (a.action === 'stock') return 'Koreksi stok item #' + esc(d.id || '') + ': ' + esc(d.before ?? 'Belum diatur') + ' → ' + esc(d.stock) + ' pcs (' + esc(d.reason || '-') + ')';
-      if (a.action === 'user') return 'Membuat akun baru ' + esc(d.phone || '') + ' sebagai ' + esc(d.role || '');
-      return esc(JSON.stringify(d));
+      if (a.action === 'confirm') return 'Konfirmasi pesanan ' + esc(d.id || '');
+      if (a.action === 'cancel') return 'Batal pesanan ' + esc(d.id || '') + ' (' + esc(d.reason || '-') + ')';
+      if (a.action === 'pos') return 'Input POS #' + esc(d.bill || '-') + ' untuk ' + esc(d.id || '');
+      if (a.action === 'stock') return 'Stok ' + esc(d.name || d.id) + ': ' + esc(d.before ?? '-') + ' → ' + esc(d.stock) + ' (' + esc(d.reason || '-') + ')';
+      if (a.action === 'change_password') return 'Mengganti password akun ' + esc(d.phone || '');
+      if (a.action === 'settings_save') return 'Memperbarui profil toko/hotel: ' + esc(d.hotel_name || '');
+      return esc(a.action) + ': ' + esc(JSON.stringify(d));
     }
 
     function drawStaff() {
-      syncTopNav('staff');
-      const role = data.user.role;
-      const all = data.orders;
+      syncTopbar('staff');
+      const all = data.orders || [];
       const valid = all.filter(o => o.status !== 'cancelled');
-      const pendingCount = all.filter(o => o.status === 'pending').length;
+      const pendingOrders = all.filter(o => o.status === 'pending');
       const sum = a => a.reduce((n, o) => n + o.total, 0);
+
       const pages = [
         'Dashboard',
-        ...(role === 'cashier' ? ['Pesanan Masuk', 'Pesanan Terkonfirmasi'] : []),
-        'Data Belum Input POS',
-        'Data Sudah Input POS',
-        'Dibatalkan oleh Tamu',
-        'Laporan Transaksi Tamu',
-        'Laporan Persediaan',
-        ...(role === 'plus' ? ['Kelola Pengguna', 'Riwayat Aktivitas Staf'] : [])
+        ...(hasPerm('orders_process') ? ['Menunggu Konfirmasi'] : []),
+        ...(hasPerm('orders_pos') ? ['Siap Input POS'] : []),
+        ...(hasPerm('orders_report') ? ['Sudah Input POS', 'Dibatalkan', 'Semua Transaksi'] : []),
+        ...(hasPerm('menu_crud') ? ['Kelola Menu'] : []),
+        ...(hasPerm('category_crud') ? ['Kelola Kategori'] : []),
+        ...(hasPerm('stock_crud') ? ['Stok Barang'] : []),
+        ...(hasPerm('store_settings') ? ['Data Toko/Hotel'] : []),
+        ...(hasPerm('users_manage') ? ['Kelola Pengguna'] : []),
+        ...(hasPerm('audit_view') ? ['Riwayat Aktivitas'] : []),
+        'Ganti Password'
       ];
+      if (!pages.includes(page)) page = 'Dashboard';
 
       let body = '';
 
       if (page === 'Dashboard') {
         body = `
           <section class="kpi-grid">
-            <article class="stat-box peach">
-              <div class="stat-lbl">01 · Total Nilai Pesanan</div>
-              <div class="stat-num" style="margin-top:6px;">${rp(sum(valid))}</div>
+            <article class="kpi-card">
+              <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <div><div class="trust-lbl">Total Transaksi Valid</div><div class="kpi-val">${rp(sum(valid))}</div></div>
             </article>
-            <article class="stat-box blush">
-              <div class="stat-lbl">02 · Sudah Input POS</div>
-              <div class="stat-num" style="margin-top:6px;">${rp(sum(valid.filter(o => o.bill)))}</div>
+            <article class="kpi-card">
+              <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="trust-lbl">Sudah Input POS</div><div class="kpi-val">${rp(sum(valid.filter(o => o.bill)))}</div></div>
             </article>
-            <article class="stat-box amber">
-              <div class="stat-lbl">03 · Belum Input POS</div>
-              <div class="stat-num" style="margin-top:6px;">${rp(sum(valid.filter(o => !o.bill)))}</div>
+            <article class="kpi-card">
+              <div class="trust-icon" style="background:var(--amber-bg);color:var(--amber);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div><div class="trust-lbl">Menunggu Konfirmasi</div><div class="kpi-val">${pendingOrders.length} Pesanan</div></div>
             </article>
-            <article class="stat-box white">
-              <div class="stat-lbl">04 · Menunggu Konfirmasi / Batal</div>
-              <div class="stat-num" style="margin-top:6px;">${pendingCount} / ${all.length - valid.length}</div>
+            <article class="kpi-card">
+              <div class="trust-icon" style="background:var(--danger-bg);color:var(--danger);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+              <div><div class="trust-lbl">Dibatalkan</div><div class="kpi-val">${all.length - valid.length} Pesanan</div></div>
             </article>
           </section>
+
+          ${pendingOrders.length && hasPerm('orders_process') ? `
+            <h3 style="margin:0 0 12px;">Pesanan Menunggu Konfirmasi (Siap Diproses)</h3>
+            <section class="staff-grid">${renderOrderCards(pendingOrders)}</section>
+          ` : ''}
+        `;
+      } else if (page === 'Kelola Menu') {
+        body = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <strong>Total ${data.items.length} Menu (Room Service, Drugstore, Laundry)</strong>
+            <button class="primary" onclick="openItemModal()">+ Tambah Menu Baru</button>
+          </div>
+          <section class="staff-grid">
+            ${data.items.map(m => `
+              <article class="staff-card">
+                <div style="display:flex;gap:12px;align-items:center;">
+                  <div style="width:60px;height:60px;border-radius:12px;overflow:hidden;background:var(--mint);flex-shrink:0;display:grid;place-items:center;">
+                    ${m.photo ? '<img src="' + esc(m.photo) + '" style="width:100%;height:100%;object-fit:cover;">' : '<span style="font-size:11px;font-weight:800;color:var(--emerald);">' + esc(m.service.toUpperCase()) + '</span>'}
+                  </div>
+                  <div>
+                    <span class="status-pill">${esc(names[m.service])} · ${esc(m.category)}</span>
+                    <div style="font-weight:700;margin-top:4px;">${esc(m.name)}</div>
+                    <div class="price">${rp(m.price)} ${m.stock !== null ? '· Stok ' + m.stock : ''}</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="sm" onclick="openItemModal('${esc(m.id)}')">Edit</button>
+                  <button class="sm danger" onclick="deleteItem('${esc(m.id)}')">Hapus</button>
+                </div>
+              </article>
+            `).join('')}
+          </section>
+        `;
+      } else if (page === 'Kelola Kategori') {
+        body = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <strong>Daftar Kategori Layanan</strong>
+            <button class="primary" onclick="openCatModal()">+ Tambah Kategori Custom</button>
+          </div>
+          <section class="staff-grid">
+            ${(data.categories || []).map(c => `
+              <article class="staff-card">
+                <div>
+                  <span class="status-pill">${esc(names[c.service])}</span>
+                  <h3 style="margin:8px 0 0;font-size:16px;">${esc(c.name)}</h3>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="sm" onclick="openCatModal(${c.id},'${esc(c.service)}','${esc(c.name)}')">Ubah Nama</button>
+                  <button class="sm danger" onclick="deleteCat(${c.id})">Hapus</button>
+                </div>
+              </article>
+            `).join('')}
+          </section>
+        `;
+      } else if (page === 'Stok Barang') {
+        body = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <strong>Manajemen Stok Barang (CRUD)</strong>
+            <button class="primary" onclick="openItemModal(null, true)">+ Tambah Barang Stok</button>
+          </div>
+          <section class="staff-grid">
+            ${data.items.filter(m => m.stock !== null || ['Minuman', 'Drugstore'].includes(m.category)).map(m => `
+              <article class="staff-card">
+                <div>
+                  <span class="status-pill">${esc(m.category)}</span>
+                  <h3 style="margin:6px 0 4px;font-size:15px;">${esc(m.name)}</h3>
+                  <div class="price">${m.stock ?? 'Belum diatur'} pcs · ${m.active ? 'Aktif' : 'Habis/Nonaktif'}</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="sm primary" onclick="openStockModal('${esc(m.id)}','${esc(m.name)}',${m.stock ?? 0})">Koreksi Stok</button>
+                  <button class="sm" onclick="openItemModal('${esc(m.id)}')">Edit</button>
+                  <button class="sm danger" onclick="deleteItem('${esc(m.id)}')">Hapus</button>
+                </div>
+              </article>
+            `).join('')}
+          </section>
+        `;
+      } else if (page === 'Data Toko/Hotel') {
+        body = `
+          <form class="panel" style="position:static;max-width:560px;" onsubmit="event.preventDefault();saveSettings(this)">
+            <div class="panel-head"><h3>Pengaturan Data Toko / Hotel</h3></div>
+            <label class="field">Nama Hotel / Toko<input name="hotel_name" value="${esc(settings.hotel_name)}" required></label>
+            <label class="field">Tagline / Deskripsi Singkat<textarea name="hotel_tagline" rows="2" required>${esc(settings.hotel_tagline)}</textarea></label>
+            <label class="field">Nomor WhatsApp Hotel (format 628...)<input name="hotel_wa" value="${esc(settings.hotel_wa)}" required></label>
+            <label class="field">Alamat Hotel<input name="hotel_address" value="${esc(settings.hotel_address)}" required></label>
+            <label class="field">Email Kontak<input name="hotel_email" type="email" value="${esc(settings.hotel_email)}" required></label>
+            <button class="primary" type="submit">Simpan Pengaturan</button>
+          </form>
         `;
       } else if (page === 'Kelola Pengguna') {
         const users = data.users || [];
-        const cnt = r => users.filter(u => u.role === r).length;
         body = `
-          <div class="guest-layout">
-            <section class="staff-grid">
-              ${users.map(u => `
-                <article class="staff-card">
-                  <div>
-                    <span class="badge-cat">${esc(u.role.toUpperCase())}</span>
-                    <h3 class="item-name">${esc(u.name)}</h3>
-                    <p class="item-desc">HP: ${esc(u.phone)}</p>
-                  </div>
-                  <div class="card-foot">
-                    <span class="status-pill">${u.active ? 'Aktif' : 'Nonaktif'}</span>
-                  </div>
-                </article>
-              `).join('')}
-            </section>
-
-            <form class="checkout-panel" onsubmit="event.preventDefault();createUser(this)">
-              <div class="panel-banner">
-                <h3>Tambah Staf Baru</h3>
-                <small>Kuota: Plus ${cnt('plus')}/2 · Inventory ${cnt('inventory')}/3 · Kasir ${cnt('cashier')}/1</small>
-              </div>
-              <label class="field">Nama<input name="name" placeholder="Nama lengkap" required></label>
-              <label class="field">Nomor HP (08...)<input name="phone" placeholder="08xxxxxxxxxx" required></label>
-              <label class="field">Password<input name="password" type="password" minlength="12" placeholder="Min. 12 karakter" required></label>
-              <label class="field">Role
-                <select name="role">
-                  <option value="plus">Admin Plus</option>
-                  <option value="inventory">Admin Inventory</option>
-                  <option value="cashier">Kasir</option>
-                </select>
-              </label>
-              <button class="primary" type="submit" style="width:100%;">Buat Akun</button>
-            </form>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <strong>Daftar Akun Staf &amp; Hak Akses Modul</strong>
+            <button class="primary" onclick="openUserModal()">+ Tambah Staf Baru</button>
           </div>
+          <section class="staff-grid">
+            ${users.map(u => `
+              <article class="staff-card">
+                <div>
+                  <span class="status-pill">${esc(u.role.toUpperCase())} · ${u.active ? 'Aktif' : 'Nonaktif'}</span>
+                  <h3 style="margin:8px 0 2px;font-size:16px;">${esc(u.name)}</h3>
+                  <div style="font-size:13px;color:var(--muted);">HP: ${esc(u.phone)}</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:6px;">Akses: ${(u.permissions || []).length} modul</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="sm" onclick="openUserModal('${esc(u.phone)}')">Edit &amp; Hak Akses</button>
+                  ${u.phone !== data.user.phone ? '<button class="sm danger" onclick="deleteUser(\'' + esc(u.phone) + '\')">Hapus</button>' : ''}
+                </div>
+              </article>
+            `).join('')}
+          </section>
         `;
-      } else if (page === 'Riwayat Aktivitas Staf') {
-        body = `<section class="staff-grid">${data.audit.map(a => `
+      } else if (page === 'Riwayat Aktivitas') {
+        body = `<section class="staff-grid">${(data.audit || []).map(a => `
           <article class="staff-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <span class="badge-cat">${esc(a.action.toUpperCase())}</span>
-              <span style="font-size:11px;color:var(--ink-muted);">${esc(new Date(a.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA</span>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <span class="status-pill">${esc(a.action.toUpperCase())}</span>
+              <small style="color:var(--muted);">${esc(new Date(a.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA</small>
             </div>
-            <div style="font-size:13px;font-weight:600;color:var(--ink);">${formatAuditDetail(a)}</div>
-            <div style="font-size:12px;color:var(--ink-muted);">Oleh: ${esc(a.actor)}</div>
+            <div style="font-size:13px;font-weight:600;">${formatAuditDetail(a)}</div>
+            <small style="color:var(--muted);">Oleh: ${esc(a.actor)}</small>
           </article>
         `).join('')}</section>`;
-      } else if (page === 'Laporan Persediaan') {
-        body = `<section class="staff-grid">${data.items.filter(m => ['Minuman', 'Drugstore'].includes(m.category)).map(m => `
-          <article class="staff-card">
-            <div>
-              <span class="badge-cat">${esc(m.category)}</span>
-              <h3 class="item-name">${esc(m.name)}</h3>
-            </div>
-            <div class="card-foot">
-              <span class="price">${m.stock ?? 'Belum diatur'} pcs</span>
-              ${role !== 'cashier' ? `<button onclick="stock('${esc(m.id)}','${esc(m.name)}')">Koreksi Stok</button>` : ''}
-            </div>
-          </article>
-        `).join('')}</section>`;
+      } else if (page === 'Ganti Password') {
+        body = `
+          <form class="panel" style="position:static;max-width:440px;" onsubmit="event.preventDefault();changePassword(this)">
+            <div class="panel-head"><h3>Ganti Password Akun</h3></div>
+            <label class="field">Password Lama<input name="oldPassword" type="password" required></label>
+            <label class="field">Password Baru (min. 12 karakter)<input name="newPassword" type="password" minlength="12" required></label>
+            <button class="primary" type="submit">Perbarui Password</button>
+          </form>
+        `;
       } else {
         const rows = all.filter(o =>
-          page === 'Pesanan Masuk' ? o.status === 'pending' :
-          page === 'Pesanan Terkonfirmasi' ? o.status === 'confirmed' :
-          page === 'Data Belum Input POS' ? o.status !== 'cancelled' && !o.bill :
-          page === 'Data Sudah Input POS' ? !!o.bill :
-          page === 'Dibatalkan oleh Tamu' ? o.status === 'cancelled' : true
+          page === 'Menunggu Konfirmasi' ? o.status === 'pending' :
+          page === 'Siap Input POS' ? o.status === 'confirmed' && !o.bill :
+          page === 'Sudah Input POS' ? !!o.bill :
+          page === 'Dibatalkan' ? o.status === 'cancelled' : true
         );
-        body = rows.length === 0
-          ? `<div class="staff-card" style="text-align:center;padding:32px;"><strong>Belum ada data di menu "${esc(page)}"</strong></div>`
-          : `<section class="staff-grid">${rows.map(o => `
-            <article class="staff-card">
-              <div>
-                <div style="font-size:12px;color:var(--ink-muted);">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</div>
-                <h3 class="item-name">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
-                <div style="font-size:12px;color:var(--ink-muted);">WA: ${esc(o.wa)}</div>
-              </div>
-              <div style="font-size:13px;color:var(--ink-muted);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:8px 0;">
-                ${o.items.map(i =>
-                  '<div style="display:flex;justify-content:space-between;gap:8px;"><span>' + esc(i.name) + ' × ' + i.qty + (i.note ? ' <em style="color:var(--coral);">(' + esc(i.note) + ')</em>' : '') + '</span><span>' + rp(i.price * i.qty) + '</span></div>'
-                ).join('')}
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="price">${rp(o.total)}</span>
-                  <span class="status-pill">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan oleh Tamu' })[o.status])}</span>
-                </div>
-                <div style="font-size:12px;color:var(--ink-muted);margin-top:6px;">
-                  ${o.bill ? 'Sudah input POS' : o.status === 'cancelled' ? 'Tidak perlu input' : 'Belum input POS'}
-                  ${o.bill || o.reason ? ' · ' + esc(o.bill || o.reason) : ''}
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                  ${role === 'cashier' && o.status === 'pending'
-                    ? `<button class="primary" onclick="act('${esc(o.id)}','confirm')">Konfirmasi</button><button class="danger" onclick="act('${esc(o.id)}','cancel')">Batalkan</button>`
-                    : role === 'cashier' && o.status === 'confirmed' && !o.bill
-                      ? `<button class="primary" onclick="act('${esc(o.id)}','pos')">Input Nota POS</button>`
-                      : ''}
-                </div>
-              </div>
-            </article>
-          `).join('')}</section>`;
+        body = rows.length
+          ? `<section class="staff-grid">${renderOrderCards(rows)}</section>`
+          : `<div class="staff-card" style="text-align:center;padding:30px;"><strong>Belum ada pesanan di "${esc(page)}"</strong></div>`;
       }
 
       app.innerHTML = `
-        <section class="toolbar">
-          <div class="toolbar-top">
+        <section class="staff-toolbar">
+          <div class="staff-top">
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--coral);letter-spacing:0.12em;">STAF AKTIF · ${esc(role.toUpperCase())}</div>
-              <h2 style="margin:2px 0 0;font-size:1.5rem;">${esc(data.user.name)} — ${page}</h2>
+              <div style="font-size:11px;font-weight:800;color:var(--emerald);letter-spacing:0.1em;">STAF AKTIF · ${esc(data.user.role.toUpperCase())}</div>
+              <h2 style="margin:2px 0 0;font-size:20px;">${esc(data.user.name)} — ${esc(page)}</h2>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button onclick="run(staff)">Segarkan</button>
-              <button class="danger" onclick="run(async()=>{await api('logout',{});toast('Berhasil keluar');guest()})">Keluar</button>
-            </div>
+            <button class="sm soft" onclick="run(goStaff)">Segarkan Data</button>
           </div>
-
-          <div class="cat-scroll">
-            ${pages.map(p => `<button class="cat-chip ${page === p ? 'active' : ''}" data-page="${esc(p)}">${esc(p)}${p === 'Pesanan Masuk' && pendingCount ? ' (' + pendingCount + ')' : ''}</button>`).join('')}
+          <div class="cat-scroll" style="margin-bottom:0;">
+            ${pages.map(p => `<button class="cat-chip ${page === p ? 'active' : ''}" onclick="navStaff('${esc(p)}')">${esc(p)}${p === 'Menunggu Konfirmasi' && pendingOrders.length ? ' (' + pendingOrders.length + ')' : ''}</button>`).join('')}
           </div>
         </section>
-
         ${body}
       `;
-
-      app.querySelectorAll('.cat-chip[data-page]').forEach(btn => {
-        btn.onclick = () => nav(btn.dataset.page);
-      });
     }
 
-    async function createUser(f) {
-      const btn = f.querySelector('button[type=submit]');
-      btn.disabled = true;
-      try {
-        await api('user', Object.fromEntries(new FormData(f)));
-        toast('Akun staf berhasil dibuat');
-        f.reset();
-        await staff();
-      } catch (e) {
-        toast(e.message, true);
-      } finally {
-        btn.disabled = false;
-      }
+    function renderOrderCards(rows) {
+      return rows.map(o => `
+        <article class="staff-card">
+          <div>
+            <small style="color:var(--muted);">${esc(new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }))} WITA · ${names[o.service]}</small>
+            <h3 style="margin:4px 0 2px;font-size:16px;">Kamar ${esc(o.room)} — ${esc(o.guest)}</h3>
+            <small style="color:var(--muted);">WA: ${esc(o.wa)}</small>
+          </div>
+          <div style="font-size:13px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 0;">
+            ${o.items.map(i => '<div style="display:flex;justify-content:space-between;gap:8px;"><span>' + esc(i.name) + ' × ' + i.qty + (i.note ? ' <em>(' + esc(i.note) + ')</em>' : '') + '</span><span>' + rp(i.price * i.qty) + '</span></div>').join('')}
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="price">${rp(o.total)}</span>
+              <span class="status-pill ${o.status === 'pending' ? 'pending' : o.status === 'cancelled' ? 'cancelled' : ''}">${esc(({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan' })[o.status])}</span>
+            </div>
+            <small style="display:block;color:var(--muted);margin-top:6px;">
+              ${o.bill ? 'POS: ' + esc(o.bill) : o.reason ? 'Alasan: ' + esc(o.reason) : 'Belum input POS'}
+            </small>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              ${o.status === 'pending' && hasPerm('orders_process')
+                ? `<button class="sm primary" onclick="actOrder('${esc(o.id)}','confirm')">Konfirmasi</button><button class="sm danger" onclick="actOrder('${esc(o.id)}','cancel')">Batalkan</button>`
+                : ''}
+              ${o.status === 'confirmed' && !o.bill && hasPerm('orders_pos')
+                ? `<button class="sm primary" onclick="actOrder('${esc(o.id)}','pos')">Input Nota POS</button>`
+                : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
     }
 
-    async function act(id, kind) {
+    async function actOrder(id, kind) {
       if (kind === 'confirm') {
-        await run(async () => {
-          await api('action', { id, kind });
-          toast('Pesanan dikonfirmasi');
-          await staff();
-        });
-        return;
-      }
-      if (kind === 'cancel') {
-        openModal('Batalkan Pesanan', [
-          { name: 'reason', label: 'Alasan Pembatalan', placeholder: 'Contoh: Tamu batal via telepon kamar', required: true }
-        ], async (vals) => {
-          await api('action', { id, kind, reason: vals.reason });
+        await run(async () => { await api('action', { id, kind }); toast('Pesanan dikonfirmasi'); await goStaff(); });
+      } else if (kind === 'cancel') {
+        openCustomModal('Batalkan Pesanan', '<label class="field">Alasan Pembatalan<input name="reason" required></label>', async (f) => {
+          await api('action', { id, kind, reason: f.reason.value });
           toast('Pesanan dibatalkan');
-          await staff();
+          await goStaff();
         });
-        return;
-      }
-      if (kind === 'pos') {
-        openModal('Input Nomor Nota POS', [
-          { name: 'bill', label: 'Nomor Nota POS', placeholder: 'Contoh: POS-202612-003', required: true }
-        ], async (vals) => {
-          await api('action', { id, kind, bill: vals.bill });
-          toast('Nota POS tersimpan & stok diperbarui');
-          await staff();
+      } else if (kind === 'pos') {
+        openCustomModal('Input Nota POS', '<label class="field">Nomor Nota POS<input name="bill" placeholder="POS-202612-001" required></label>', async (f) => {
+          await api('action', { id, kind, bill: f.bill.value });
+          toast('Nota POS tersimpan');
+          await goStaff();
         });
       }
     }
 
-    function stock(id, name) {
-      openModal('Koreksi Stok: ' + name, [
-        { name: 'stock', label: 'Jumlah Stok Fisik (pcs)', type: 'number', placeholder: 'Contoh: 20', required: true },
-        { name: 'reason', label: 'Alasan Koreksi', placeholder: 'Contoh: Stok opname harian', required: true }
-      ], async (vals) => {
-        await api('stock', { id, stock: Number(vals.stock), reason: vals.reason });
-        toast('Stok berhasil diperbarui');
-        await staff();
+    function openItemModal(id = null, defaultStock = false) {
+      const m = id ? data.items.find(x => x.id === id) : null;
+      const html = `
+        <label class="field">Layanan
+          <select name="service">
+            <option value="room" ${m?.service === 'room' ? 'selected' : ''}>Room Service</option>
+            <option value="drugstore" ${m?.service === 'drugstore' ? 'selected' : ''}>Drugstore</option>
+            <option value="laundry" ${m?.service === 'laundry' ? 'selected' : ''}>Laundry</option>
+          </select>
+        </label>
+        <label class="field">Kategori (bisa ketik kategori custom)<input name="category" value="${esc(m?.category || '')}" placeholder="Cth: Breakfast, Cemilan" required></label>
+        <label class="field">Nama Menu / Barang<input name="name" value="${esc(m?.name || '')}" required></label>
+        <label class="field">Harga (Rp)<input name="price" type="number" min="1" value="${esc(m?.price || '')}" required></label>
+        <label class="field">Stok (kosongkan jika tanpa batas stok)<input name="stock" type="number" min="0" value="${m?.stock !== null && m?.stock !== undefined ? m.stock : (defaultStock ? 20 : '')}"></label>
+        <label class="field">Upload Foto Menu (opsional)<input name="photoFile" type="file" accept="image/*"></label>
+        <label class="field">Atau URL Foto<input name="photoUrl" value="${esc(m?.photo && !m.photo.startsWith('data:') ? m.photo : '')}" placeholder="https://..."></label>
+        <label class="agree-row"><input type="checkbox" name="active" ${m ? (m.active ? 'checked' : '') : 'checked'}><span>Aktif / Tersedia untuk Tamu</span></label>
+      `;
+      openCustomModal(m ? 'Edit Menu' : 'Tambah Menu Baru', html, async (f) => {
+        let photo = f.photoUrl.value.trim() || null;
+        if (f.photoFile.files[0]) photo = await compressImage(f.photoFile.files[0]);
+        await api('item_save', {
+          id: m?.id || null,
+          service: f.service.value,
+          category: f.category.value,
+          name: f.name.value,
+          price: Number(f.price.value),
+          stock: f.stock.value === '' ? null : Number(f.stock.value),
+          active: f.active.checked,
+          photo
+        });
+        toast('Menu berhasil disimpan');
+        await goStaff();
       });
     }
 
-    guest();
+    async function deleteItem(id) {
+      openCustomModal('Hapus Menu?', '<p style="font-size:13px;color:var(--muted);">Menu yang dihapus tidak akan tampil lagi di katalog.</p>', async () => {
+        await api('item_delete', { id });
+        toast('Menu dihapus');
+        await goStaff();
+      });
+    }
+
+    function openCatModal(id = null, svc = 'room', name = '') {
+      const html = `
+        <label class="field">Layanan
+          <select name="service" ${id ? 'disabled' : ''}>
+            <option value="room" ${svc === 'room' ? 'selected' : ''}>Room Service</option>
+            <option value="drugstore" ${svc === 'drugstore' ? 'selected' : ''}>Drugstore</option>
+            <option value="laundry" ${svc === 'laundry' ? 'selected' : ''}>Laundry</option>
+          </select>
+        </label>
+        <label class="field">Nama Kategori<input name="name" value="${esc(name)}" required></label>
+      `;
+      openCustomModal(id ? 'Ubah Nama Kategori' : 'Tambah Kategori Custom', html, async (f) => {
+        await api('category_save', { id, service: svc || f.service.value, oldName: name, name: f.name.value });
+        toast('Kategori disimpan');
+        await goStaff();
+      });
+    }
+
+    async function deleteCat(id) {
+      await run(async () => { await api('category_delete', { id }); toast('Kategori dihapus'); await goStaff(); });
+    }
+
+    function openStockModal(id, name, cur) {
+      openCustomModal('Koreksi Stok: ' + name,
+        '<label class="field">Stok Fisik (pcs)<input name="stock" type="number" min="0" value="' + cur + '" required></label>' +
+        '<label class="field">Alasan Koreksi<input name="reason" placeholder="Stok opname" required></label>',
+        async (f) => {
+          await api('stock', { id, stock: Number(f.stock.value), reason: f.reason.value });
+          toast('Stok diperbarui');
+          await goStaff();
+        }
+      );
+    }
+
+    async function saveSettings(f) {
+      await run(async () => {
+        await api('settings_save', Object.fromEntries(new FormData(f)));
+        toast('Pengaturan hotel diperbarui');
+        await goStaff();
+      });
+    }
+
+    function openUserModal(phone = null) {
+      const u = phone ? (data.users || []).find(x => x.phone === phone) : null;
+      const curPerms = u?.permissions || [];
+      const html = `
+        <label class="field">Nama<input name="name" value="${esc(u?.name || '')}" required></label>
+        <label class="field">Nomor HP (08...)<input name="phone" value="${esc(u?.phone || '')}" ${u ? 'readonly' : 'required'}></label>
+        ${u ? '' : '<label class="field">Password (min. 12 karakter)<input name="password" type="password" minlength="12" required></label>'}
+        <label class="field">Role
+          <select name="role">
+            <option value="plus" ${u?.role === 'plus' ? 'selected' : ''}>Admin Plus</option>
+            <option value="inventory" ${u?.role === 'inventory' ? 'selected' : ''}>Admin Inventory</option>
+            <option value="cashier" ${u?.role === 'cashier' ? 'selected' : ''}>Kasir</option>
+          </select>
+        </label>
+        ${u ? '<label class="agree-row"><input type="checkbox" name="active" ' + (u.active ? 'checked' : '') + '><span>Akun Aktif</span></label>' : ''}
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;">Checklist Hak Akses Modul:</div>
+        <div class="perm-grid">
+          ${ALL_PERMS.map(p => `<label class="perm-check"><input type="checkbox" name="perm" value="${p.key}" ${!u || curPerms.includes(p.key) ? 'checked' : ''}><span>${esc(p.label)}</span></label>`).join('')}
+        </div>
+      `;
+      openCustomModal(u ? 'Edit Staf & Hak Akses' : 'Tambah Staf Baru', html, async (f) => {
+        const perms = [...f.querySelectorAll('input[name=perm]:checked')].map(x => x.value);
+        if (u) {
+          await api('user_update', { phone: u.phone, name: f.name.value, role: f.role.value, active: f.active.checked, permissions: perms });
+          toast('Data staf diperbarui');
+        } else {
+          await api('user', { phone: f.phone.value, name: f.name.value, password: f.password.value, role: f.role.value, permissions: perms });
+          toast('Akun staf dibuat');
+        }
+        await goStaff();
+      });
+    }
+
+    async function deleteUser(phone) {
+      openCustomModal('Hapus Akun Staf?', '<p style="font-size:13px;color:var(--muted);">Akun ' + esc(phone) + ' akan dihapus.</p>', async () => {
+        await api('user_delete', { phone });
+        toast('Akun dihapus');
+        await goStaff();
+      });
+    }
+
+    async function changePassword(f) {
+      await run(async () => {
+        await api('change_password', Object.fromEntries(new FormData(f)));
+        f.reset();
+        toast('Password berhasil diperbarui');
+      });
+    }
+
+    // Boot: check persistent session first so refreshing NEVER logs out!
+    (async function boot() {
+      try {
+        const me = await api('me');
+        currentUser = me.user || null;
+      } catch {
+        currentUser = null;
+      }
+      const savedView = sessionStorage.getItem('em_view');
+      if (currentUser && savedView === 'staff') {
+        await goStaff();
+      } else {
+        await goGuest();
+      }
+    })();
   </script>
 </body>
 </html>
