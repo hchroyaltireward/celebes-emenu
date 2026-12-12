@@ -24,6 +24,12 @@ function getCookie(req, name) {
   return m ? m[1] : null;
 }
 
+function parseDevice(ua = '') {
+  const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+  const os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Perangkat';
+  return `${browser} · ${os}`;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -46,8 +52,11 @@ export default {
         const [v, s] = t.split('.');
         if (v && s && equal(sign(v, env.SESSION_SECRET), s)) {
           const d = JSON.parse(Buffer.from(v, 'base64url').toString('utf8'));
-          if (d.exp > Date.now()) {
-            u = (await q('SELECT phone,name,role,permissions FROM em_users WHERE phone=$1 AND active', [d.phone])).rows[0];
+          if (d.exp > Date.now() && d.sid) {
+            const row = (await q('SELECT phone,name,role,permissions,session_id FROM em_users WHERE phone=$1 AND active', [d.phone])).rows[0];
+            if (row && row.session_id === d.sid) {
+              u = row;
+            }
           }
         }
       }
@@ -128,13 +137,33 @@ export default {
         if (!x || !equal(hash(String(b.password || ''), x.hash.split(':')[0]), x.hash)) {
           throw Error('Login gagal: Nomor HP atau password salah');
         }
-        const v = Buffer.from(JSON.stringify({ phone, exp: Date.now() + 8 * 3600000 })).toString('base64url');
+
+        const activeAgeMs = x.session_at ? (Date.now() - new Date(x.session_at).getTime()) : Infinity;
+        if (x.session_id && activeAgeMs < 8 * 3600000 && b.force !== true) {
+          return json({
+            conflict: true,
+            device: x.session_device || 'Perangkat lain',
+            loginAt: x.session_at
+          }, 409);
+        }
+
+        const sid = randomUUID();
+        const dev = parseDevice(request.headers.get('user-agent') || '');
+        await q('UPDATE em_users SET session_id=$2,session_device=$3,session_at=now() WHERE phone=$1', [phone, sid, dev]);
+        if (b.force === true) {
+          await q('INSERT INTO em_audit(actor,action,detail) VALUES($1,$2,$3)', [phone, 'kick_session', JSON.stringify({ kickedDevice: x.session_device, newDevice: dev })]);
+        }
+
+        const v = Buffer.from(JSON.stringify({ phone, sid, exp: Date.now() + 8 * 3600000 })).toString('base64url');
         return json({ ok: true }, 200, {
           'Set-Cookie': `em_session=${v}.${sign(v, env.SESSION_SECRET)}; HttpOnly;${secFlag} SameSite=Strict; Path=/; Max-Age=28800`
         });
       }
 
       if (a === 'logout') {
+        if (u) {
+          await q('UPDATE em_users SET session_id=NULL,session_device=NULL,session_at=NULL WHERE phone=$1', [u.phone]);
+        }
         return json({ ok: true }, 200, {
           'Set-Cookie': `em_session=; HttpOnly;${secFlag} SameSite=Strict; Path=/; Max-Age=0`
         });

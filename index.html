@@ -535,28 +535,29 @@
     .trust-val { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.1; }
     .trust-lbl { font-size: 12px; color: var(--muted); }
 
-    /* Fixed Sticky Footer Always Visible at Bottom */
+    /* Fixed Floating Capsule Footer Always Visible at Bottom */
     .site-footer {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      max-width: 1168px;
+      margin: 0 auto;
       z-index: 35;
       background: var(--emerald);
       color: #fff;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 20px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(15, 94, 68, 0.22);
+      padding: 15px 24px;
     }
 
     .site-footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .footer-staff-link {
@@ -720,12 +721,47 @@
     .modal-card { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-md); }
 
     .receipt-box {
-      background: var(--bg);
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
       font-size: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .receipt-head {
+      background: linear-gradient(135deg, #0F5E44, #177858);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .receipt-body { padding: 16px 18px; }
+
+    .receipt-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border-strong);
+      font-size: 12px;
+    }
+
+    .receipt-total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--mint);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-weight: 800;
+      font-size: 15px;
     }
 
     .mobile-cart-bar { display: none; }
@@ -737,9 +773,9 @@
       .mobile-cart-bar {
         display: flex;
         position: fixed;
-        left: 14px;
-        right: 14px;
-        bottom: 62px;
+        left: 16px;
+        right: 16px;
+        bottom: 84px;
         z-index: 50;
         padding: 11px 16px;
         border-radius: 999px;
@@ -1079,19 +1115,17 @@
 
       const showImg = showImagesFor(service);
 
-      // Poin 11: Category title is on group header; NO repeated category text inside each card!
       wrap.innerHTML = Object.entries(grouped).map(([catName, items]) => `
         <h2 class="cat-group-title"><span class="cat-group-dot"></span>${esc(catName)}</h2>
         <div class="menu-grid">
           ${items.map(m => {
             const qty = cart[m.id] || 0;
+            const hasPhoto = showImg && Boolean(m.photo);
             return `
               <article class="menu-card ${qty > 0 ? 'selected' : ''}">
-                ${showImg ? `
+                ${hasPhoto ? `
                   <div class="card-media">
-                    ${m.photo
-                      ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">'
-                      : '<div class="card-media-placeholder">' + getCategoryIconSVG() + '</div>'}
+                    <img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
                   </div>
                 ` : ''}
                 <div class="card-body">
@@ -1267,9 +1301,36 @@
 
     async function submitLogin(f) {
       const btn = f.querySelector('button[type=submit]');
+      const payload = Object.fromEntries(new FormData(f));
       btn.disabled = true;
       try {
-        await api('login', Object.fromEntries(new FormData(f)));
+        const r = await fetch('/api/index?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json();
+        if (r.status === 409 && d.conflict) {
+          const waktu = d.loginAt ? new Date(d.loginAt).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }) + ' WITA' : '-';
+          openCustomModal('Akun Sedang Aktif di Perangkat Lain',
+            '<p style="font-size:14px;margin:0 0 10px;">Akun ini sedang digunakan pada:</p>' +
+            '<div class="receipt-box" style="padding:12px;margin-bottom:10px;">' +
+            '<div><strong>Perangkat:</strong> ' + esc(d.device) + '</div>' +
+            '<div><strong>Login Sejak:</strong> ' + esc(waktu) + '</div>' +
+            '</div>' +
+            '<p style="font-size:13px;color:var(--muted);margin:0;">Klik tombol di bawah untuk mengeluarkan (kick) perangkat tersebut dan masuk di sini.</p>',
+            async () => {
+              await api('login', { ...payload, force: true });
+              page = 'Dashboard';
+              sessionStorage.setItem('em_page', page);
+              await goStaff(true);
+              toast('Perangkat lama dikeluarkan. Login berhasil!');
+            },
+            'Kick & Masuk di Sini'
+          );
+          return;
+        }
+        if (!r.ok) throw Error(d.error || 'Login gagal');
         page = 'Dashboard';
         sessionStorage.setItem('em_page', page);
         await goStaff(true);
@@ -1337,6 +1398,7 @@
       if (a.action === 'pos') return 'Input POS #' + esc(d.bill || '-') + ' untuk ' + esc(d.id || '');
       if (a.action === 'stock') return 'Stok ' + esc(d.name || d.id) + ': ' + esc(d.before ?? '-') + ' → ' + esc(d.stock) + ' (' + esc(d.reason || '-') + ')';
       if (a.action === 'change_password') return 'Ganti password akun ' + esc(d.phone || '');
+      if (a.action === 'kick_session') return 'Kick sesi perangkat lain (' + esc(d.kickedDevice || '-') + ' → ' + esc(d.newDevice || '-') + ')';
       if (a.action === 'settings_save') return 'Update profil hotel: ' + esc(d.hotel_name || '');
       return esc(a.action) + ': ' + esc(JSON.stringify(d));
     }
@@ -1370,22 +1432,38 @@
 
       const html = `
         <div class="receipt-box">
-          <div style="text-align:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:10px;">
-            <strong style="font-size:15px;">${esc(settings.hotel_name)}</strong><br>
-            <small style="color:var(--muted);">Nota Digital · ${esc(waktu)}</small>
+          <div class="receipt-head">
+            <div>
+              <div style="font-weight:800;font-size:16px;">${esc(settings.hotel_name)}</div>
+              <small style="opacity:0.88;">${esc(settings.app_version || 'E-Menu V.1.54')}</small>
+            </div>
+            <span style="background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">${esc(statusLabel)}</span>
           </div>
-          <div><strong>Kamar ${esc(o.room)}</strong> — ${esc(o.guest)}</div>
-          <div><small>Order: ${esc(o.id.slice(0, 8).toUpperCase())} ${o.bill ? '· POS: ' + esc(o.bill) : ''}</small></div>
-          <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:10px 0;padding:8px 0;">
-            ${o.items.map(i => '<div style="display:flex;justify-content:space-between;"><span>' + esc(i.name) + ' × ' + i.qty + '</span><span>' + rp(i.price * i.qty) + '</span></div>').join('')}
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;">
-            <span>Total</span><span style="color:var(--emerald);">${rp(o.total)}</span>
+          <div class="receipt-body">
+            <div class="receipt-meta">
+              <div><small style="color:var(--muted);">No. Order</small><br><strong>#${esc(o.id.slice(0, 8).toUpperCase())}</strong></div>
+              <div><small style="color:var(--muted);">No. Nota POS</small><br><strong>${esc(o.bill || '-')}</strong></div>
+              <div><small style="color:var(--muted);">Kamar / Tamu</small><br><strong>Kamar ${esc(o.room)} · ${esc(o.guest)}</strong></div>
+              <div><small style="color:var(--muted);">Waktu</small><br><strong>${esc(waktu)}</strong></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${o.items.map(i => '<div style="display:flex;justify-content:space-between;gap:8px;"><span><strong>' + i.qty + '×</strong> ' + esc(i.name) + (i.note ? ' <em style="color:var(--muted);">(' + esc(i.note) + ')</em>' : '') + '</span><strong>' + rp(i.price * i.qty) + '</strong></div>').join('')}
+            </div>
+            <div class="receipt-total-box">
+              <span>Total Tagihan</span>
+              <span style="color:var(--emerald);font-size:17px;">${rp(o.total)}</span>
+            </div>
+            <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--muted);">
+              Biaya masuk tagihan kamar &amp; dibayar saat check-out.
+            </div>
           </div>
         </div>
-        <a class="btn primary" style="width:100%;text-decoration:none;background:var(--emerald);color:#fff;justify-content:center;" target="_blank" rel="noopener" href="${waUrl}">
-          Kirim Nota ke WhatsApp Tamu (+${esc(formatWaNumber(o.wa))})
-        </a>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+          <a class="btn primary" style="text-decoration:none;background:var(--emerald);color:#fff;justify-content:center;" target="_blank" rel="noopener" href="${waUrl}">
+            Kirim ke WA Tamu (+${esc(formatWaNumber(o.wa))})
+          </a>
+          <button type="button" onclick="window.print()">Cetak</button>
+        </div>
       `;
       openCustomModal('Nota Digital Pesanan', html, null);
     }
@@ -1905,3 +1983,4 @@
   </script>
 </body>
 </html>
+
