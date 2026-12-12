@@ -311,7 +311,7 @@ export default {
 
       if (a === 'settings_save') {
         needPerm('store_settings');
-        const keys = ['hotel_name', 'hotel_tagline', 'hotel_wa', 'hotel_address', 'hotel_email', 'app_version', 'hotel_logo', 'show_image_services'];
+        const keys = ['hotel_name', 'hotel_tagline', 'hotel_wa', 'hotel_address', 'hotel_email', 'app_version', 'hotel_logo', 'show_image_services', 'label_room', 'label_drugstore', 'label_laundry'];
         for (const k of keys) {
           if (b[k] !== undefined) {
             await q('INSERT INTO em_settings(key,value) VALUES($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value', [k, String(b[k]).trim()]);
