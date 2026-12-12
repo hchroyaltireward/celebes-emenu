@@ -1,0 +1,902 @@
+[
+    {
+        "id":  "1",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Kentang Goreng",
+        "price":  22000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "2",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Kentang Goreng Truffle",
+        "price":  25000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "3",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Pisang Goreng Coklat \u0026 Keju",
+        "price":  28000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "4",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Pisang Goreng Palm Sugar",
+        "price":  28000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "5",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Pisang Goreng Polos",
+        "price":  24000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "6",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Rujak Cireng (8 pcs)",
+        "price":  22000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "7",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Sukun Goreng / Baka’ra Bone",
+        "price":  25000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "8",
+        "service":  "room",
+        "category":  "Cemilan",
+        "name":  "Singkong Goreng",
+        "price":  25000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Cemilan"
+    },
+    {
+        "id":  "9",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Nasi Goreng Merah",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "10",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Nasi Goreng Kampoeng",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "11",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Nasi Goreng Vegetarian",
+        "price":  30000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "12",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Nasi Cap Cae",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "13",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Nasi Wangi Ayam Suir",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "14",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Bubur Polos",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "15",
+        "service":  "room",
+        "category":  "Nasi",
+        "name":  "Bubur Ayam",
+        "price":  26000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Nasi"
+    },
+    {
+        "id":  "16",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Mie Goreng Kering",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "17",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Mie Goreng Jawa",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "18",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Mie Goreng Kampoeng",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "19",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Mie Kuah",
+        "price":  32000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "20",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Mie Goreng Polos",
+        "price":  28000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "21",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Bakso",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "22",
+        "service":  "room",
+        "category":  "Mie",
+        "name":  "Bakmie Ayam Masmas",
+        "price":  30000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Mie"
+    },
+    {
+        "id":  "23",
+        "service":  "room",
+        "category":  "Instant",
+        "name":  "Indomie Goreng Polos",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Instant"
+    },
+    {
+        "id":  "24",
+        "service":  "room",
+        "category":  "Instant",
+        "name":  "Indomie Goreng Telur",
+        "price":  23000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Instant"
+    },
+    {
+        "id":  "25",
+        "service":  "room",
+        "category":  "Instant",
+        "name":  "Indomie Nyemek",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Instant"
+    },
+    {
+        "id":  "26",
+        "service":  "room",
+        "category":  "Instant",
+        "name":  "Indomie Kuah tanpa topping",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Instant"
+    },
+    {
+        "id":  "27",
+        "service":  "room",
+        "category":  "Instant",
+        "name":  "Indomie Kuah dengan topping",
+        "price":  28000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Instant"
+    },
+    {
+        "id":  "28",
+        "service":  "room",
+        "category":  "Promosi Bulanan",
+        "name":  "Sop Sobi (Okt–Des 2026)",
+        "price":  28000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Promosi Bulanan"
+    },
+    {
+        "id":  "29",
+        "service":  "room",
+        "category":  "Paket",
+        "name":  "Ayam Penyet + nasi \u0026 air mineral",
+        "price":  40000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Paket"
+    },
+    {
+        "id":  "30",
+        "service":  "room",
+        "category":  "Paket",
+        "name":  "Ayam Lengkuas + nasi \u0026 air mineral",
+        "price":  40000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Paket"
+    },
+    {
+        "id":  "31",
+        "service":  "room",
+        "category":  "Paket",
+        "name":  "Ayam Bakar + nasi \u0026 air mineral",
+        "price":  40000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Paket"
+    },
+    {
+        "id":  "32",
+        "service":  "room",
+        "category":  "Breakfast",
+        "name":  "Nasi Goreng + kopi/teh",
+        "price":  35000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Breakfast"
+    },
+    {
+        "id":  "33",
+        "service":  "room",
+        "category":  "Breakfast",
+        "name":  "Mie Goreng + kopi/teh",
+        "price":  35000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Breakfast"
+    },
+    {
+        "id":  "34",
+        "service":  "room",
+        "category":  "Breakfast",
+        "name":  "Mie Kuah + kopi/teh",
+        "price":  35000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Breakfast"
+    },
+    {
+        "id":  "35",
+        "service":  "room",
+        "category":  "Breakfast",
+        "name":  "Bubur Ayam + kopi/teh",
+        "price":  35000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Breakfast"
+    },
+    {
+        "id":  "36",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Air Mineral 600 ml",
+        "price":  8000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "37",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Buavita Jambu 200 ml",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "38",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Susu Ultra Cokelat 200 ml",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "39",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Teh Kotak 200 ml",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "40",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Bear Brand 189 ml",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "41",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "You C 1000",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "42",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Good Day Chococino",
+        "price":  5000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "43",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Good Day Vanilla",
+        "price":  5000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "44",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Indocafe Capucino",
+        "price":  5000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "45",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Caffino Bold",
+        "price":  8000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "46",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Top Coffee Gula Aren",
+        "price":  8000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "47",
+        "service":  "room",
+        "category":  "Minuman",
+        "name":  "Kapal Api",
+        "price":  12000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Minuman"
+    },
+    {
+        "id":  "48",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Kacang Telor",
+        "price":  3000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "49",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Chiki 55 gr",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "50",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Mie Sedaap Cup",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "51",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Pop Mie",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "52",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Taro 32 gr",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "53",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Chimi",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "54",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Chitato 68 gr",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "55",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Potabee 68 gr",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "56",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Pringles Mini",
+        "price":  17000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "57",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Mr. Potato Mini",
+        "price":  17000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "58",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Korek Gas",
+        "price":  7000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "59",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Sikat Gigi",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "60",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Pasta Gigi",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "61",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Pembalut Wanita (1 pcs)",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "62",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Gillette Biru",
+        "price":  18000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "63",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Minyak Kayu Putih Cap Lang Mini",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "64",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Minyak Cap Tawon",
+        "price":  25000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "65",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Minyak Erawadee 51",
+        "price":  85000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "66",
+        "service":  "drugstore",
+        "category":  "Drugstore",
+        "name":  "Aksesoris Gelang",
+        "price":  185000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Drugstore"
+    },
+    {
+        "id":  "L0-0",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Kemeja Lengan Panjang",
+        "price":  16000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-1",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Kemeja Lengan Pendek / Baju Kaos",
+        "price":  12000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-2",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Kemeja Jeans / Sweater",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-3",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Singlet",
+        "price":  7000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-4",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Kutang",
+        "price":  7000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-5",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Celana Dalam Pria / Wanita",
+        "price":  7000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-6",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Celana Pendek Kaos / Kain",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-7",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Celana Panjang Kaos / Kain",
+        "price":  14000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-8",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Celana Jeans Panjang / Pendek",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-9",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Piyama / Blus / Daster Tidur",
+        "price":  12000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-10",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Mini Dress / Gaun",
+        "price":  16000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-11",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Long Dress / Gaun Malam",
+        "price":  20000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-12",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Rok pendek",
+        "price":  12000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-13",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Rok panjang",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-14",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Hijab / Pasmina",
+        "price":  12000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-15",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Handuk Mandi",
+        "price":  15000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L0-16",
+        "service":  "laundry",
+        "category":  "Laundry Service",
+        "name":  "Item Lain Lain",
+        "price":  13000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Laundry Service"
+    },
+    {
+        "id":  "L1-0",
+        "service":  "laundry",
+        "category":  "Kids – Under 8 Years",
+        "name":  "Kemeja / Kaos",
+        "price":  8000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Kids – Under 8 Years"
+    },
+    {
+        "id":  "L1-1",
+        "service":  "laundry",
+        "category":  "Kids – Under 8 Years",
+        "name":  "Celana Pendek / Panjang",
+        "price":  8000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Kids – Under 8 Years"
+    },
+    {
+        "id":  "L1-2",
+        "service":  "laundry",
+        "category":  "Kids – Under 8 Years",
+        "name":  "Celana Dalam Anak",
+        "price":  5000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Kids – Under 8 Years"
+    },
+    {
+        "id":  "L1-3",
+        "service":  "laundry",
+        "category":  "Kids – Under 8 Years",
+        "name":  "Baju Tidur Anak 1 set",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Kids – Under 8 Years"
+    },
+    {
+        "id":  "L1-4",
+        "service":  "laundry",
+        "category":  "Kids – Under 8 Years",
+        "name":  "Item Lain Lain Anak",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Kids – Under 8 Years"
+    },
+    {
+        "id":  "L2-0",
+        "service":  "laundry",
+        "category":  "Pressing Only",
+        "name":  "All Day Outfit",
+        "price":  8000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Pressing Only"
+    },
+    {
+        "id":  "L2-1",
+        "service":  "laundry",
+        "category":  "Pressing Only",
+        "name":  "Formal Outfit",
+        "price":  10000,
+        "stock":  null,
+        "active":  true,
+        "desc":  "Pilihan favorit kategori Pressing Only"
+    }
+]

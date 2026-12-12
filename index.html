@@ -12,7 +12,6 @@
       --bg: #F8FBFA;
       --surface: #FFFFFF;
       --mint: #EAF5F0;
-      --mint-strong: #D5ECE2;
       --emerald: #0F5E44;
       --emerald-hover: #0B4935;
       --ink: #172420;
@@ -41,12 +40,12 @@
       background: var(--bg);
     }
 
-    /* Topbar (MRstudio Clean Style) */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -54,7 +53,7 @@
     .topbar-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -70,8 +69,8 @@
     }
 
     .brand-logo {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--emerald);
       color: #fff;
@@ -79,6 +78,14 @@
       font-size: 14px;
       display: grid;
       place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-name {
@@ -86,6 +93,13 @@
       font-size: 16px;
       letter-spacing: -0.02em;
       color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-ver {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .nav-center {
@@ -108,16 +122,12 @@
       transition: all 0.2s ease;
     }
 
-    .nav-link:hover {
+    .nav-link:hover, .nav-link.active {
       color: var(--emerald);
       background: var(--mint);
     }
 
-    .nav-link.active {
-      color: var(--emerald);
-      background: var(--mint);
-      font-weight: 700;
-    }
+    .nav-link.active { font-weight: 700; }
 
     .top-right {
       display: flex;
@@ -148,11 +158,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
     button.primary {
       background: var(--emerald);
       color: #fff;
@@ -162,6 +167,16 @@
     button.primary:hover:not(:disabled) {
       background: var(--emerald-hover);
       border-color: var(--emerald-hover);
+    }
+
+    button.primary:disabled, button.btn-locked {
+      background: #CBD5E1;
+      border-color: #CBD5E1;
+      color: #475569;
+      opacity: 0.72;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
     }
 
     button.soft {
@@ -176,27 +191,22 @@
       border-color: #FECDD3;
     }
 
-    button.sm {
-      padding: 6px 12px;
-      font-size: 12px;
-    }
+    button.sm { padding: 6px 12px; font-size: 12px; }
+    button.icon-btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
 
-    /* Shell */
+    /* Shell with space for fixed footer */
     .shell {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 22px 20px 96px;
+      padding: 20px 20px 128px;
     }
 
     /* Hero + Floating Quick Bar */
-    .hero-wrap {
-      position: relative;
-      margin-bottom: 36px;
-    }
+    .hero-wrap { position: relative; margin-bottom: 34px; }
 
     .hero {
       border-radius: 26px;
-      padding: 40px 36px 58px;
+      padding: 36px 34px 54px;
       background: linear-gradient(125deg, #E5F4ED 0%, #F4FAF7 52%, #FFFFFF 100%);
       border: 1px solid var(--border);
       display: grid;
@@ -207,19 +217,17 @@
 
     .hero-title {
       margin: 0;
-      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-size: clamp(1.85rem, 3.8vw, 2.7rem);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
 
-    .hero-title span {
-      color: var(--emerald);
-    }
+    .hero-title span { color: var(--emerald); }
 
     .hero-sub {
-      margin: 12px 0 0;
+      margin: 10px 0 0;
       font-size: 15px;
       color: var(--muted);
       max-width: 520px;
@@ -233,7 +241,7 @@
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .hero-visual-badge {
@@ -248,14 +256,13 @@
       text-transform: uppercase;
     }
 
-    /* Floating Bar (like MRstudio Amenities + Search bar) */
     .floating-bar {
-      margin: -34px auto 0;
+      margin: -32px auto 0;
       max-width: 960px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
@@ -266,10 +273,7 @@
       z-index: 5;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1 1 260px;
-    }
+    .search-box { position: relative; flex: 1 1 260px; }
 
     .search-box svg {
       position: absolute;
@@ -294,26 +298,20 @@
       outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--emerald);
-      background: #fff;
-    }
+    .search-box input:focus { border-color: var(--emerald); background: #fff; }
 
-    /* Category Filter Bar */
-    .cat-scroll {
+    /* Category Pills (Wrap cleanly, no forced scroll) */
+    .cat-wrap {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding: 4px 0 8px;
       margin-bottom: 18px;
-      scrollbar-width: thin;
     }
 
     .cat-chip {
-      flex: 0 0 auto;
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -346,21 +344,14 @@
     }
 
     .cat-group-title:first-child { margin-top: 0; }
-
-    .cat-group-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
+    .cat-group-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
     }
 
-    /* Menu Card with Photo + Clean Fallback */
     .menu-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -373,10 +364,7 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .menu-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
+    .menu-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
     .menu-card.selected {
       border-color: var(--emerald);
@@ -385,39 +373,20 @@
 
     .card-media {
       position: relative;
-      height: 128px;
+      height: 126px;
       background: linear-gradient(135deg, #E5F3EC 0%, #F3FAF6 100%);
       display: grid;
       place-items: center;
       overflow: hidden;
     }
 
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .card-media-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
       color: var(--emerald);
-      opacity: 0.78;
-    }
-
-    .card-media-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 94, 68, 0.9);
-      color: #fff;
+      opacity: 0.7;
+      display: grid;
+      place-items: center;
     }
 
     .card-body {
@@ -429,13 +398,7 @@
       flex: 1;
     }
 
-    .item-name {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--ink);
-    }
+    .item-name { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); }
 
     .card-foot {
       display: flex;
@@ -446,11 +409,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--emerald);
-    }
+    .price { font-size: 15px; font-weight: 800; color: var(--emerald); }
 
     .stepper {
       display: inline-flex;
@@ -474,17 +433,8 @@
       font-weight: 800;
     }
 
-    .stepper button.plus {
-      background: var(--emerald);
-      color: #fff;
-    }
-
-    .stepper span {
-      min-width: 18px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-    }
+    .stepper button.plus { background: var(--emerald); color: #fff; }
+    .stepper span { min-width: 18px; text-align: center; font-size: 13px; font-weight: 800; }
 
     .sold-out {
       font-size: 11px;
@@ -506,17 +456,8 @@
       box-shadow: var(--shadow-md);
     }
 
-    .panel-head {
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .panel-head h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .panel-head { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .panel-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 
     .cart-list {
       display: flex;
@@ -527,42 +468,11 @@
       margin-bottom: 14px;
     }
 
-    .cart-item {
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
+    .cart-item { padding: 9px 11px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .cart-note { width: 100%; margin-top: 6px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; font-family: var(--font); font-size: 12px; }
 
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .cart-note {
-      width: 100%;
-      margin-top: 6px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      font-family: var(--font);
-      font-size: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: 12px; font-weight: 700; color: var(--muted); }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 10px 12px;
@@ -574,33 +484,33 @@
       color: var(--ink);
       outline: none;
     }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--emerald);
-      background: #fff;
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--emerald); background: #fff; }
 
     .agree-row {
       display: flex;
       align-items: flex-start;
       gap: 9px;
       margin: 10px 0 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       font-size: 12px;
-      color: var(--muted);
+      color: var(--ink);
       cursor: pointer;
     }
 
-    .agree-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      accent-color: var(--emerald);
+    .agree-row.checked {
+      background: var(--mint);
+      border-color: var(--emerald);
     }
 
-    /* Trust Strip (MRstudio "Trusted by Travelers" style) */
+    .agree-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
+
+    /* Trust Strip */
     .trust-strip {
-      margin-top: 34px;
-      padding: 20px 24px;
+      margin-top: 32px;
+      padding: 18px 22px;
       border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -609,11 +519,7 @@
       gap: 16px;
     }
 
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .trust-item { display: flex; align-items: center; gap: 12px; }
 
     .trust-icon {
       width: 38px;
@@ -626,35 +532,43 @@
       flex-shrink: 0;
     }
 
-    .trust-val {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.1;
-    }
+    .trust-val { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .trust-lbl { font-size: 12px; color: var(--muted); }
 
-    .trust-lbl {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Footer */
+    /* Fixed Sticky Footer Always Visible at Bottom */
     .site-footer {
-      margin-top: 28px;
-      padding: 24px;
-      border-radius: 20px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
       background: var(--emerald);
       color: #fff;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 20px;
+    }
+
+    .site-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
       align-items: center;
+      gap: 10px;
+      font-size: 12px;
     }
 
-    .site-footer small {
-      color: rgba(255, 255, 255, 0.8);
+    .footer-staff-link {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
     }
+
+    .footer-staff-link:hover { color: #fff; }
 
     /* Staff Portal */
     .staff-toolbar {
@@ -672,7 +586,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .kpi-grid {
@@ -691,13 +605,17 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .kpi-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--ink);
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      box-shadow: var(--shadow-md);
     }
+
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--ink); }
 
     .staff-grid {
       display: grid;
@@ -730,12 +648,7 @@
     .status-pill.pending { background: var(--amber-bg); color: var(--amber); }
     .status-pill.cancelled { background: var(--danger-bg); color: var(--danger); }
 
-    .perm-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin: 10px 0 14px; }
 
     .perm-check {
       display: flex;
@@ -774,58 +687,51 @@
       font-size: 13px;
     }
 
-    /* Toast & Modal */
-    .toast-box {
-      position: fixed;
-      top: 76px;
-      right: 18px;
-      z-index: 80;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 340px;
-    }
-
-    .toast {
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: var(--ink);
-      color: #fff;
+    /* Report Table */
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
     }
 
+    .report-table th, .report-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-table th {
+      background: var(--mint);
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Toast & Modal */
+    .toast-box { position: fixed; top: 76px; right: 18px; z-index: 80; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { padding: 12px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); }
     .toast.err { background: var(--danger); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(23, 36, 32, 0.45);
-      backdrop-filter: blur(4px);
-      display: none;
-      place-items: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(23, 36, 32, 0.45); backdrop-filter: blur(4px); display: none; place-items: center; padding: 16px; overflow-y: auto; }
     .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-md); }
 
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: var(--shadow-md);
+    .receipt-box {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
     }
 
     .mobile-cart-bar { display: none; }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 26px 22px 48px; }
+      .hero { grid-template-columns: 1fr; padding: 24px 20px 44px; }
       .guest-layout { grid-template-columns: 1fr; }
       .panel { position: static; }
       .mobile-cart-bar {
@@ -833,33 +739,26 @@
         position: fixed;
         left: 14px;
         right: 14px;
-        bottom: 14px;
+        bottom: 62px;
         z-index: 50;
-        padding: 12px 16px;
+        padding: 11px 16px;
         border-radius: 999px;
-        background: var(--emerald);
+        background: var(--ink);
         color: #fff;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
         box-shadow: var(--shadow-md);
       }
-      .mobile-cart-bar a {
-        background: #fff;
-        color: var(--emerald);
-        text-decoration: none;
-        padding: 7px 14px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 800;
-      }
+      .mobile-cart-bar a { background: var(--emerald); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
     }
 
     @media (max-width: 560px) {
       .topbar-inner { padding: 10px 14px; }
-      .shell { padding: 14px 12px 96px; }
+      .shell { padding: 14px 12px 150px; }
       .nav-center { width: 100%; justify-content: center; order: 3; }
       .menu-grid { grid-template-columns: 1fr; }
+      .report-table th, .report-table td { padding: 8px 10px; font-size: 12px; }
     }
   </style>
 </head>
@@ -870,6 +769,7 @@
         <div class="brand-logo" id="brand-logo">CH</div>
         <div>
           <div class="brand-name" id="brand-name">Celebes Hotel</div>
+          <div class="brand-ver" id="brand-ver">E-Menu V.1.54</div>
         </div>
       </div>
 
@@ -879,17 +779,29 @@
         <button class="nav-link" data-svc="laundry" onclick="switchService('laundry')">Laundry</button>
       </nav>
 
-      <div class="top-right" id="top-right-actions">
-        <button class="primary" onclick="goLogin()">Login Staf</button>
-      </div>
+      <div class="top-right" id="top-right-actions"></div>
     </div>
   </header>
 
   <main class="shell" id="app"></main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong id="footer-hotel-name">Celebes Hotel</strong> · <span id="footer-hotel-addr">Jl. Celebes No. 1, Makassar</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span id="footer-hotel-contact">WhatsApp: +6282189001285</span>
+        <a class="footer-staff-link" onclick="goLogin()" title="Portal Staf (/admin)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Staf
+        </a>
+      </div>
+    </div>
+  </footer>
+
   <div class="toast-box" id="toast-box"></div>
-  <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal-card" id="modal-card"></div>
-  </div>
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal-card" id="modal-card"></div></div>
 
   <script>
     const app = document.getElementById('app');
@@ -900,11 +812,11 @@
     const ALL_PERMS = [
       { key: 'orders_process', label: 'Konfirmasi & Batal Pesanan' },
       { key: 'orders_pos', label: 'Input Nota POS' },
-      { key: 'orders_report', label: 'Lihat Laporan Transaksi' },
+      { key: 'orders_report', label: 'Laporan Penjualan & Transaksi' },
       { key: 'menu_crud', label: 'Kelola Menu (CRUD)' },
       { key: 'category_crud', label: 'Kelola Kategori Custom' },
       { key: 'stock_crud', label: 'Kelola Stok Barang (CRUD)' },
-      { key: 'store_settings', label: 'Ubah Data Toko/Hotel' },
+      { key: 'store_settings', label: 'Ubah Data Toko/Hotel & Logo' },
       { key: 'users_manage', label: 'Kelola Akun & Hak Akses' },
       { key: 'audit_view', label: 'Lihat Riwayat Aktivitas' }
     ];
@@ -914,10 +826,14 @@
       hotel_tagline: 'Nikmati layanan kamar, drugstore, dan laundry langsung dari kenyamanan kamar Anda.',
       hotel_wa: '6282189001285',
       hotel_address: 'Jl. Celebes No. 1, Makassar',
-      hotel_email: 'concierge@celebeshotel.id'
+      hotel_email: 'concierge@celebeshotel.id',
+      app_version: 'E-Menu V.1.54',
+      hotel_logo: '',
+      show_image_services: 'room,drugstore'
     };
+
     let service = 'room', activeCat = 'Semua', searchQuery = '', cart = {}, notes = {};
-    let currentUser = null, data = null, page = sessionStorage.getItem('em_page') || 'Dashboard', isDummyMode = false;
+    let currentUser = null, data = null, page = sessionStorage.getItem('em_page') || 'Dashboard', reportPeriod = 'daily', isDummyMode = false, catalogLoaded = false;
 
     function toast(msg, isErr = false) {
       const box = document.getElementById('toast-box');
@@ -925,37 +841,32 @@
       el.className = 'toast' + (isErr ? ' err' : '');
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3800);
+      setTimeout(() => el.remove(), 3600);
     }
 
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.remove('open');
-    }
+    function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
 
-    function openCustomModal(title, htmlBody, onSubmit) {
+    function openCustomModal(title, htmlBody, onSubmit, submitLabel = 'Simpan') {
       const backdrop = document.getElementById('modal-backdrop');
       const card = document.getElementById('modal-card');
       card.innerHTML =
         '<h3 style="margin:0 0 14px;font-size:18px;">' + esc(title) + '</h3>' +
         '<form id="modal-form">' + htmlBody +
         '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">' +
-        '<button type="button" onclick="closeModal()">Batal</button>' +
-        '<button class="primary" type="submit">Simpan</button>' +
+        '<button type="button" onclick="closeModal()">Tutup</button>' +
+        (onSubmit ? '<button class="primary" type="submit">' + esc(submitLabel) + '</button>' : '') +
         '</div></form>';
       backdrop.classList.add('open');
-      document.getElementById('modal-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const btn = e.target.querySelector('button[type=submit]');
-        btn.disabled = true;
-        try {
-          await onSubmit(e.target);
-          closeModal();
-        } catch (err) {
-          toast(err.message, true);
-        } finally {
-          btn.disabled = false;
-        }
-      };
+      if (onSubmit) {
+        document.getElementById('modal-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const btn = e.target.querySelector('button[type=submit]');
+          btn.disabled = true;
+          try { await onSubmit(e.target); closeModal(); }
+          catch (err) { toast(err.message, true); }
+          finally { btn.disabled = false; }
+        };
+      }
     }
 
     async function api(action, b) {
@@ -969,9 +880,7 @@
       return d;
     }
 
-    async function run(f) {
-      try { await f(); } catch (e) { toast(e.message, true); }
-    }
+    async function run(f) { try { await f(); } catch (e) { toast(e.message, true); } }
 
     function hasPerm(perm) {
       const u = data?.user || currentUser;
@@ -980,30 +889,44 @@
       return Array.isArray(u.permissions) && u.permissions.includes(perm);
     }
 
+    function showImagesFor(svc) {
+      return String(settings.show_image_services || 'room,drugstore').split(',').map(s => s.trim()).includes(svc);
+    }
+
     function updateBrandUI() {
       const name = settings.hotel_name || 'Celebes Hotel';
+      const ver = settings.app_version || 'E-Menu V.1.54';
       document.getElementById('brand-name').textContent = name;
-      document.getElementById('brand-logo').textContent = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'CH';
-      document.title = name + ' · E-Menu V.1.54';
+      document.getElementById('brand-ver').textContent = ver;
+      document.title = name + ' · ' + ver;
+
+      const logoEl = document.getElementById('brand-logo');
+      if (settings.hotel_logo) {
+        logoEl.innerHTML = '<img src="' + esc(settings.hotel_logo) + '" alt="Logo">';
+      } else {
+        logoEl.textContent = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'CH';
+      }
+
+      document.getElementById('footer-hotel-name').textContent = name;
+      document.getElementById('footer-hotel-addr').textContent = settings.hotel_address || '';
+      document.getElementById('footer-hotel-contact').textContent = 'WhatsApp: +' + (settings.hotel_wa || '');
     }
 
     function syncTopbar(mode) {
       const nav = document.getElementById('top-service-nav');
       const right = document.getElementById('top-right-actions');
       nav.style.display = mode === 'guest' ? 'flex' : 'none';
-      nav.querySelectorAll('.nav-link').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.svc === service);
-      });
+      nav.querySelectorAll('.nav-link').forEach(btn => btn.classList.toggle('active', btn.dataset.svc === service));
+
       if (currentUser) {
         right.innerHTML =
           (mode === 'guest'
-            ? '<button class="primary" onclick="goStaff()">Dashboard Staf</button>'
-            : '<button class="soft" onclick="goGuest()">Lihat Menu Tamu</button>') +
-          '<button class="danger" onclick="doLogout()">Keluar</button>';
+            ? '<button class="primary sm" onclick="goStaff()">Dashboard Staf</button>'
+            : '<button class="soft sm" onclick="goGuest()">Menu Tamu</button>') +
+          '<button class="danger sm" onclick="doLogout()">Keluar</button>';
       } else {
-        right.innerHTML = mode === 'guest'
-          ? '<button class="primary" onclick="goLogin()">Login Staf</button>'
-          : '<button class="soft" onclick="goGuest()">Kembali ke Menu</button>';
+        // Hidden "Login Staf" from guest navbar! Only show "Kembali" when on /admin login page.
+        right.innerHTML = mode === 'staff' ? '<button class="soft sm" onclick="goGuest()">Kembali ke Menu</button>' : '';
       }
     }
 
@@ -1014,7 +937,7 @@
       cart = {};
       notes = {};
       sessionStorage.setItem('em_view', 'guest');
-      drawGuest();
+      drawGuest(); // Uses cached catalog — 0 ms!
     }
 
     function setQty(id, delta) {
@@ -1025,32 +948,33 @@
       renderCheckoutPanel();
     }
 
-    function getCategoryIconSVG(cat) {
-      return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
+    function getCategoryIconSVG() {
+      return '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
     }
 
-    async function loadCatalog() {
+    async function loadCatalog(force = false) {
+      if (catalogLoaded && !force) return;
       try {
         const res = await api('catalog');
-        if (Array.isArray(res)) {
-          catalog = res;
-        } else {
+        if (Array.isArray(res)) catalog = res;
+        else {
           catalog = res.items || [];
           categoriesList = res.categories || [];
           if (res.settings) settings = { ...settings, ...res.settings };
         }
         isDummyMode = false;
       } catch {
-        const res = await fetch('./dummies-menu.json');
+        const res = await fetch('/dummies-menu.json');
         catalog = await res.json();
         isDummyMode = true;
       }
+      catalogLoaded = true;
       updateBrandUI();
     }
 
-    async function goGuest() {
+    async function goGuest(force = false) {
       sessionStorage.setItem('em_view', 'guest');
-      await loadCatalog();
+      await loadCatalog(force);
       drawGuest();
     }
 
@@ -1064,22 +988,18 @@
         <div class="hero-wrap">
           <section class="hero">
             <div>
-              <h1 class="hero-title">
-                Selamat Datang di <span>${esc(settings.hotel_name)}</span>
-              </h1>
+              <h1 class="hero-title">Selamat Datang di <span>${esc(settings.hotel_name)}</span></h1>
               <p class="hero-sub">${esc(settings.hotel_tagline)}</p>
             </div>
             <div class="hero-visual">
               <span class="hero-visual-badge">${names[service]}</span>
               <strong style="font-size:18px;line-height:1.25;">Pesan langsung dari kamar, tagihan otomatis saat check-out.</strong>
-              <small style="opacity:0.88;">${isDummyMode ? 'Mode Preview (Data Dummy)' : 'Terhubung ke sistem dapur & kasir hotel'}</small>
+              <small style="opacity:0.88;">${isDummyMode ? 'Mode Preview (Data Dummy)' : 'Terhubung ke layanan hotel'}</small>
             </div>
           </section>
 
           <div class="floating-bar">
-            <div style="font-weight:700;font-size:14px;color:var(--ink);">
-              ${names[service]}
-            </div>
+            <div style="font-weight:700;font-size:14px;color:var(--ink);">${names[service]}</div>
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input id="guest-search" type="search" value="${esc(searchQuery)}" placeholder="Cari makanan, minuman, atau layanan...">
@@ -1087,7 +1007,7 @@
           </div>
         </div>
 
-        <div class="cat-scroll" id="cat-scroll">
+        <div class="cat-wrap" id="cat-scroll">
           ${cats.map(c => '<button class="cat-chip ' + (activeCat === c ? 'active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('')}
         </div>
 
@@ -1115,18 +1035,9 @@
           </div>
         </section>
 
-        <footer class="site-footer">
-          <div>
-            <strong style="font-size:17px;">${esc(settings.hotel_name)}</strong><br>
-            <small>${esc(settings.hotel_address)} · ${esc(settings.hotel_email)}</small>
-          </div>
-          <small>Layanan Tamu · WhatsApp: +${esc(settings.hotel_wa)}</small>
-        </footer>
-
         <div id="mobile-cart-wrap"></div>
       `;
 
-      // Bind search WITHOUT re-rendering the input itself (fixes 1-letter focus loss bug!)
       document.getElementById('guest-search').oninput = (e) => {
         searchQuery = e.target.value;
         renderMenuGrid();
@@ -1160,13 +1071,15 @@
         return;
       }
 
-      // Group cleanly by category so every category section has a crisp title
       const grouped = {};
       for (const item of filtered) {
         if (!grouped[item.category]) grouped[item.category] = [];
         grouped[item.category].push(item);
       }
 
+      const showImg = showImagesFor(service);
+
+      // Poin 11: Category title is on group header; NO repeated category text inside each card!
       wrap.innerHTML = Object.entries(grouped).map(([catName, items]) => `
         <h2 class="cat-group-title"><span class="cat-group-dot"></span>${esc(catName)}</h2>
         <div class="menu-grid">
@@ -1174,12 +1087,13 @@
             const qty = cart[m.id] || 0;
             return `
               <article class="menu-card ${qty > 0 ? 'selected' : ''}">
-                <div class="card-media">
-                  ${m.photo
-                    ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">'
-                    : '<div class="card-media-placeholder">' + getCategoryIconSVG(m.category) + '<span style="font-size:11px;font-weight:700;">' + esc(m.category) + '</span></div>'}
-                  <span class="card-media-badge">${esc(m.category)}</span>
-                </div>
+                ${showImg ? `
+                  <div class="card-media">
+                    ${m.photo
+                      ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy">'
+                      : '<div class="card-media-placeholder">' + getCategoryIconSVG() + '</div>'}
+                  </div>
+                ` : ''}
                 <div class="card-body">
                   <h3 class="item-name">${esc(m.name)}</h3>
                   <div class="card-foot">
@@ -1237,7 +1151,7 @@
         ` : '<p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Pilih menu dengan tombol <strong>+</strong> di samping.</p>'}
 
         <form id="guest-order-form">
-          <label class="field">Nomor Kamar (Input Manual: 101–105, 201–211, 301–311)
+          <label class="field">Nomor Kamar (101–105, 201–211, 301–311)
             <input name="room" type="text" inputmode="numeric" placeholder="Contoh: 201" required>
           </label>
           <label class="field">Nama Tamu
@@ -1246,13 +1160,28 @@
           <label class="field">Nomor WhatsApp
             <input name="wa" placeholder="Contoh: 081234567890" pattern="\\+?\\d{8,16}" title="8–16 digit angka" required>
           </label>
-          <label class="agree-row">
-            <input type="checkbox" name="agreed" required>
+          <label class="agree-row" id="agree-box">
+            <input type="checkbox" name="agreed" id="agree-chk" required>
             <span>Setuju biaya masuk tagihan kamar, dibayar saat check-out. Tidak ada pembayaran saat pengantaran.</span>
           </label>
-          <button class="primary" type="submit" style="width:100%;" ${cartEntries.length === 0 ? 'disabled' : ''}>Kirim Pesanan (${rp(totalPrice)})</button>
+          <button class="primary btn-locked" id="btn-submit-order" type="submit" style="width:100%;" disabled>Centang Persetujuan untuk Kirim</button>
         </form>
       `;
+
+      const chk = document.getElementById('agree-chk');
+      const box = document.getElementById('agree-box');
+      const btn = document.getElementById('btn-submit-order');
+      const syncSubmitBtn = () => {
+        const ready = chk.checked && cartEntries.length > 0;
+        box.classList.toggle('checked', chk.checked);
+        btn.disabled = !ready;
+        btn.classList.toggle('btn-locked', !ready);
+        btn.textContent = chk.checked
+          ? (cartEntries.length ? 'Kirim Pesanan (' + rp(totalPrice) + ')' : 'Pilih Menu Terlebih Dahulu')
+          : 'Centang Persetujuan untuk Kirim';
+      };
+      chk.onchange = syncSubmitBtn;
+      syncSubmitBtn();
 
       document.getElementById('guest-order-form').onsubmit = (e) => {
         e.preventDefault();
@@ -1274,20 +1203,37 @@
         const b = Object.fromEntries(new FormData(f));
         b.agreed = f.agreed.checked;
         b.service = service;
-        b.items = Object.entries(cart).filter(x => x[1] > 0).map(([id, qty]) => ({ id, qty, note: notes[id] || '' }));
+        const sentItems = Object.entries(cart).filter(x => x[1] > 0).map(([id, qty]) => {
+          const m = catalog.find(x => x.id === id);
+          return { id, name: m?.name || id, qty, price: m?.price || 0, note: notes[id] || '' };
+        });
+        b.items = sentItems.map(x => ({ id: x.id, qty: x.qty, note: x.note }));
+
         const r = await api('order', b);
         cart = {};
         notes = {};
         renderMenuGrid();
         renderCheckoutPanel();
         toast('Pesanan berhasil disimpan!');
+
+        // Poin 12: Neat, polite WhatsApp message with full item details
+        const waText =
+          'Halo ' + (settings.hotel_name || 'Hotel') + ',\n' +
+          'Saya ingin konfirmasi pesanan ' + names[service] + ':\n\n' +
+          '• Kamar: ' + b.room + '\n' +
+          '• Nama Tamu: ' + b.guest + '\n' +
+          '• No. Order: ' + r.id.slice(0, 8).toUpperCase() + '\n\n' +
+          'Rincian Pesanan:\n' +
+          sentItems.map(i => '- ' + i.name + ' x' + i.qty + ' (' + rp(i.price * i.qty) + ')' + (i.note ? ' [Catatan: ' + i.note + ']' : '')).join('\n') +
+          '\n\nTotal Tagihan: ' + rp(r.total) + ' (Masuk tagihan kamar saat check-out).\nTerima kasih.';
+
         app.insertAdjacentHTML('afterbegin', `
           <div class="notice-card">
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--emerald);letter-spacing:0.08em;">PESANAN TERSIMPAN</div>
-              <strong>ID ${esc(r.id)} · ${rp(r.total)}</strong>
+              <div style="font-size:11px;font-weight:800;color:var(--emerald);letter-spacing:0.08em;">PESANAN BERHASIL DISIMPAN</div>
+              <strong>ID ${esc(r.id.slice(0, 8).toUpperCase())} · ${rp(r.total)}</strong>
             </div>
-            <a target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(settings.hotel_wa || '6282189001285')}?text=${encodeURIComponent('Pesanan E-Menu ' + r.id + ' kamar ' + b.room)}">Konfirmasi via WhatsApp</a>
+            <a target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(settings.hotel_wa || '6282189001285')}?text=${encodeURIComponent(waText)}">Kirim Konfirmasi via WhatsApp</a>
           </div>
         `);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1305,14 +1251,14 @@
       app.innerHTML = `
         <form class="panel" style="max-width:420px;margin:32px auto;" onsubmit="event.preventDefault();submitLogin(this)">
           <div class="panel-head">
-            <h3>Login Portal Staf</h3>
-            <small style="color:var(--muted);">Kelola pesanan, menu, stok &amp; pengaturan hotel</small>
+            <h3>Portal Staf · ${esc(settings.hotel_name)}</h3>
+            <small style="color:var(--muted);">Masuk untuk mengelola pesanan, menu, stok &amp; laporan</small>
           </div>
           <label class="field">Nomor HP
             <input name="phone" placeholder="081212127688" required>
           </label>
           <label class="field">Password
-            <input name="password" type="password" placeholder="Minimal 12 karakter" required>
+            <input name="password" type="password" minlength="6" placeholder="Minimal 6 karakter" required>
           </label>
           <button class="primary" type="submit" style="width:100%;">Masuk ke Dashboard</button>
         </form>
@@ -1326,7 +1272,7 @@
         await api('login', Object.fromEntries(new FormData(f)));
         page = 'Dashboard';
         sessionStorage.setItem('em_page', page);
-        await goStaff();
+        await goStaff(true);
         toast('Login berhasil');
       } catch (e) {
         toast(e.message, true);
@@ -1346,12 +1292,14 @@
       });
     }
 
-    async function goStaff() {
+    async function goStaff(force = false) {
       sessionStorage.setItem('em_view', 'staff');
-      data = await api('staff');
-      currentUser = data.user;
-      if (data.settings) settings = { ...settings, ...data.settings };
-      updateBrandUI();
+      if (!data || force) {
+        data = await api('staff');
+        currentUser = data.user;
+        if (data.settings) settings = { ...settings, ...data.settings };
+        updateBrandUI();
+      }
       syncTopbar('staff');
       drawStaff();
     }
@@ -1359,22 +1307,20 @@
     function navStaff(p) {
       page = p;
       sessionStorage.setItem('em_page', p);
-      drawStaff();
+      drawStaff(); // Instant 0 ms switch using cached data!
     }
 
-    function compressImage(file) {
+    function compressImage(file, maxW = 480) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxW = 480;
             const scale = Math.min(1, maxW / img.width);
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', 0.72));
           };
           img.onerror = () => reject(new Error('File gambar tidak valid'));
@@ -1390,9 +1336,58 @@
       if (a.action === 'cancel') return 'Batal pesanan ' + esc(d.id || '') + ' (' + esc(d.reason || '-') + ')';
       if (a.action === 'pos') return 'Input POS #' + esc(d.bill || '-') + ' untuk ' + esc(d.id || '');
       if (a.action === 'stock') return 'Stok ' + esc(d.name || d.id) + ': ' + esc(d.before ?? '-') + ' → ' + esc(d.stock) + ' (' + esc(d.reason || '-') + ')';
-      if (a.action === 'change_password') return 'Mengganti password akun ' + esc(d.phone || '');
-      if (a.action === 'settings_save') return 'Memperbarui profil toko/hotel: ' + esc(d.hotel_name || '');
+      if (a.action === 'change_password') return 'Ganti password akun ' + esc(d.phone || '');
+      if (a.action === 'settings_save') return 'Update profil hotel: ' + esc(d.hotel_name || '');
       return esc(a.action) + ': ' + esc(JSON.stringify(d));
+    }
+
+    function formatWaNumber(wa) {
+      let s = String(wa || '').replace(/[^\d]/g, '');
+      if (s.startsWith('0')) s = '62' + s.slice(1);
+      return s;
+    }
+
+    function openReceiptModal(orderId) {
+      const o = (data.orders || []).find(x => x.id === orderId);
+      if (!o) return;
+      const statusLabel = ({ pending: 'Menunggu Konfirmasi', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan' })[o.status] || o.status;
+      const waktu = new Date(o.created).toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }) + ' WITA';
+      const itemsText = o.items.map(i => '- ' + i.name + ' x' + i.qty + ' = ' + rp(i.price * i.qty) + (i.note ? ' (' + i.note + ')' : '')).join('\n');
+
+      const waMsg =
+        '*NOTA DIGITAL - ' + (settings.hotel_name || 'CELEBES HOTEL').toUpperCase() + '*\n' +
+        'No. Order: ' + o.id.slice(0, 8).toUpperCase() + '\n' +
+        (o.bill ? 'No. Nota POS: ' + o.bill + '\n' : '') +
+        'Tanggal: ' + waktu + '\n' +
+        'Kamar: ' + o.room + ' (' + o.guest + ')\n' +
+        'Layanan: ' + names[o.service] + '\n' +
+        'Status: ' + statusLabel + '\n\n' +
+        '*Rincian:*\n' + itemsText + '\n\n' +
+        '*Total Tagihan: ' + rp(o.total) + '*\n' +
+        '_Biaya masuk tagihan kamar dan dibayar saat check-out._';
+
+      const waUrl = 'https://wa.me/' + formatWaNumber(o.wa) + '?text=' + encodeURIComponent(waMsg);
+
+      const html = `
+        <div class="receipt-box">
+          <div style="text-align:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:10px;">
+            <strong style="font-size:15px;">${esc(settings.hotel_name)}</strong><br>
+            <small style="color:var(--muted);">Nota Digital · ${esc(waktu)}</small>
+          </div>
+          <div><strong>Kamar ${esc(o.room)}</strong> — ${esc(o.guest)}</div>
+          <div><small>Order: ${esc(o.id.slice(0, 8).toUpperCase())} ${o.bill ? '· POS: ' + esc(o.bill) : ''}</small></div>
+          <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:10px 0;padding:8px 0;">
+            ${o.items.map(i => '<div style="display:flex;justify-content:space-between;"><span>' + esc(i.name) + ' × ' + i.qty + '</span><span>' + rp(i.price * i.qty) + '</span></div>').join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;">
+            <span>Total</span><span style="color:var(--emerald);">${rp(o.total)}</span>
+          </div>
+        </div>
+        <a class="btn primary" style="width:100%;text-decoration:none;background:var(--emerald);color:#fff;justify-content:center;" target="_blank" rel="noopener" href="${waUrl}">
+          Kirim Nota ke WhatsApp Tamu (+${esc(formatWaNumber(o.wa))})
+        </a>
+      `;
+      openCustomModal('Nota Digital Pesanan', html, null);
     }
 
     function drawStaff() {
@@ -1402,11 +1397,12 @@
       const pendingOrders = all.filter(o => o.status === 'pending');
       const sum = a => a.reduce((n, o) => n + o.total, 0);
 
+      // Poin 17: Clean logical tab sequence
       const pages = [
         'Dashboard',
         ...(hasPerm('orders_process') ? ['Menunggu Konfirmasi'] : []),
         ...(hasPerm('orders_pos') ? ['Siap Input POS'] : []),
-        ...(hasPerm('orders_report') ? ['Sudah Input POS', 'Dibatalkan', 'Semua Transaksi'] : []),
+        ...(hasPerm('orders_report') ? ['Sudah Input POS', 'Dibatalkan', 'Semua Transaksi', 'Laporan Penjualan'] : []),
         ...(hasPerm('menu_crud') ? ['Kelola Menu'] : []),
         ...(hasPerm('category_crud') ? ['Kelola Kategori'] : []),
         ...(hasPerm('stock_crud') ? ['Stok Barang'] : []),
@@ -1420,21 +1416,22 @@
       let body = '';
 
       if (page === 'Dashboard') {
+        // Poin 16: Clickable KPI Cards!
         body = `
           <section class="kpi-grid">
-            <article class="kpi-card">
+            <article class="kpi-card" onclick="navStaff('${hasPerm('orders_report') ? 'Semua Transaksi' : 'Dashboard'}')" title="Klik untuk lihat semua transaksi">
               <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
               <div><div class="trust-lbl">Total Transaksi Valid</div><div class="kpi-val">${rp(sum(valid))}</div></div>
             </article>
-            <article class="kpi-card">
+            <article class="kpi-card" onclick="navStaff('${hasPerm('orders_report') ? 'Sudah Input POS' : 'Dashboard'}')" title="Klik untuk lihat transaksi sudah input POS">
               <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div><div class="trust-lbl">Sudah Input POS</div><div class="kpi-val">${rp(sum(valid.filter(o => o.bill)))}</div></div>
             </article>
-            <article class="kpi-card">
+            <article class="kpi-card" onclick="navStaff('${hasPerm('orders_process') ? 'Menunggu Konfirmasi' : 'Dashboard'}')" title="Klik untuk proses pesanan menunggu konfirmasi">
               <div class="trust-icon" style="background:var(--amber-bg);color:var(--amber);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
               <div><div class="trust-lbl">Menunggu Konfirmasi</div><div class="kpi-val">${pendingOrders.length} Pesanan</div></div>
             </article>
-            <article class="kpi-card">
+            <article class="kpi-card" onclick="navStaff('${hasPerm('orders_report') ? 'Dibatalkan' : 'Dashboard'}')" title="Klik untuk lihat pesanan dibatalkan">
               <div class="trust-icon" style="background:var(--danger-bg);color:var(--danger);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
               <div><div class="trust-lbl">Dibatalkan</div><div class="kpi-val">${all.length - valid.length} Pesanan</div></div>
             </article>
@@ -1444,6 +1441,51 @@
             <h3 style="margin:0 0 12px;">Pesanan Menunggu Konfirmasi (Siap Diproses)</h3>
             <section class="staff-grid">${renderOrderCards(pendingOrders)}</section>
           ` : ''}
+        `;
+      } else if (page === 'Laporan Penjualan') {
+        // Poin 14: Daily / Weekly / Monthly / All + Per-User revenue report
+        const now = Date.now();
+        const msDay = 86400000;
+        const periodOrders = valid.filter(o => {
+          const age = now - new Date(o.created).getTime();
+          if (reportPeriod === 'daily') return age <= msDay;
+          if (reportPeriod === 'weekly') return age <= 7 * msDay;
+          if (reportPeriod === 'monthly') return age <= 30 * msDay;
+          return true;
+        });
+
+        const byUser = {};
+        for (const o of periodOrders) {
+          const actor = o.actor || 'Belum Diproses';
+          if (!byUser[actor]) byUser[actor] = { count: 0, total: 0, pos: 0 };
+          byUser[actor].count += 1;
+          byUser[actor].total += o.total;
+          if (o.bill) byUser[actor].pos += o.total;
+        }
+
+        body = `
+          <div class="cat-wrap">
+            <button class="cat-chip ${reportPeriod === 'daily' ? 'active' : ''}" onclick="reportPeriod='daily';drawStaff()">Harian (24 Jam)</button>
+            <button class="cat-chip ${reportPeriod === 'weekly' ? 'active' : ''}" onclick="reportPeriod='weekly';drawStaff()">Mingguan (7 Hari)</button>
+            <button class="cat-chip ${reportPeriod === 'monthly' ? 'active' : ''}" onclick="reportPeriod='monthly';drawStaff()">Bulanan (30 Hari)</button>
+            <button class="cat-chip ${reportPeriod === 'all' ? 'active' : ''}" onclick="reportPeriod='all';drawStaff()">Semua Periode</button>
+          </div>
+
+          <section class="kpi-grid">
+            <article class="kpi-card"><div><div class="trust-lbl">Transaksi Valid</div><div class="kpi-val">${periodOrders.length} Order</div></div></article>
+            <article class="kpi-card"><div><div class="trust-lbl">Total Pendapatan</div><div class="kpi-val">${rp(sum(periodOrders))}</div></div></article>
+            <article class="kpi-card"><div><div class="trust-lbl">Sudah Masuk POS</div><div class="kpi-val">${rp(sum(periodOrders.filter(o => o.bill)))}</div></div></article>
+          </section>
+
+          <h3 style="margin:0 0 10px;">Rekap Pendapatan Per User / Staf</h3>
+          <table class="report-table">
+            <thead><tr><th>Staf (No. HP)</th><th>Jumlah Order</th><th>Sudah POS</th><th>Total Nilai</th></tr></thead>
+            <tbody>
+              ${Object.entries(byUser).length ? Object.entries(byUser).map(([actor, st]) => `
+                <tr><td><strong>${esc(actor)}</strong></td><td>${st.count}</td><td>${rp(st.pos)}</td><td><strong>${rp(st.total)}</strong></td></tr>
+              `).join('') : '<tr><td colspan="4">Belum ada transaksi di periode ini.</td></tr>'}
+            </tbody>
+          </table>
         `;
       } else if (page === 'Kelola Menu') {
         body = `
@@ -1455,7 +1497,7 @@
             ${data.items.map(m => `
               <article class="staff-card">
                 <div style="display:flex;gap:12px;align-items:center;">
-                  <div style="width:60px;height:60px;border-radius:12px;overflow:hidden;background:var(--mint);flex-shrink:0;display:grid;place-items:center;">
+                  <div style="width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--mint);flex-shrink:0;display:grid;place-items:center;">
                     ${m.photo ? '<img src="' + esc(m.photo) + '" style="width:100%;height:100%;object-fit:cover;">' : '<span style="font-size:11px;font-weight:800;color:var(--emerald);">' + esc(m.service.toUpperCase()) + '</span>'}
                   </div>
                   <div>
@@ -1517,14 +1559,24 @@
           </section>
         `;
       } else if (page === 'Data Toko/Hotel') {
+        const imgSvcs = String(settings.show_image_services || 'room,drugstore').split(',').map(s => s.trim());
         body = `
-          <form class="panel" style="position:static;max-width:560px;" onsubmit="event.preventDefault();saveSettings(this)">
-            <div class="panel-head"><h3>Pengaturan Data Toko / Hotel</h3></div>
+          <form class="panel" style="position:static;max-width:600px;" onsubmit="event.preventDefault();saveSettings(this)">
+            <div class="panel-head"><h3>Pengaturan Data Toko / Hotel &amp; Tampilan</h3></div>
             <label class="field">Nama Hotel / Toko<input name="hotel_name" value="${esc(settings.hotel_name)}" required></label>
+            <label class="field">Versi / Sub-Judul Aplikasi (cth: E-Menu V.1.54)<input name="app_version" value="${esc(settings.app_version || 'E-Menu V.1.54')}" required></label>
             <label class="field">Tagline / Deskripsi Singkat<textarea name="hotel_tagline" rows="2" required>${esc(settings.hotel_tagline)}</textarea></label>
             <label class="field">Nomor WhatsApp Hotel (format 628...)<input name="hotel_wa" value="${esc(settings.hotel_wa)}" required></label>
             <label class="field">Alamat Hotel<input name="hotel_address" value="${esc(settings.hotel_address)}" required></label>
             <label class="field">Email Kontak<input name="hotel_email" type="email" value="${esc(settings.hotel_email)}" required></label>
+            <label class="field">Upload Logo Hotel (opsional)<input name="logoFile" type="file" accept="image/*"></label>
+            <label class="field">Atau URL Logo<input name="hotel_logo" value="${esc(settings.hotel_logo && !settings.hotel_logo.startsWith('data:') ? settings.hotel_logo : '')}" placeholder="https://..."></label>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 6px;">Tampilkan Kolom Gambar pada Layanan:</div>
+            <div class="perm-grid">
+              <label class="perm-check"><input type="checkbox" name="img_svc" value="room" ${imgSvcs.includes('room') ? 'checked' : ''}><span>Room Service</span></label>
+              <label class="perm-check"><input type="checkbox" name="img_svc" value="drugstore" ${imgSvcs.includes('drugstore') ? 'checked' : ''}><span>Drugstore</span></label>
+              <label class="perm-check"><input type="checkbox" name="img_svc" value="laundry" ${imgSvcs.includes('laundry') ? 'checked' : ''}><span>Laundry</span></label>
+            </div>
             <button class="primary" type="submit">Simpan Pengaturan</button>
           </form>
         `;
@@ -1568,7 +1620,7 @@
           <form class="panel" style="position:static;max-width:440px;" onsubmit="event.preventDefault();changePassword(this)">
             <div class="panel-head"><h3>Ganti Password Akun</h3></div>
             <label class="field">Password Lama<input name="oldPassword" type="password" required></label>
-            <label class="field">Password Baru (min. 12 karakter)<input name="newPassword" type="password" minlength="12" required></label>
+            <label class="field">Password Baru (min. 6 karakter)<input name="newPassword" type="password" minlength="6" required></label>
             <button class="primary" type="submit">Perbarui Password</button>
           </form>
         `;
@@ -1584,6 +1636,7 @@
           : `<div class="staff-card" style="text-align:center;padding:30px;"><strong>Belum ada pesanan di "${esc(page)}"</strong></div>`;
       }
 
+      // Poin 8 & 9: Multi-row flex-wrap nav (no horizontal scroll!) + Refresh SVG icon!
       app.innerHTML = `
         <section class="staff-toolbar">
           <div class="staff-top">
@@ -1591,9 +1644,11 @@
               <div style="font-size:11px;font-weight:800;color:var(--emerald);letter-spacing:0.1em;">STAF AKTIF · ${esc(data.user.role.toUpperCase())}</div>
               <h2 style="margin:2px 0 0;font-size:20px;">${esc(data.user.name)} — ${esc(page)}</h2>
             </div>
-            <button class="sm soft" onclick="run(goStaff)">Segarkan Data</button>
+            <button class="icon-btn soft" onclick="run(()=>goStaff(true))" title="Sinkronkan Data Terbaru">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
           </div>
-          <div class="cat-scroll" style="margin-bottom:0;">
+          <div class="cat-wrap" style="margin-bottom:0;">
             ${pages.map(p => `<button class="cat-chip ${page === p ? 'active' : ''}" onclick="navStaff('${esc(p)}')">${esc(p)}${p === 'Menunggu Konfirmasi' && pendingOrders.length ? ' (' + pendingOrders.length + ')' : ''}</button>`).join('')}
           </div>
         </section>
@@ -1627,6 +1682,9 @@
               ${o.status === 'confirmed' && !o.bill && hasPerm('orders_pos')
                 ? `<button class="sm primary" onclick="actOrder('${esc(o.id)}','pos')">Input Nota POS</button>`
                 : ''}
+              ${o.status !== 'cancelled'
+                ? `<button class="sm soft" onclick="openReceiptModal('${esc(o.id)}')">Nota Digital / WA</button>`
+                : ''}
             </div>
           </div>
         </article>
@@ -1634,19 +1692,24 @@
     }
 
     async function actOrder(id, kind) {
+      const o = (data.orders || []).find(x => x.id === id);
       if (kind === 'confirm') {
-        await run(async () => { await api('action', { id, kind }); toast('Pesanan dikonfirmasi'); await goStaff(); });
+        // Optimistic UI update!
+        if (o) { o.status = 'confirmed'; o.actor = currentUser.phone; drawStaff(); }
+        await run(async () => { await api('action', { id, kind }); toast('Pesanan dikonfirmasi'); });
       } else if (kind === 'cancel') {
         openCustomModal('Batalkan Pesanan', '<label class="field">Alasan Pembatalan<input name="reason" required></label>', async (f) => {
-          await api('action', { id, kind, reason: f.reason.value });
+          const reason = f.reason.value;
+          await api('action', { id, kind, reason });
+          if (o) { o.status = 'cancelled'; o.reason = reason; o.actor = currentUser.phone; drawStaff(); }
           toast('Pesanan dibatalkan');
-          await goStaff();
         });
       } else if (kind === 'pos') {
         openCustomModal('Input Nota POS', '<label class="field">Nomor Nota POS<input name="bill" placeholder="POS-202612-001" required></label>', async (f) => {
-          await api('action', { id, kind, bill: f.bill.value });
+          const bill = f.bill.value;
+          await api('action', { id, kind, bill });
+          if (o) { o.bill = bill; o.actor = currentUser.phone; drawStaff(); }
           toast('Nota POS tersimpan');
-          await goStaff();
         });
       }
     }
@@ -1672,7 +1735,7 @@
       openCustomModal(m ? 'Edit Menu' : 'Tambah Menu Baru', html, async (f) => {
         let photo = f.photoUrl.value.trim() || null;
         if (f.photoFile.files[0]) photo = await compressImage(f.photoFile.files[0]);
-        await api('item_save', {
+        const payload = {
           id: m?.id || null,
           service: f.service.value,
           category: f.category.value,
@@ -1681,18 +1744,24 @@
           stock: f.stock.value === '' ? null : Number(f.stock.value),
           active: f.active.checked,
           photo
-        });
+        };
+        const res = await api('item_save', payload);
+        catalogLoaded = false;
+        if (m) Object.assign(m, { ...payload, photo: photo || m.photo });
+        else data.items.push({ ...payload, id: res.id });
         toast('Menu berhasil disimpan');
-        await goStaff();
+        drawStaff();
       });
     }
 
     async function deleteItem(id) {
       openCustomModal('Hapus Menu?', '<p style="font-size:13px;color:var(--muted);">Menu yang dihapus tidak akan tampil lagi di katalog.</p>', async () => {
         await api('item_delete', { id });
+        data.items = data.items.filter(x => x.id !== id);
+        catalogLoaded = false;
         toast('Menu dihapus');
-        await goStaff();
-      });
+        drawStaff();
+      }, 'Hapus');
     }
 
     function openCatModal(id = null, svc = 'room', name = '') {
@@ -1707,14 +1776,21 @@
         <label class="field">Nama Kategori<input name="name" value="${esc(name)}" required></label>
       `;
       openCustomModal(id ? 'Ubah Nama Kategori' : 'Tambah Kategori Custom', html, async (f) => {
-        await api('category_save', { id, service: svc || f.service.value, oldName: name, name: f.name.value });
+        await api('category_save', { id, service: id ? svc : f.service.value, oldName: name, name: f.name.value });
+        catalogLoaded = false;
         toast('Kategori disimpan');
-        await goStaff();
+        await goStaff(true);
       });
     }
 
     async function deleteCat(id) {
-      await run(async () => { await api('category_delete', { id }); toast('Kategori dihapus'); await goStaff(); });
+      await run(async () => {
+        await api('category_delete', { id });
+        data.categories = data.categories.filter(c => c.id !== id);
+        catalogLoaded = false;
+        toast('Kategori dihapus');
+        drawStaff();
+      });
     }
 
     function openStockModal(id, name, cur) {
@@ -1722,18 +1798,38 @@
         '<label class="field">Stok Fisik (pcs)<input name="stock" type="number" min="0" value="' + cur + '" required></label>' +
         '<label class="field">Alasan Koreksi<input name="reason" placeholder="Stok opname" required></label>',
         async (f) => {
-          await api('stock', { id, stock: Number(f.stock.value), reason: f.reason.value });
+          const st = Number(f.stock.value);
+          await api('stock', { id, stock: st, reason: f.reason.value });
+          const item = data.items.find(x => x.id === id);
+          if (item) { item.stock = st; item.active = st > 0; }
+          catalogLoaded = false;
           toast('Stok diperbarui');
-          await goStaff();
+          drawStaff();
         }
       );
     }
 
     async function saveSettings(f) {
       await run(async () => {
-        await api('settings_save', Object.fromEntries(new FormData(f)));
-        toast('Pengaturan hotel diperbarui');
-        await goStaff();
+        let logo = f.hotel_logo.value.trim();
+        if (f.logoFile.files[0]) logo = await compressImage(f.logoFile.files[0], 200);
+        const imgSvcs = [...f.querySelectorAll('input[name=img_svc]:checked')].map(x => x.value).join(',');
+        const payload = {
+          hotel_name: f.hotel_name.value,
+          app_version: f.app_version.value,
+          hotel_tagline: f.hotel_tagline.value,
+          hotel_wa: f.hotel_wa.value,
+          hotel_address: f.hotel_address.value,
+          hotel_email: f.hotel_email.value,
+          show_image_services: imgSvcs
+        };
+        if (logo) payload.hotel_logo = logo;
+        await api('settings_save', payload);
+        settings = { ...settings, ...payload };
+        if (data) data.settings = settings;
+        catalogLoaded = false;
+        updateBrandUI();
+        toast('Pengaturan hotel & logo diperbarui');
       });
     }
 
@@ -1743,7 +1839,7 @@
       const html = `
         <label class="field">Nama<input name="name" value="${esc(u?.name || '')}" required></label>
         <label class="field">Nomor HP (08...)<input name="phone" value="${esc(u?.phone || '')}" ${u ? 'readonly' : 'required'}></label>
-        ${u ? '' : '<label class="field">Password (min. 12 karakter)<input name="password" type="password" minlength="12" required></label>'}
+        ${u ? '' : '<label class="field">Password (min. 6 karakter)<input name="password" type="password" minlength="6" required></label>'}
         <label class="field">Role
           <select name="role">
             <option value="plus" ${u?.role === 'plus' ? 'selected' : ''}>Admin Plus</option>
@@ -1766,16 +1862,17 @@
           await api('user', { phone: f.phone.value, name: f.name.value, password: f.password.value, role: f.role.value, permissions: perms });
           toast('Akun staf dibuat');
         }
-        await goStaff();
+        await goStaff(true);
       });
     }
 
     async function deleteUser(phone) {
       openCustomModal('Hapus Akun Staf?', '<p style="font-size:13px;color:var(--muted);">Akun ' + esc(phone) + ' akan dihapus.</p>', async () => {
         await api('user_delete', { phone });
+        data.users = data.users.filter(x => x.phone !== phone);
         toast('Akun dihapus');
-        await goStaff();
-      });
+        drawStaff();
+      }, 'Hapus');
     }
 
     async function changePassword(f) {
@@ -1786,7 +1883,7 @@
       });
     }
 
-    // Boot: check persistent session first so refreshing NEVER logs out!
+    // Boot: supports /admin or #admin URL + persistent session!
     (async function boot() {
       try {
         const me = await api('me');
@@ -1794,9 +1891,13 @@
       } catch {
         currentUser = null;
       }
+      const isAdminPath = location.pathname === '/admin' || location.hash === '#admin';
       const savedView = sessionStorage.getItem('em_view');
-      if (currentUser && savedView === 'staff') {
-        await goStaff();
+      if (currentUser && (savedView === 'staff' || isAdminPath)) {
+        await goStaff(true);
+      } else if (isAdminPath) {
+        await loadCatalog();
+        goLogin();
       } else {
         await goGuest();
       }
